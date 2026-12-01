@@ -18,6 +18,10 @@ features:
   - Ménard yöntemiyle taşıma gücü ve oturma
   - Ampirik korelasyonlar ve kaynakları
   - PDF ve Word rapor, deney logları
+trialUrl: "/yazilim/presiyometre/deneme/"
+resources:
+  - { label: "Kullanım kılavuzu", href: "/yazilim/presiyometre/kilavuz/" }
+  - { label: "Sürüm notları", href: "/yazilim/presiyometre/surum-notlari/" }
 cover: ../../../assets/products/presiyometre/ana-pencere.png
 coverAlt: "Presiyometre programının ana penceresi: soldaki menü ve taşıma gücü ekranı"
 screenshots:
@@ -87,4 +91,4 @@ Kurum adı ve logosu ayarlardan girilir; rapor sayfalarına, deney föyüne ve l
 
 Program ilk açılıştan sonra 30 gün bütün işlevleriyle çalışır. Deneme bitince salt okunur olur: projeler açılır ve sonuçlar görülür, ama kayıt ve rapor alınamaz. Lisans bilgisayara bağlıdır, sürekli ya da süreli olarak verilir.
 
-Deneme sürümü ve lisans için [bizimle iletişime geçin](/iletisim/).
+[Deneme sürümü isteyin](/yazilim/presiyometre/deneme/). Lisans ve fiyat için [bizimle iletişime geçin](/iletisim/).

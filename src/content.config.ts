@@ -45,6 +45,10 @@ const products = defineCollection({
       coverAlt: z.string().optional(),
       // Ekran görüntüleri galerisi; tıklanınca büyür.
       screenshots: z.array(z.object({ src: image(), caption: z.string() })).default([]),
+      // Site içindeki deneme sürümü sayfası; varsa ürünün ana düğmesi buraya gider.
+      trialUrl: z.string().optional(),
+      // Site içi kaynaklar: kullanım kılavuzu, sürüm notları gibi.
+      resources: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
       links: z
         .object({
           demo: z.url().optional(),
@@ -70,4 +74,16 @@ const news = defineCollection({
     }),
 });
 
-export const collections = { projects, products, news };
+// Presiyometre çevrimiçi kılavuzu. Dosyalar scripts/kilavuz-aktar.mjs ile programın
+// yardımından üretilir; elle değiştirilmez.
+const kilavuz = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/kilavuz' }),
+  schema: z.object({
+    title: z.string(),
+    order: z.number(),
+    kimlik: z.string(),
+    kaynak: z.string(),
+  }),
+});
+
+export const collections = { projects, products, news, kilavuz };

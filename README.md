@@ -28,6 +28,20 @@ Her klasörde `draft: true` işaretli bir örnek dosya var. Yeni içerik için b
 
 **Menü:** Projeler ve Haberler, yayımlanmış en az bir içerik olana kadar menüde görünmez. İlk projeyi eklediğinizde kendiliğinden çıkar. Ana sayfadaki "Öne çıkan projeler" bölümü `featured: true` olan projeleri gösterir.
 
+## Presiyometre kullanım kılavuzu
+
+`/yazilim/presiyometre/kilavuz/` altındaki kılavuz, programın yardım dosyalarından üretilir. Program güncellendiğinde:
+
+```
+npm run kilavuz
+```
+
+Komut `../presiyometre.dsi/docs/yardim` klasörünü okur ve `src/content/kilavuz/` klasörünü baştan yazar. O klasördeki dosyaları elle değiştirmeyin; değişikliği programın yardımında yapın.
+
+Aktarım sırasında kurum adı geçen cümleler nötrleştirilir (`scripts/kilavuz-aktar.mjs` içindeki `DUZELTMELER` listesi). Yardımda bu cümlelerden biri değişirse komut hiçbir şey yazmadan durur ve hangi cümlenin bulunamadığını söyler; listeyi yeni metne göre güncelleyin. Çıktıda kurum adı kalırsa da durur.
+
+Sürüm notları `src/data/surumler.ts` dosyasındadır; yeni sürüm listenin başına eklenir.
+
 ## Sık değişen ayarlar
 
 - **Firma bilgileri** (unvan, e-posta, telefon, adres, LinkedIn): `src/config/site.ts`

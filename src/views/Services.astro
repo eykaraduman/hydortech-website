@@ -12,15 +12,15 @@ interface Props {
 const { lang } = Astro.props;
 const c = {
   tr: {
-    desc: 'Baraj, gölet, sulama ve drenaj, taşkın koruma, jeoteknik, hidroloji ve fizibilite alanlarında mühendislik hizmetleri ile mühendislik yazılımları.',
+    desc: 'Baraj, gölet, sulama ve drenaj, taşkın koruma, geoteknik, hidroloji ve fizibilite alanlarında mühendislik hizmetleri ile mühendislik yazılımları.',
     lead: 'Su kaynaklarının planlanmasından uygulama projesine kadar, kamu ve özel sektör işverenlerine mühendislik hizmeti veriyoruz.',
     presiyometre: 'Presiyometre deneyleri için geliştirdiğimiz yazılım',
     stepsEyebrow: 'Süreç',
     stepsTitle: 'Çalışma aşamalarımız',
     steps: [
-      ['Ön etüt ve veri toplama', 'Arazi incelemesi, mevcut çalışmaların derlenmesi, harita, hidroloji ve jeoteknik verilerin toplanması.'],
+      ['Ön etüt ve veri toplama', 'Arazi incelemesi, mevcut çalışmaların derlenmesi, harita, hidroloji ve geoteknik verilerin toplanması.'],
       ['Planlama ve fizibilite', 'Alternatiflerin karşılaştırılması, su bütçesi, maliyet ve fayda analizi ile en uygun çözümün seçilmesi.'],
-      ['Kesin proje', 'Seçilen çözümün hidrolik, jeoteknik ve yapısal hesaplarla boyutlandırılması, tasarım raporlarının hazırlanması.'],
+      ['Kesin proje', 'Seçilen çözümün hidrolik, geoteknik ve yapısal hesaplarla boyutlandırılması, tasarım raporlarının hazırlanması.'],
       ['Uygulama projesi ve ihale', 'Uygulama çizimleri, metraj, maliyet, teknik şartname ve ihale dokümanlarının hazırlanması.'],
       ['Yapım danışmanlığı', 'Yapım sırasında teknik destek, proje uyarlamaları, kontrollük ve kabul işlemleri.'],
     ],
@@ -62,7 +62,7 @@ const c = {
                 ))}
               </ul>
               {s.id === 'yazilim' && <a href={route(lang, 'software')}>{t(lang, 'nav.software')} →</a>}
-              {s.id === 'jeoteknik' && <a href={`${route(lang, 'software')}presiyometre/`}>{c.presiyometre} →</a>}
+              {s.id === 'geoteknik' && <a href={`${route(lang, 'software')}presiyometre/`}>{c.presiyometre} →</a>}
             </div>
           </article>
         ))

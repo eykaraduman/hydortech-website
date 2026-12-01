@@ -18,6 +18,10 @@ features:
   - Bearing capacity and settlement by the Ménard method
   - Empirical correlations with their sources
   - PDF and Word reports, test logs
+trialUrl: "/en/software/presiyometre/trial/"
+resources:
+  - { label: "User guide (Turkish)", href: "/yazilim/presiyometre/kilavuz/" }
+  - { label: "Release notes", href: "/en/software/presiyometre/release-notes/" }
 cover: ../../../assets/products/presiyometre/ana-pencere.png
 coverAlt: "Main window of Presiyometre: sidebar menu and the bearing capacity screen"
 screenshots:
@@ -87,4 +91,4 @@ Your organization's name and logo are set once and printed on report pages, test
 
 The software runs with all features for 30 days after first launch. After the trial it becomes read-only: projects open and results are visible, but saving and report export are disabled. Licenses are tied to the computer and are available as perpetual or term licenses.
 
-[Contact us](/en/contact/) for a trial version or a license.
+[Request a trial](/en/software/presiyometre/trial/). For licensing and pricing, [contact us](/en/contact/).

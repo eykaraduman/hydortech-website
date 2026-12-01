@@ -69,7 +69,7 @@ export const heroSlides: HeroSlide[] = [
     },
     secondary: {
       label: { tr: 'Deneme sürümü isteyin', en: 'Request a trial' },
-      href: { tr: '/iletisim/', en: '/en/contact/' },
+      href: { tr: '/yazilim/presiyometre/deneme/', en: '/en/software/presiyometre/trial/' },
     },
   },
   {

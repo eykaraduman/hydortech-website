@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import View from '../../../../views/Kilavuz.astro';
+
+export async function getStaticPaths() {
+  const list = await getCollection('kilavuz');
+  return list.map((entry) => ({ params: { konu: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+
+<View entry={entry} />

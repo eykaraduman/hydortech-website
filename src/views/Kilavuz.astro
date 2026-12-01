@@ -1,0 +1,337 @@
+---
+// Presiyometre çevrimiçi kılavuzu: içindekiler (entry yoksa) ya da tek bir konu.
+// İçerik scripts/kilavuz-aktar.mjs ile programın yardımından üretilir. Kılavuz yalnız Türkçedir.
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import surum from '../data/kilavuz-surum.json';
+
+interface Props {
+  entry?: CollectionEntry<'kilavuz'>;
+}
+const { entry } = Astro.props;
+
+const BASE = '/yazilim/presiyometre/kilavuz/';
+const URUN = '/yazilim/presiyometre/';
+const konular = (await getCollection('kilavuz')).sort((a, b) => a.data.order - b.data.order);
+
+// Konular yardımdaki sıra numarasının onlar basamağına göre gruplanır.
+const GRUP: Record<number, string> = {
+  0: 'Başlarken',
+  1: 'Kalibrasyon ve deneyler',
+  2: 'Proje ve referanslar',
+  3: 'Hesap',
+  4: 'Rapor',
+  5: 'Program',
+};
+const gruplar = new Map<string, typeof konular>();
+for (const k of konular) {
+  const ad = GRUP[Math.floor(k.data.order / 10)] ?? 'Diğer';
+  gruplar.set(ad, [...(gruplar.get(ad) ?? []), k]);
+}
+
+const i = entry ? konular.findIndex((k) => k.id === entry.id) : -1;
+const onceki = i > 0 ? konular[i - 1] : null;
+const sonraki = i >= 0 && i < konular.length - 1 ? konular[i + 1] : entry ? null : konular[0];
+const Content = entry ? (await render(entry)).Content : null;
+
+const title = entry ? `${entry.data.title} · Presiyometre kılavuzu` : 'Presiyometre kullanım kılavuzu';
+const desc = entry
+  ? `Presiyometre programının kullanım kılavuzu: ${entry.data.title}.`
+  : 'Presiyometre programının çevrimiçi kullanım kılavuzu: kalibrasyon, deney eğrisi, föy aktarımı, taşıma gücü, oturma, korelasyonlar ve rapor.';
+---
+
+<Base lang="tr" title={title} description={desc} alt="/en/software/presiyometre/" active="software">
+  <section class="kh">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/yazilim/">Yazılım</a><span>/</span><a href={URUN}>Presiyometre</a><span>/</span>
+        {entry ? <a href={BASE}>Kullanım kılavuzu</a> : <span>Kullanım kılavuzu</span>}
+      </nav>
+      <h1>{entry ? entry.data.title : 'Kullanım kılavuzu'}</h1>
+      <p class="ver">Presiyometre {surum.surum} · programın yardımından</p>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <aside class="toc">
+      <details open>
+        <summary>İçindekiler</summary>
+        {
+          [...gruplar].map(([ad, liste]) => (
+            <div class="grp">
+              <div class="grp__ad">{ad}</div>
+              <ul>
+                {liste.map((k) => (
+                  <li>
+                    <a href={`${BASE}${k.id}/`} aria-current={entry?.id === k.id ? 'page' : undefined}>
+                      {k.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </details>
+    </aside>
+
+    <article class="doc">
+      {
+        Content ? (
+          <div class="prose">
+            <Content />
+          </div>
+        ) : (
+          <div class="prose">
+            <p class="lead">
+              Programın yardımındaki bütün konular burada. Programda her ekranın başlığındaki <b>?</b> düğmesi ya da{' '}
+              <b>F1</b> tuşu aynı konuyu açar.
+            </p>
+            {[...gruplar].map(([ad, liste]) => (
+              <section class="idx">
+                <h2>{ad}</h2>
+                <ul>
+                  {liste.map((k) => (
+                    <li>
+                      <a href={`${BASE}${k.id}/`}>{k.data.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )
+      }
+
+      <p class="note">
+        Formüller, referans çizelgeleri, abaklar ve örnekler program tarafından üretilir; programın içindeki yardımda
+        yer alır. Programı denemek için <a href={`${URUN}deneme/`}>deneme sürümü isteyin</a>.
+      </p>
+
+      <nav class="pager" aria-label="Konular arasında">
+        {
+          onceki ? (
+            <a class="pg pg--prev" href={`${BASE}${onceki.id}/`}>
+              <span>← Önceki</span>
+              {onceki.data.title}
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          sonraki && (
+            <a class="pg pg--next" href={`${BASE}${sonraki.id}/`}>
+              <span>{entry ? 'Sonraki →' : 'Başla →'}</span>
+              {sonraki.data.title}
+            </a>
+          )
+        }
+      </nav>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .kh {
+    background: var(--c-sand);
+    border-bottom: 1px solid var(--c-stone);
+    padding-block: 2.25rem 1.75rem;
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--c-muted);
+    margin-bottom: 0.75rem;
+  }
+  .crumbs a {
+    text-decoration: none;
+    font-weight: 550;
+  }
+  .kh h1 {
+    font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+    margin: 0 0 0.35rem;
+  }
+  .ver {
+    margin: 0;
+    color: var(--c-muted);
+    font-size: 0.92rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    gap: 3rem;
+    padding-block: 2.5rem 4rem;
+    align-items: start;
+  }
+  .toc {
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    font-size: 0.93rem;
+  }
+  .toc summary {
+    font-weight: 700;
+    color: var(--c-navy);
+    cursor: pointer;
+    margin-bottom: 0.75rem;
+    list-style: none;
+  }
+  .toc summary::-webkit-details-marker {
+    display: none;
+  }
+  .grp {
+    margin-bottom: 1.1rem;
+  }
+  .grp__ad {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-teal-dark);
+    margin-bottom: 0.35rem;
+  }
+  .toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 2px solid var(--c-line);
+  }
+  .toc li a {
+    display: block;
+    padding: 0.3rem 0 0.3rem 0.85rem;
+    margin-left: -2px;
+    border-left: 2px solid transparent;
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+  .toc li a:hover {
+    color: var(--c-teal-dark);
+  }
+  .toc li a[aria-current='page'] {
+    border-left-color: var(--c-teal);
+    color: var(--c-teal-dark);
+    font-weight: 650;
+  }
+
+  .doc .prose {
+    max-width: 52rem;
+  }
+  .doc .prose :global(h2) {
+    scroll-margin-top: 5.5rem;
+  }
+  .doc .prose :global(h3) {
+    scroll-margin-top: 5.5rem;
+  }
+  /* Geniş çizelgeler dar ekranda yatay kayar */
+  .doc .prose :global(table) {
+    display: block;
+    overflow-x: auto;
+    margin-bottom: 1.25rem;
+  }
+  .doc .prose :global(th) {
+    background: var(--c-sand);
+    color: var(--c-navy);
+    white-space: nowrap;
+  }
+  .doc .prose :global(td) {
+    vertical-align: top;
+  }
+  .doc .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: #eef2f6;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+  .doc .prose :global(pre) {
+    background: #0b2a4a;
+    color: #dbe7f2;
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .doc .prose :global(pre code) {
+    background: none;
+    padding: 0;
+    color: inherit;
+  }
+  .doc .prose :global(img) {
+    border: 1px solid var(--c-line);
+    background: #fff;
+    margin-top: 0.5rem;
+  }
+  .doc .prose :global(p:has(> img) + p > em:only-child) {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--c-muted);
+  }
+  .idx h2 {
+    font-size: 1.2rem;
+    margin: 1.75rem 0 0.5rem;
+  }
+  .note {
+    max-width: 52rem;
+    margin-top: 2.5rem;
+    padding: 1rem 1.2rem;
+    background: var(--c-sand);
+    border-left: 3px solid var(--c-teal);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.93rem;
+    color: var(--c-muted);
+  }
+  .pager {
+    max-width: 52rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .pg {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--c-line);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--c-navy);
+    font-weight: 650;
+  }
+  .pg span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--c-muted);
+  }
+  .pg:hover {
+    border-color: var(--c-teal);
+  }
+  .pg--next {
+    text-align: right;
+    grid-column: 2;
+  }
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+    .toc {
+      position: static;
+      max-height: none;
+      background: var(--c-sand);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+    }
+  }
+</style>
+
+<script>
+  // Dar ekranda içindekiler kapalı başlasın
+  if (window.matchMedia('(max-width: 900px)').matches) {
+    document.querySelector<HTMLDetailsElement>('.toc details')?.removeAttribute('open');
+  }
+</script>

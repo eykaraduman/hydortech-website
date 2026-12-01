@@ -49,6 +49,7 @@ export const ui = {
     'product.screenshots': 'Ekran görüntüleri',
     'product.screenshots.hint': 'Büyütmek için görüntüye tıklayın.',
     'product.contact': 'Deneme sürümü ve lisans için yazın',
+    'product.trial': 'Deneme sürümü isteyin',
     'product.close': 'Kapat',
     'product.empty.title': 'Ürünlerimiz geliştiriliyor',
     'product.empty.text':
@@ -94,6 +95,7 @@ export const ui = {
     'product.screenshots': 'Screenshots',
     'product.screenshots.hint': 'Click an image to enlarge it.',
     'product.contact': 'Ask for a trial or a license',
+    'product.trial': 'Request a trial',
     'product.close': 'Close',
     'product.empty.title': 'Our products are in development',
     'product.empty.text':

@@ -66,9 +66,24 @@ for (let i = 0; i < shots.length; ) {
             </a>
           ))
         }
-        <a class:list={['btn', links.length ? 'btn--ghost' : 'btn--primary']} href={route(lang, 'contact')}>
-          {t(lang, 'product.contact')} →
-        </a>
+        {
+          d.trialUrl ? (
+            <a class="btn btn--primary" href={d.trialUrl}>
+              {t(lang, 'product.trial')} →
+            </a>
+          ) : (
+            <a class:list={['btn', links.length ? 'btn--ghost' : 'btn--primary']} href={route(lang, 'contact')}>
+              {t(lang, 'product.contact')} →
+            </a>
+          )
+        }
+        {
+          d.resources.map((r) => (
+            <a class="btn btn--ghost" href={r.href}>
+              {r.label}
+            </a>
+          ))
+        }
       </div>
     </div>
     {

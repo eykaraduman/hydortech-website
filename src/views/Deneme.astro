@@ -1,0 +1,287 @@
+---
+// Presiyometre deneme sürümü isteği.
+// site.formEndpoint tanımlıysa form o servise gönderilir. Tanımlı değilse gönderim,
+// ziyaretçinin e-posta programında konu ve gövdesi doldurulmuş bir e-postaya dönüşür.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config/site';
+import { route, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = {
+  tr: {
+    title: 'Presiyometre deneme sürümü',
+    lead: 'Programı 30 gün boyunca bütün işlevleriyle ücretsiz deneyin. Formu doldurun, indirme bağlantısını e-postayla gönderelim.',
+    product: '/yazilim/presiyometre/',
+    guide: '/yazilim/presiyometre/kilavuz/',
+    notes: '/yazilim/presiyometre/surum-notlari/',
+    alt: '/en/software/presiyometre/trial/',
+    name: 'Ad soyad',
+    org: 'Kurum / firma',
+    email: 'E-posta',
+    phone: 'Telefon (isteğe bağlı)',
+    os: 'İşletim sistemi',
+    use: 'Kullanım',
+    uses: ['Kamu kurumu', 'Mühendislik firması', 'Sondaj / laboratuvar firması', 'Akademik', 'Diğer'],
+    msg: 'Notunuz (isteğe bağlı)',
+    consentLink: 'KVKK Aydınlatma Metni',
+    consentPost: "'ni okudum, deneme sürümü isteğim için kişisel verilerimin işlenmesini kabul ediyorum.",
+    consentPre: '',
+    send: 'Deneme sürümü iste',
+    mailNote: 'Gönder düğmesi e-posta programınızda hazır bir ileti açar; iletiyi göndermeniz yeterli.',
+    subject: 'Presiyometre deneme sürümü isteği',
+    stepsTitle: 'Deneme nasıl işler',
+    steps: [
+      'İndirme bağlantısını en geç iki iş günü içinde e-postayla gönderiyoruz.',
+      'Program ilk açılıştan sonra 30 gün bütün işlevleriyle çalışır.',
+      'Deneme bitince program salt okunur olur: projeler açılır, sonuçlar görülür; kayıt ve rapor alınamaz.',
+      'Lisans için programdaki istek kodunu bize gönderirsiniz; lisans o bilgisayara bağlanır.',
+    ],
+    reqTitle: 'Sistem gereksinimleri',
+    req: [
+      'Windows 10 ya da 11 (64 bit), kurulum paketi .NET çalışma ortamını içerir',
+      'Windows kurulumu yönetici izni ister',
+      'macOS (Intel ya da Apple Silicon) ve Linux (x64, arm64) paketleri',
+      'Taranmış föyler için karakter tanıma yalnız Windows\'ta',
+    ],
+    more: 'Önce incelemek isterseniz',
+    guideLabel: 'Kullanım kılavuzu',
+    notesLabel: 'Sürüm notları',
+  },
+  en: {
+    title: 'Presiyometre trial',
+    lead: 'Try the software free for 30 days with every feature enabled. Fill in the form and we will email you the download link.',
+    product: '/en/software/presiyometre/',
+    guide: '/yazilim/presiyometre/kilavuz/',
+    notes: '/en/software/presiyometre/release-notes/',
+    alt: '/yazilim/presiyometre/deneme/',
+    name: 'Full name',
+    org: 'Organization / company',
+    email: 'Email',
+    phone: 'Phone (optional)',
+    os: 'Operating system',
+    use: 'Use',
+    uses: ['Public agency', 'Engineering firm', 'Drilling / laboratory firm', 'Academic', 'Other'],
+    msg: 'Note (optional)',
+    consentLink: 'Privacy Notice',
+    consentPost: ' and consent to the processing of my personal data for this trial request.',
+    consentPre: 'I have read the ',
+    send: 'Request trial',
+    mailNote: 'The send button opens a ready-made message in your email app; just send it.',
+    subject: 'Presiyometre trial request',
+    stepsTitle: 'How the trial works',
+    steps: [
+      'We email you the download link within two business days.',
+      'The software runs with all features for 30 days after first launch.',
+      'After the trial it becomes read-only: projects open and results are visible, but saving and report export are disabled.',
+      'For a license, send us the request code shown in the software; the license is tied to that computer.',
+    ],
+    reqTitle: 'System requirements',
+    req: [
+      'Windows 10 or 11 (64-bit); the installer includes the .NET runtime',
+      'The Windows installer requires administrator rights',
+      'Packages for macOS (Intel or Apple Silicon) and Linux (x64, arm64)',
+      'Character recognition for scanned sheets on Windows only',
+    ],
+    more: 'Want to look first?',
+    guideLabel: 'User guide (Turkish)',
+    notesLabel: 'Release notes',
+  },
+}[lang];
+const useMail = !site.formEndpoint;
+---
+
+<Base lang={lang} title={c.title} description={c.lead} alt={c.alt} active="software">
+  <PageHero eyebrow="Presiyometre" title={c.title} lead={c.lead} />
+
+  <section class="section">
+    <div class="wrap layout">
+      <form
+        class="form"
+        action={site.formEndpoint || `mailto:${site.email}`}
+        method="POST"
+        data-mail={useMail ? site.email : undefined}
+        data-subject={c.subject}
+      >
+        <input type="hidden" name="_subject" value={c.subject} />
+        <input type="hidden" name="urun" value="Presiyometre" />
+        <div class="row">
+          <label>{c.name}<input name="ad" required autocomplete="name" /></label>
+          <label>{c.org}<input name="kurum" required autocomplete="organization" /></label>
+        </div>
+        <div class="row">
+          <label>{c.email}<input name="eposta" type="email" required autocomplete="email" /></label>
+          <label>{c.phone}<input name="telefon" type="tel" autocomplete="tel" /></label>
+        </div>
+        <div class="row">
+          <label>
+            {c.os}
+            <select name="isletim-sistemi">
+              <option>Windows</option>
+              <option>macOS</option>
+              <option>Linux</option>
+            </select>
+          </label>
+          <label>
+            {c.use}
+            <select name="kullanim">
+              {c.uses.map((u) => <option>{u}</option>)}
+            </select>
+          </label>
+        </div>
+        <label>{c.msg}<textarea name="not" rows="4"></textarea></label>
+        <label class="consent">
+          <input type="checkbox" name="kvkk" required />
+          <span>{c.consentPre}<a href={route(lang, 'privacy')}>{c.consentLink}</a>{c.consentPost}</span>
+        </label>
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn btn--primary" type="submit">{c.send} →</button>
+        {useMail && <p class="mailnote">{c.mailNote}</p>}
+      </form>
+
+      <aside class="side">
+        <h2>{c.stepsTitle}</h2>
+        <ol>
+          {c.steps.map((s) => <li>{s}</li>)}
+        </ol>
+        <h2>{c.reqTitle}</h2>
+        <ul>
+          {c.req.map((r) => <li>{r}</li>)}
+        </ul>
+        <h2>{c.more}</h2>
+        <p class="links">
+          <a href={c.guide}>{c.guideLabel} →</a>
+          <a href={c.notes}>{c.notesLabel} →</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .form {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+  }
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.93rem;
+    color: var(--c-navy);
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-weight: 400;
+    color: var(--c-ink);
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #c4cfdb;
+    border-radius: 8px;
+    background: #fff;
+    width: 100%;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--c-teal);
+    outline-offset: 0;
+    border-color: var(--c-teal);
+  }
+  .consent {
+    display: flex;
+    gap: 0.6rem;
+    align-items: start;
+    font-weight: 400;
+    color: var(--c-muted);
+  }
+  .consent input {
+    width: auto;
+    margin-top: 0.3rem;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .form .btn {
+    justify-self: start;
+  }
+  .mailnote {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--c-muted);
+  }
+  .side {
+    background: var(--c-sand);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+  }
+  .side h2 {
+    font-size: 1.05rem;
+    margin: 1.5rem 0 0.6rem;
+  }
+  .side h2:first-child {
+    margin-top: 0;
+  }
+  .side ol,
+  .side ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.95rem;
+  }
+  .side li {
+    margin-bottom: 0.4rem;
+  }
+  .links {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .links a {
+    text-decoration: none;
+  }
+  @media (max-width: 800px) {
+    .layout,
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // Form servisi yoksa: bilgileri e-posta programında hazır bir iletiye dönüştür.
+  const form = document.querySelector<HTMLFormElement>('form[data-mail]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const lines: string[] = [];
+    form.querySelectorAll<HTMLElement>('label').forEach((label) => {
+      const field = label.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+        'input:not([type=checkbox]), select, textarea',
+      );
+      if (field && field.value.trim()) {
+        const name = label.childNodes[0]?.textContent?.trim() ?? field.name;
+        lines.push(`${name}: ${field.value.trim()}`);
+      }
+    });
+    const subject = encodeURIComponent(form.dataset.subject ?? '');
+    const body = encodeURIComponent(lines.join('\n'));
+    window.location.href = `mailto:${form.dataset.mail}?subject=${subject}&body=${body}`;
+  });
+</script>

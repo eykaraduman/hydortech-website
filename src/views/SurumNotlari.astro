@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { presiyometreSurumleri } from '../data/surumler';
+import { formatDate, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = {
+  tr: {
+    title: 'Presiyometre sürüm notları',
+    lead: 'Her sürümde gelen yenilikler ve bilinen kısıtlar.',
+    beta: 'Beta',
+    kararli: 'Kararlı',
+    kisit: 'Bilinen kısıtlar',
+    product: '/yazilim/presiyometre/',
+    productLabel: 'Presiyometre',
+    trial: '/yazilim/presiyometre/deneme/',
+    trialLabel: 'Deneme sürümü isteyin',
+    alt: '/en/software/presiyometre/release-notes/',
+  },
+  en: {
+    title: 'Presiyometre release notes',
+    lead: 'What is new in each release, and known limitations.',
+    beta: 'Beta',
+    kararli: 'Stable',
+    kisit: 'Known limitations',
+    product: '/en/software/presiyometre/',
+    productLabel: 'Presiyometre',
+    trial: '/en/software/presiyometre/trial/',
+    trialLabel: 'Request a trial',
+    alt: '/yazilim/presiyometre/surum-notlari/',
+  },
+}[lang];
+---
+
+<Base lang={lang} title={c.title} description={c.lead} alt={c.alt} active="software">
+  <PageHero eyebrow={c.productLabel} title={c.title} lead={c.lead}>
+    <div class="btn-row" style="margin-top:1.5rem">
+      <a class="btn btn--primary" href={c.trial}>{c.trialLabel} →</a>
+      <a class="btn btn--ghost" href={c.product}>← {c.productLabel}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="rel">
+      {
+        presiyometreSurumleri.map((s) => (
+          <article class="ver" id={`v${s.surum}`}>
+            <header class="ver__head">
+              <h2>{s.surum}</h2>
+              <span class:list={['badge', { 'badge--beta': s.durum === 'beta' }]}>{s.durum === 'beta' ? c.beta : c.kararli}</span>
+              <time datetime={s.tarih}>{formatDate(new Date(s.tarih), lang)}</time>
+            </header>
+            <p class="ver__sum">{s.ozet[lang]}</p>
+            <div class="ver__groups">
+              {s.gruplar.map((g) => (
+                <section>
+                  <h3>{g.ad[lang]}</h3>
+                  <ul>
+                    {g.maddeler[lang].map((m) => (
+                      <li>{m}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+            {s.kisitlar && (
+              <aside class="lim">
+                <h3>{c.kisit}</h3>
+                <ul>
+                  {s.kisitlar[lang].map((m) => (
+                    <li>{m}</li>
+                  ))}
+                </ul>
+              </aside>
+            )}
+          </article>
+        ))
+      }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rel {
+    max-width: 56rem;
+  }
+  .ver + .ver {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--c-line);
+  }
+  .ver__head {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+  .ver__head h2 {
+    margin: 0;
+    font: 700 2rem var(--font-mono);
+    color: var(--c-navy);
+  }
+  .badge--beta {
+    background: #fff1d6;
+    color: #8a5a00;
+  }
+  time {
+    color: var(--c-muted);
+  }
+  .ver__sum {
+    font-size: 1.1rem;
+    margin: 0.75rem 0 1.75rem;
+  }
+  .ver__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1.75rem 2.5rem;
+  }
+  h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--c-ink);
+    font-size: 0.97rem;
+  }
+  li {
+    margin-bottom: 0.35rem;
+  }
+  .lim {
+    margin-top: 2rem;
+    padding: 1.1rem 1.3rem;
+    background: var(--c-sand);
+    border-left: 3px solid #d9a400;
+    border-radius: 0 8px 8px 0;
+  }
+  .lim ul {
+    color: var(--c-muted);
+  }
+</style>
