@@ -1,0 +1,12 @@
+// Cloudflare Workers dağıtım ayarı. Site yalnız statik dosyalardan oluşur:
+// `npm run build` çıktısı dist/ klasörü olduğu gibi yayımlanır, sunucu kodu yoktur.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hydortech-website",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Bulunamayan adreslerde sitenin 404 sayfası gösterilir.
+    "not_found_handling": "404-page"
+  }
+}
