@@ -46,6 +46,10 @@ export const ui = {
     'product.status.yayinda': 'Yayında',
     'product.features': 'Özellikler',
     'product.platforms': 'Platformlar',
+    'product.screenshots': 'Ekran görüntüleri',
+    'product.screenshots.hint': 'Büyütmek için görüntüye tıklayın.',
+    'product.contact': 'Deneme sürümü ve lisans için yazın',
+    'product.close': 'Kapat',
     'product.empty.title': 'Ürünlerimiz geliştiriliyor',
     'product.empty.text':
       'Su yapıları projelerinde kendi ihtiyacımız için geliştirdiğimiz araçları ürünleştiriyoruz. Ürünler hazır oldukça burada tanıtılacak.',
@@ -87,6 +91,10 @@ export const ui = {
     'product.status.yayinda': 'Available',
     'product.features': 'Features',
     'product.platforms': 'Platforms',
+    'product.screenshots': 'Screenshots',
+    'product.screenshots.hint': 'Click an image to enlarge it.',
+    'product.contact': 'Ask for a trial or a license',
+    'product.close': 'Close',
     'product.empty.title': 'Our products are in development',
     'product.empty.text':
       'We are turning the tools we built for our own hydraulic engineering work into products. They will be introduced here as they become ready.',

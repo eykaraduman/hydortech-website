@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { slugOf } from '../i18n/content';
 import { route, t, type Lang, type UIKey } from '../i18n/ui';
@@ -13,18 +14,28 @@ const href = `${route(lang, 'software')}${slugOf(entry)}/`;
 ---
 
 <a class="prod" href={href}>
+  <div class="prod__media">
+    {
+      d.cover ? (
+        <Image src={d.cover} alt={d.coverAlt ?? d.name} widths={[700, 1000]} sizes="(max-width: 700px) 170vw, 680px" />
+      ) : (
+        <span class="prod__ph" aria-hidden="true">
+          {d.name.slice(0, 1).toLocaleUpperCase('tr')}
+        </span>
+      )
+    }
+  </div>
+  <div class="prod__body">
   <div class="prod__head">
-    <span class="prod__glyph" aria-hidden="true">{d.name.slice(0, 1)}</span>
-    <div>
-      <h3>{d.name}</h3>
-      <div class="prod__tag">{d.tagline}</div>
-    </div>
+    <h3>{d.name}</h3>
+    <div class="prod__tag">{d.tagline}</div>
   </div>
   <p>{d.summary}</p>
   <div class="prod__meta">
     <span class="badge">{t(lang, `product.status.${d.status}` as UIKey)}</span>
     {d.draft && <span class="badge badge--draft">{t(lang, 'draft')}</span>}
     {d.platforms.map((p) => <span class="chip">{p}</span>)}
+  </div>
   </div>
 </a>
 
@@ -33,7 +44,7 @@ const href = `${route(lang, 'software')}${slugOf(entry)}/`;
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 1.5rem;
+    overflow: hidden;
     border: 1px solid var(--c-line);
     border-radius: var(--radius);
     background: #fff;
@@ -46,27 +57,53 @@ const href = `${route(lang, 'software')}${slugOf(entry)}/`;
     transform: translateY(-2px);
     color: inherit;
   }
-  .prod__head {
-    display: flex;
-    gap: 0.9rem;
-    align-items: center;
-    margin-bottom: 1rem;
+  /* Ekran görüntüsü kum rengi zemin üstünde küçük bir pencere gibi durur; alt kısmı kırpılır. */
+  .prod__media {
+    aspect-ratio: 16 / 10;
+    background:
+      radial-gradient(30rem 12rem at 100% 0%, rgb(18 164 180 / 14%), transparent 70%),
+      var(--c-sand);
+    padding: 1.25rem 1.25rem 0;
+    overflow: hidden;
+    border-bottom: 1px solid var(--c-line);
   }
-  .prod__glyph {
+  /* Görüntü yakınlaştırılır, sol üst köşesi görünür: küçük kartta da yazılar okunur. */
+  .prod__media img {
+    display: block;
+    width: 170%;
+    max-width: none;
+    height: auto;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 6px 24px rgb(11 42 74 / 14%);
+    transition: transform 0.3s ease;
+    transform-origin: left top;
+  }
+  .prod:hover .prod__media img {
+    transform: scale(1.03);
+  }
+  .prod__ph {
     display: grid;
     place-items: center;
-    width: 2.8rem;
-    height: 2.8rem;
-    border-radius: 10px;
+    height: calc(100% - 1.25rem);
+    border-radius: 8px;
     background: var(--c-navy);
     color: var(--c-teal-light);
-    font: 700 1.25rem var(--font-mono);
-    flex: none;
+    font: 700 3rem var(--font-mono);
+  }
+  .prod__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
+  .prod__head {
+    margin-bottom: 0.9rem;
   }
   h3 {
     margin: 0;
   }
   .prod__tag {
+    margin-top: 0.25rem;
     font-size: 0.9rem;
     color: var(--c-teal-dark);
     font-weight: 550;

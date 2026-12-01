@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroArt from '../components/HeroArt.astro';
+import HeroSlider from '../components/HeroSlider.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProductCard from '../components/ProductCard.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { services } from '../data/services';
+import { services as allServices } from '../data/services';
 import { getProducts, getProjects } from '../i18n/content';
 import { route, t, otherLang, type Lang } from '../i18n/ui';
 
@@ -14,15 +14,14 @@ interface Props {
 }
 const { lang } = Astro.props;
 
+// Yazılım hizmeti ana sayfada hizmetler ızgarasında değil, aşağıdaki yazılım bölümünde anlatılır.
+const services = allServices.filter((s) => s.id !== 'yazilim');
 const projects = (await getProjects(lang)).filter((p) => p.data.featured).slice(0, 3);
 const products = (await getProducts(lang)).slice(0, 3);
 
 const c = {
   tr: {
     desc: 'HydorTech; baraj, gölet, sulama ve taşkın koruma projelerinde mühendislik hizmeti veren, su yapıları için yazılım geliştiren bir mühendislik firmasıdır.',
-    eyebrow: 'Su yapıları mühendisliği · Yazılım',
-    h1: 'Suyu yöneten yapıları tasarlıyor, onları hesaplayan yazılımları geliştiriyoruz.',
-    lead: 'Baraj, gölet, sulama ve taşkın koruma projelerinde etüt, planlama ve projelendirme hizmeti veriyoruz. Mühendislik birikimimizi yazılıma dönüştürerek hesabı hızlı, sonucu izlenebilir kılıyoruz.',
     svcEyebrow: 'Hizmetler',
     svcTitle: 'Havzadan tarlaya, su yapılarının her aşaması',
     whyEyebrow: 'Neden HydorTech',
@@ -35,13 +34,11 @@ const c = {
     projTitle: 'Öne çıkan projeler',
     prodEyebrow: 'Yazılım',
     prodTitle: 'Mühendislik yazılımlarımız',
-    prodTeaser: 'Su yapıları projelerinde kendi kullandığımız hesap ve tasarım araçlarını ürünleştiriyoruz. İlk ürünlerimizi yakında burada tanıtacağız.',
+    prodLead: 'Su yapıları ve jeoteknik projelerinde hesap, çizim ve raporlamayı hızlandıran yazılımlar geliştiriyoruz. Hazır ürünlerimizin yanında kurumların iş akışına göre özel yazılım da hazırlıyoruz.',
+    prodTeaser: 'İlk ürünlerimizi yakında burada tanıtacağız.',
   },
   en: {
     desc: 'HydorTech is an engineering company providing design services for dams, ponds, irrigation and flood protection projects, and developing software for hydraulic structures.',
-    eyebrow: 'Hydraulic engineering · Software',
-    h1: 'We design the structures that manage water, and build the software that calculates them.',
-    lead: 'We provide surveys, planning and design for dams, ponds, irrigation and flood protection projects. By turning our engineering know-how into software, we make calculations fast and results traceable.',
     svcEyebrow: 'Services',
     svcTitle: 'From catchment to field, every stage of water infrastructure',
     whyEyebrow: 'Why HydorTech',
@@ -54,26 +51,14 @@ const c = {
     projTitle: 'Featured projects',
     prodEyebrow: 'Software',
     prodTitle: 'Our engineering software',
-    prodTeaser: 'We are turning the calculation and design tools we use on our own projects into products. Our first releases will be introduced here soon.',
+    prodLead: 'We build software that speeds up calculation, drafting and reporting on hydraulic and geotechnical projects. Alongside our products, we also develop custom software tailored to an organization’s workflow.',
+    prodTeaser: 'Our first products will be introduced here soon.',
   },
 }[lang];
 ---
 
 <Base lang={lang} description={c.desc} alt={route(otherLang(lang), 'home')}>
-  <section class="hero">
-    <div class="wrap hero__grid">
-      <div>
-        <span class="eyebrow">{c.eyebrow}</span>
-        <h1>{c.h1}</h1>
-        <p class="lead">{c.lead}</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href={route(lang, 'contact')}>{t(lang, 'cta.contact')} →</a>
-          <a class="btn btn--ghost" href={route(lang, 'services')}>{t(lang, 'cta.services')}</a>
-        </div>
-      </div>
-      <HeroArt lang={lang} />
-    </div>
-  </section>
+  <HeroSlider lang={lang} />
 
   <section class="section">
     <div class="wrap">
@@ -81,10 +66,10 @@ const c = {
         <span class="eyebrow">{c.svcEyebrow}</span>
         <h2>{c.svcTitle}</h2>
       </div>
-      <div class="grid">
+      <div class="svc-grid">
         {
           services.map((s) => (
-            <a class:list={['card svc', { 'svc--wide': s.id === 'yazilim' }]} href={`${route(lang, 'services')}#${s.id}`}>
+            <a class="card svc" href={`${route(lang, 'services')}#${s.id}`}>
               <ServiceIcon name={s.icon} />
               <h3>{s.title[lang]}</h3>
               <p>{s.summary[lang]}</p>
@@ -137,6 +122,7 @@ const c = {
         <div class="section-head" style="margin:0">
           <span class="eyebrow">{c.prodEyebrow}</span>
           <h2>{c.prodTitle}</h2>
+          <p class="lead">{c.prodLead}</p>
         </div>
         {products.length > 0 && <a href={route(lang, 'software')}>{t(lang, 'cta.all')} →</a>}
       </div>
@@ -156,26 +142,18 @@ const c = {
 </Base>
 
 <style>
-  .hero {
-    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(4rem, 8vw, 6rem);
-    background:
-      radial-gradient(50rem 30rem at 0% 0%, rgb(18 164 180 / 9%), transparent 60%),
-      linear-gradient(180deg, #fff, var(--c-sand));
-  }
-  .hero__grid {
+  .svc-grid {
     display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
-  }
-  .hero h1 {
-    font-size: clamp(2rem, 4vw, 2.9rem);
-  }
-  .hero .lead {
-    margin-bottom: 2rem;
+    gap: 1.5rem;
+    grid-template-columns: repeat(3, 1fr);
   }
   @media (max-width: 900px) {
-    .hero__grid {
+    .svc-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .svc-grid {
       grid-template-columns: 1fr;
     }
   }
@@ -188,34 +166,6 @@ const c = {
     box-shadow: var(--shadow);
     border-color: var(--c-teal-light);
     color: inherit;
-  }
-  /* Yazılım kartı satırın tamamını kaplar: mühendislikten yazılıma geçişi vurgular. */
-  .svc--wide {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 1.25rem;
-    align-items: center;
-    background: var(--c-navy);
-    border-color: var(--c-navy);
-  }
-  .svc--wide :global(.svc-icon) {
-    grid-row: span 2;
-    stroke: #fff;
-  }
-  .svc--wide :global(.svc-icon .w) {
-    stroke: var(--c-teal-light);
-  }
-  .svc--wide h3 {
-    color: #fff;
-    margin: 0 0 0.25rem;
-  }
-  .svc--wide p {
-    color: #b9c8d8;
-    margin: 0;
-  }
-  .svc--wide:hover {
-    border-color: var(--c-teal);
   }
   .why {
     display: grid;

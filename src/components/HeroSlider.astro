@@ -1,0 +1,459 @@
+---
+// Ana sayfanın üst bölümü: birkaç mesajı sırayla gösteren slider.
+// - Bütün slaytlar aynı ızgara hücresinde üst üste durur; bölümün yüksekliği en uzun
+//   slayt kadardır, geçişte sayfa zıplamaz.
+// - Otomatik geçişin zamanlayıcısı etkin noktadaki ilerleme çubuğunun CSS
+//   animasyonudur. Animasyon bitince sonraki slayda geçilir. Fare üstündeyken, odak
+//   içerideyken ya da durdurma düğmesine basılınca animasyon duraklar.
+// - "Hareketi azalt" ayarı açıksa animasyon çalışmaz, slayt kendiliğinden geçmez.
+// - JS yoksa yalnız ilk slayt görünür.
+import { Image } from 'astro:assets';
+import BlueprintArt from './BlueprintArt.astro';
+import CodeArt from './CodeArt.astro';
+import { heroSlides } from '../data/hero';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const L =
+  lang === 'tr'
+    ? { region: 'Öne çıkanlar', slide: 'Slayt', prev: 'Önceki slayt', next: 'Sonraki slayt', pause: 'Otomatik geçişi durdur', play: 'Otomatik geçişi başlat' }
+    : { region: 'Highlights', slide: 'Slide', prev: 'Previous slide', next: 'Next slide', pause: 'Pause automatic rotation', play: 'Start automatic rotation' };
+const n = heroSlides.length;
+---
+
+<section class="hero" aria-roledescription="carousel" aria-label={L.region} data-slider>
+  <div class="stage">
+  {
+    n > 1 && (
+      <>
+        <button class="arrow arrow--prev" type="button" data-prev aria-label={L.prev}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button class="arrow arrow--next" type="button" data-next aria-label={L.next}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </>
+    )
+  }
+  <div class="wrap slides">
+    {
+      heroSlides.map((s, i) => (
+        <div
+          class:list={['slide', { 'is-active': i === 0 }]}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} / ${n}`}
+          inert={i !== 0}
+          data-slide
+        >
+          <div class="slide__text">
+            <span class="eyebrow">{s.eyebrow[lang]}</span>
+            {i === 0 ? <h1>{s.title[lang]}</h1> : <h2 class="h1">{s.title[lang]}</h2>}
+            <p class="lead">{s.text[lang]}</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href={s.primary.href[lang]}>
+                {s.primary.label[lang]} →
+              </a>
+              {s.secondary && (
+                <a class="btn btn--ghost" href={s.secondary.href[lang]}>
+                  {s.secondary.label[lang]}
+                </a>
+              )}
+            </div>
+          </div>
+          <div class="slide__visual">
+            {s.visual === 'dam' && <BlueprintArt lang={lang} />}
+            {s.visual === 'code' && <CodeArt lang={lang} />}
+            {s.visual === 'image' && s.image && (
+              <a class="shot" href={s.primary.href[lang]} tabindex="-1" aria-hidden="true">
+                <span class="shot__bar">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <Image
+                  src={s.image}
+                  alt=""
+                  widths={[600, 900, 1250]}
+                  sizes="(max-width: 900px) 100vw, 36rem"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                />
+              </a>
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  </div>
+
+  {
+    n > 1 && (
+      <div class="wrap controls">
+        <div class="dots">
+          {heroSlides.map((s, i) => (
+            <button
+              class:list={['dot', { 'is-active': i === 0 }]}
+              type="button"
+              data-dot={i}
+              aria-label={`${L.slide} ${i + 1}: ${s.eyebrow[lang]}`}
+              aria-current={i === 0 ? 'true' : undefined}
+            >
+              <span class="dot__fill" />
+            </button>
+          ))}
+        </div>
+        <button class="ctl ctl--pause" type="button" data-pause aria-label={L.pause} data-label-pause={L.pause} data-label-play={L.play}>
+          <span class="i-pause" aria-hidden="true" />
+          <span class="i-play" aria-hidden="true" />
+        </button>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .hero {
+    --dur: 8s;
+    padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 4vw, 2.75rem);
+    /* Lacivert zemin, sağ üstte hafif ışık */
+    background: radial-gradient(70rem 40rem at 80% 30%, #123a63, var(--c-navy) 70%);
+    color: #fff;
+    overflow: hidden;
+  }
+  .hero .eyebrow {
+    color: var(--c-teal-light);
+  }
+  .slide h1,
+  .slide .h1 {
+    color: #fff;
+  }
+  .slide .lead {
+    color: #b9cde0;
+  }
+  .slide .btn--ghost {
+    color: #fff;
+    border-color: rgb(255 255 255 / 55%);
+  }
+  .slide .btn--ghost:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--c-navy);
+  }
+  .slides {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .slide {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    align-content: start;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.6s ease,
+      visibility 0s linear 0.6s;
+  }
+  .slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.6s ease;
+  }
+  .slide__text {
+    transform: translateY(10px);
+    transition: transform 0.6s ease;
+  }
+  .slide.is-active .slide__text {
+    transform: none;
+  }
+  .slide h1,
+  .slide .h1 {
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    font-weight: 750;
+    line-height: 1.2;
+    margin: 0 0 0.6em;
+  }
+  .slide .lead {
+    margin-bottom: 2rem;
+  }
+  .slide__visual {
+    padding-bottom: 2rem;
+  }
+
+  .shot {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 18%);
+    background: #fff;
+    box-shadow: 0 30px 70px rgb(0 0 0 / 35%);
+    transform: perspective(1400px) rotateY(-6deg);
+    transform-origin: left center;
+  }
+  .shot__bar {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.6rem 0.85rem;
+    background: #eef2f6;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .shot__bar span {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #cfd8e2;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Oklar slaytların iki yanında, dikeyde ortada; içeriğin dışındaki kenar payında durur. */
+  .stage {
+    position: relative;
+  }
+  .arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-top: -1.75rem;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 30%);
+    background: rgb(255 255 255 / 8%);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    opacity: 0.55;
+    transition: opacity 0.2s, background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .arrow svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .hero:hover .arrow,
+  .arrow:focus-visible {
+    opacity: 1;
+  }
+  .arrow:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--c-navy);
+  }
+  .arrow--prev {
+    left: max(0.75rem, calc((100% - var(--wrap)) / 2 - 5rem));
+  }
+  .arrow--next {
+    right: max(0.75rem, calc((100% - var(--wrap)) / 2 - 5rem));
+  }
+  .arrow--prev:hover {
+    transform: translateX(-2px);
+  }
+  .arrow--next:hover {
+    transform: translateX(2px);
+  }
+  /* Kenar payı oka yetmeyince oklar metnin üstüne biner; orada gizlenir,
+     yerine parmakla kaydırma ve noktalar kalır. */
+  @media (max-width: 1339px) {
+    .arrow {
+      display: none;
+    }
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+  .ctl {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-left: 0.4rem;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 40%);
+    background: transparent;
+    color: #fff;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .ctl:hover {
+    border-color: #fff;
+  }
+  .dots {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .dot {
+    width: 2.75rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    position: relative;
+  }
+  .dot::before,
+  .dot__fill {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 4px;
+    margin-top: -2px;
+    border-radius: 2px;
+  }
+  .dot::before {
+    right: 0;
+    background: rgb(255 255 255 / 25%);
+  }
+  .dot__fill {
+    width: 0;
+    background: var(--c-teal-light);
+  }
+  .dot.is-active .dot__fill {
+    animation: fill var(--dur) linear forwards;
+  }
+  .hero:hover .dot.is-active .dot__fill,
+  .hero:focus-within .dot.is-active .dot__fill,
+  .hero.is-paused .dot.is-active .dot__fill {
+    animation-play-state: paused;
+  }
+  /* Durdurulmuşken etkin çubuk dolu görünsün, hangi slaytta olunduğu belli olsun. */
+  .hero.is-paused .dot.is-active .dot__fill {
+    animation: none;
+    width: 100%;
+  }
+  @keyframes fill {
+    to {
+      width: 100%;
+    }
+  }
+  .i-pause,
+  .i-play {
+    display: block;
+  }
+  .i-pause {
+    width: 10px;
+    height: 12px;
+    border-inline: 3.5px solid currentColor;
+  }
+  .i-play {
+    display: none;
+    width: 0;
+    height: 0;
+    border-block: 6.5px solid transparent;
+    border-left: 11px solid currentColor;
+    margin-left: 3px;
+  }
+  .hero.is-paused .i-pause {
+    display: none;
+  }
+  .hero.is-paused .i-play {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ctl--pause {
+      display: none;
+    }
+    .dot.is-active .dot__fill {
+      width: 100%;
+    }
+  }
+  @media (max-width: 900px) {
+    .slide {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+    .shot {
+      transform: none;
+    }
+  }
+  /* Mobilde görseller sadeleşir; slaytların boyu birbirine yaklaşır, boşluk kalmaz. */
+  @media (max-width: 600px) {
+    .slide__visual {
+      padding-bottom: 0;
+    }
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-slider]')) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-pause]');
+    let current = 0;
+
+    const show = (i: number) => {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        const on = k === current;
+        s.classList.toggle('is-active', on);
+        s.inert = !on;
+      });
+      dots.forEach((d, k) => {
+        const on = k === current;
+        d.classList.toggle('is-active', on);
+        if (on) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+    };
+
+    root.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+
+    // Zamanlayıcı: etkin çubuğun dolma animasyonu bitince sonraki slayt.
+    root.addEventListener('animationend', (e) => {
+      if ((e.target as HTMLElement).classList.contains('dot__fill')) show(current + 1);
+    });
+
+    pauseBtn?.addEventListener('click', () => {
+      const paused = root.classList.toggle('is-paused');
+      pauseBtn.setAttribute('aria-label', (paused ? pauseBtn.dataset.labelPlay : pauseBtn.dataset.labelPause) ?? '');
+    });
+
+    // Dokunmatik ekranda yatay kaydırma
+    let x0: number | null = null;
+    let y0 = 0;
+    root.addEventListener('touchstart', (e) => {
+      x0 = e.touches[0].clientX;
+      y0 = e.touches[0].clientY;
+    }, { passive: true });
+    root.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      const dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      // Dikey kaydırmayı (sayfayı aşağı inmeyi) slayt değişimi sanma
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      else if (e.key === 'ArrowRight') show(current + 1);
+      else return;
+      e.preventDefault();
+    });
+  }
+</script>

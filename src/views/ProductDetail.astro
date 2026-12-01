@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -23,10 +23,33 @@ const linkLabels = {
   en: { demo: 'Open demo', docs: 'Documentation', download: 'Download' },
 }[lang];
 const links = (Object.entries(d.links) as [keyof typeof linkLabels, string | undefined][]).filter(([, v]) => v);
+
+// Galeride her görüntünün tam boyutlu WebP sürümü: büyütme penceresi ve JS kapalıyken bağlantı için.
+const shots = await Promise.all(
+  d.screenshots.map(async (s) => ({
+    ...s,
+    full: (await getImage({ src: s.src, format: 'webp' })).src,
+    wide: s.src.width / s.src.height > 1.9,
+  })),
+);
+// Geniş ekranlar tam satır kaplar, dar olanlar ikişer yan yana durur.
+// Eşi olmayan dar görüntü yarım satır boşluk bırakmasın diye o da tam satıra alınır.
+for (let i = 0; i < shots.length; ) {
+  if (shots[i].wide) {
+    i++;
+    continue;
+  }
+  if (i + 1 < shots.length && !shots[i + 1].wide) {
+    i += 2;
+  } else {
+    shots[i].wide = true;
+    i++;
+  }
+}
 ---
 
 <Base lang={lang} title={d.name} description={d.summary} alt={alt} active="software" image={d.cover?.src}>
-  <section class="page-hero">
+  <section class="page-hero prod-hero">
     <div class="wrap">
       <a class="back" href={route(lang, 'software')}>← {t(lang, 'nav.software')}</a>
       <div class="badges">
@@ -35,28 +58,58 @@ const links = (Object.entries(d.links) as [keyof typeof linkLabels, string | und
       </div>
       <h1>{d.name}</h1>
       <p class="lead">{d.tagline}</p>
-      {
-        links.length > 0 && (
-          <div class="btn-row" style="margin-top:1.5rem">
-            {links.map(([k, v], i) => (
-              <a class:list={['btn', i === 0 ? 'btn--primary' : 'btn--ghost']} href={v}>
-                {linkLabels[k]}
-              </a>
-            ))}
-          </div>
-        )
-      }
+      <div class="btn-row" style="margin-top:1.5rem">
+        {
+          links.map(([k, v], i) => (
+            <a class:list={['btn', i === 0 ? 'btn--primary' : 'btn--ghost']} href={v}>
+              {linkLabels[k]}
+            </a>
+          ))
+        }
+        <a class:list={['btn', links.length ? 'btn--ghost' : 'btn--primary']} href={route(lang, 'contact')}>
+          {t(lang, 'product.contact')} →
+        </a>
+      </div>
     </div>
+    {
+      d.cover && (
+        <div class="wrap">
+          <figure class="window cover">
+            <div class="window__bar" aria-hidden="true">
+              <span /><span /><span />
+            </div>
+            <Image
+              src={d.cover}
+              alt={d.coverAlt ?? d.name}
+              widths={[640, 1000, 1250]}
+              sizes="(max-width: 1200px) 100vw, 72rem"
+              loading="eager"
+            />
+          </figure>
+        </div>
+      )
+    }
   </section>
 
   <section class="section">
     <div class="wrap layout">
       <div class="prose">
-        {d.cover && <Image src={d.cover} alt={d.coverAlt ?? d.name} widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 46rem" />}
         <p class="sum">{d.summary}</p>
         <Content />
       </div>
       <aside class="side">
+        {
+          d.facts.length > 0 && (
+            <dl>
+              {d.facts.map((f) => (
+                <div>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
         {
           d.features.length > 0 && (
             <>
@@ -70,7 +123,7 @@ const links = (Object.entries(d.links) as [keyof typeof linkLabels, string | und
           )
         }
         {
-          d.platforms.length > 0 && (
+          d.platforms.length > 0 && d.facts.length === 0 && (
             <>
               <h3>{t(lang, 'product.platforms')}</h3>
               <p>{d.platforms.join(' · ')}</p>
@@ -80,7 +133,42 @@ const links = (Object.entries(d.links) as [keyof typeof linkLabels, string | und
       </aside>
     </div>
   </section>
+
+  {
+    shots.length > 0 && (
+      <section class="section section--sand" id="ekran-goruntuleri">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>{t(lang, 'product.screenshots')}</h2>
+            <p class="hint">{t(lang, 'product.screenshots.hint')}</p>
+          </div>
+          <div class="gallery">
+            {shots.map((s) => (
+              <figure class:list={{ wide: s.wide }} style={s.wide ? `--w:${s.src.width}px` : undefined}>
+                <a href={s.full} class="shot" data-full={s.full} data-caption={s.caption}>
+                  <Image
+                    src={s.src}
+                    alt={s.caption}
+                    widths={s.wide ? [800, 1200, Math.min(s.src.width, 1600)] : [480, 800]}
+                    sizes={s.wide ? '(max-width: 1200px) 100vw, 72rem' : '(max-width: 800px) 100vw, 36rem'}
+                  />
+                </a>
+                <figcaption>{s.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <CtaBand lang={lang} />
+
+  <dialog class="lightbox" aria-label={t(lang, 'product.screenshots')}>
+    <button class="lightbox__close" type="button" aria-label={t(lang, 'product.close')}>×</button>
+    <img alt="" />
+    <p class="lightbox__cap"></p>
+  </dialog>
 </Base>
 
 <style>
@@ -94,6 +182,37 @@ const links = (Object.entries(d.links) as [keyof typeof linkLabels, string | und
     display: flex;
     gap: 0.4rem;
     margin-bottom: 0.75rem;
+  }
+  .prod-hero {
+    padding-bottom: 0;
+    border-bottom: 0;
+    background: linear-gradient(180deg, var(--c-sand) 0 75%, #fff 75%);
+  }
+  .window {
+    margin: 2.5rem 0 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--c-line);
+    box-shadow: 0 2px 6px rgb(11 42 74 / 6%), 0 24px 60px rgb(11 42 74 / 14%);
+    background: #fff;
+  }
+  .window__bar {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.65rem 0.9rem;
+    background: #eef2f6;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .window__bar span {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #cfd8e2;
+  }
+  .window img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   .sum {
     font-size: 1.15rem;
@@ -109,24 +228,151 @@ const links = (Object.entries(d.links) as [keyof typeof linkLabels, string | und
     background: var(--c-sand);
     border-radius: var(--radius);
     padding: 1.5rem;
+    position: sticky;
+    top: 5.5rem;
+  }
+  .side dl {
+    margin: 0 0 0.5rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .side dt {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--c-muted);
+  }
+  .side dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--c-navy);
   }
   .side h3 {
     font-size: 1rem;
-    margin-bottom: 0.5rem;
+    margin: 1.5rem 0 0.5rem;
   }
-  .side h3:not(:first-child) {
-    margin-top: 1.5rem;
+  .side h3:first-child {
+    margin-top: 0;
   }
   .side ul {
     margin: 0;
     padding-left: 1.1rem;
+    font-size: 0.95rem;
   }
   .side p {
     margin: 0;
+  }
+  .hint {
+    color: var(--c-muted);
+    margin: 0;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.75rem;
+  }
+  .gallery figure {
+    margin: 0;
+  }
+  .gallery figure.wide {
+    grid-column: 1 / -1;
+    width: min(100%, var(--w));
+    justify-self: center;
+  }
+  .shot {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--c-line);
+    background: #fff;
+    cursor: zoom-in;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .shot:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--c-muted);
+  }
+  .lightbox {
+    max-width: min(96vw, 1600px);
+    max-height: 94vh;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    overflow: auto;
+  }
+  .lightbox::backdrop {
+    background: rgb(11 42 74 / 80%);
+  }
+  .lightbox img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .lightbox__cap {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    color: var(--c-muted);
+    border-top: 1px solid var(--c-line);
+  }
+  .lightbox__close {
+    position: sticky;
+    top: 0.5rem;
+    float: right;
+    margin: 0.5rem 0.5rem -3rem 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 0;
+    background: var(--c-navy);
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 1;
   }
   @media (max-width: 900px) {
     .layout {
       grid-template-columns: 1fr;
     }
+    .side {
+      position: static;
+    }
+  }
+  @media (max-width: 700px) {
+    .gallery {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
+
+<script>
+  const box = document.querySelector<HTMLDialogElement>('.lightbox');
+  const img = box?.querySelector('img');
+  const cap = box?.querySelector('.lightbox__cap');
+  document.querySelectorAll<HTMLAnchorElement>('.shot').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (!box || !img || !cap) return;
+      e.preventDefault();
+      img.src = a.dataset.full ?? a.href;
+      img.alt = a.dataset.caption ?? '';
+      cap.textContent = a.dataset.caption ?? '';
+      box.showModal();
+    });
+  });
+  box?.querySelector('.lightbox__close')?.addEventListener('click', () => box.close());
+  // Pencerenin dışına tıklayınca kapan
+  box?.addEventListener('click', (e) => {
+    if (e.target === box) box.close();
+  });
+</script>

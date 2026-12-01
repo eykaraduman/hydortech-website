@@ -1,0 +1,283 @@
+---
+// Ana sayfa ilk slaytının görseli: pafta üslubunda kil çekirdekli kaya dolgu baraj tip enkesiti.
+// Çizim ölçeksizdir (antette yazar); kotlar kendi içinde tutarlıdır: H = 845,00 - 765,00 = 80,00 m.
+import type { Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const L =
+  lang === 'tr'
+    ? {
+        aria: 'Kil çekirdekli kaya dolgu baraj tip enkesiti',
+        max: 'Maks. SS 842,50',
+        min: 'Min. SS 790,00',
+        crest: 'Kret 845,00',
+        bed: 'Talveg 765,00',
+        width: '8,00',
+        h: 'H = 80,00 m',
+        up: '1 : 2,5',
+        down: '1 : 2',
+        legend: ['Kil çekirdek', 'Filtre', 'Kaya dolgu', 'Riprap', 'Enjeksiyon perdesi', 'Topuk dreni'],
+        title: 'TİP ENKESİT · KAYA DOLGU BARAJ',
+        scale: 'ÖLÇEK: ÖLÇEKSİZ',
+        sheet: 'PAFTA: 03',
+      }
+    : {
+        aria: 'Typical cross-section of a clay-core rockfill dam',
+        max: 'Max. WL 842.50',
+        min: 'Min. WL 790.00',
+        crest: 'Crest 845.00',
+        bed: 'Riverbed 765.00',
+        width: '8.00',
+        h: 'H = 80.00 m',
+        up: '1 : 2.5',
+        down: '1 : 2',
+        legend: ['Clay core', 'Filter', 'Rockfill', 'Riprap', 'Grout curtain', 'Toe drain'],
+        title: 'TYPICAL SECTION · ROCKFILL DAM',
+        scale: 'SCALE: NTS',
+        sheet: 'SHEET: 03',
+      };
+
+// Zon numaraları: [numara, daire x, daire y, kılavuz çizginin ucu x, y]
+const callouts: [number, number, number, number?, number?][] = [
+  [1, 300, 268],
+  [2, 404, 262, 377, 300],
+  [3, 470, 300],
+  [4, 118, 312, 135, 286],
+  [5, 348, 404, 328, 404],
+  [6, 566, 302, 548, 320],
+];
+---
+
+<svg class="bp" viewBox="0 0 640 440" role="img" aria-label={L.aria}>
+  <defs>
+    <pattern id="bp-rock" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0v7" class="hx"></path>
+    </pattern>
+    <pattern id="bp-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r=".7" class="dt"></circle>
+    </pattern>
+    <pattern id="bp-shell" width="16" height="14" patternUnits="userSpaceOnUse">
+      <path d="M3 4l3-2 3 2-1 3H4z M10 10l2-1 2 1-1 2h-2z" class="sh"></path>
+    </pattern>
+    <marker id="bp-ar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1l8 3-8 3z" class="am"></path>
+    </marker>
+  </defs>
+
+  <!-- temel kaya -->
+  <rect x="0" y="330" width="640" height="110" fill="url(#bp-rock)" class="fnd"></rect>
+  <path class="gl" d="M0 330H640"></path>
+
+  <!-- hazne -->
+  <path class="wt" d="M0 172H280L56 330H0z"></path>
+  <path class="wl" d="M0 172H280"></path>
+  <path class="wh" d="M20 186h26M70 186h26M120 186h26M170 186h26M40 200h26M90 200h26M140 200h26"></path>
+  <path class="ml" d="M0 270H141"></path>
+
+  <!-- gövde zonları -->
+  <path class="zone" d="M56 330L311 150H329L566 330z" fill="url(#bp-shell)"></path>
+  <path class="zone zone--line" d="M309 160L256 330H384L331 160z"></path>
+  <path class="core" d="M313 156H327L372 330H268z" fill="url(#bp-dots)"></path>
+  <path class="rr" d="M66 330L313 155"></path>
+  <path class="drn" d="M522 330L546 313L566 330z" fill="url(#bp-dots)"></path>
+  <path class="out" d="M56 330L311 150H329L566 330"></path>
+
+  <!-- enjeksiyon perdesi -->
+  <path class="gc" d="M312 330V418M320 330V424M328 330V418"></path>
+
+  <!-- su seviyeleri -->
+  <path class="sym" d="M144 158H156L150 168Z M143 172h14M146 176h8"></path>
+  <text class="lb" x="104" y="150">{L.max}</text>
+  <path class="sym" d="M86 256H98L92 266Z"></path>
+  <text class="lb" x="40" y="250">{L.min}</text>
+
+  <!-- kret -->
+  <path class="ld" d="M320 150V104"></path>
+  <text class="lb" x="326" y="102">{L.crest}</text>
+  <path class="dim" d="M311 140H329" marker-start="url(#bp-ar)" marker-end="url(#bp-ar)"></path>
+  <text class="lb sm" x="306" y="132">{L.width}</text>
+
+  <!-- yükseklik -->
+  <path class="ext" d="M333 150H612M570 330H612"></path>
+  <path class="dim" d="M604 150V330" marker-start="url(#bp-ar)" marker-end="url(#bp-ar)"></path>
+  <text class="lb" transform="translate(598 270) rotate(-90)">{L.h}</text>
+  <text class="lb" x="520" y="346">{L.bed}</text>
+
+  <!-- şevler -->
+  <text class="lb sm" transform="translate(166 238) rotate(-35.2)">{L.up}</text>
+  <text class="lb sm" transform="translate(452 230) rotate(37.2)">{L.down}</text>
+
+  <!-- zon numaraları -->
+  {
+    callouts.map(([n, cx, cy, tx, ty]) => (
+      <g>
+        {tx !== undefined && <path class="ld" d={`M${cx} ${cy}L${tx} ${ty}`} />}
+        <circle class="co" cx={cx} cy={cy} r="8" />
+        <text class="cn" x={cx} y={cy + 3.5}>
+          {n}
+        </text>
+      </g>
+    ))
+  }
+
+  <!-- açıklama -->
+  <g class="lg">
+    {
+      L.legend.map((t, i) => (
+        <text x={i < 3 ? 14 : 120} y={370 + (i % 3) * 16}>
+          {i + 1}  {t}
+        </text>
+      ))
+    }
+  </g>
+
+  <!-- antet -->
+  <g class="tb">
+    <rect x="408" y="362" width="222" height="68"></rect>
+    <path d="M408 384H630M408 408H630M520 408V430"></path>
+    <text x="416" y="377" class="tbh">HYDORTECH</text>
+    <text x="416" y="400">{L.title}</text>
+    <text x="416" y="423">{L.scale}</text>
+    <text x="528" y="423">{L.sheet}</text>
+  </g>
+</svg>
+
+<style>
+  .bp {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .gl {
+    stroke: #dbe7f2;
+    stroke-width: 1.4;
+  }
+  .fnd {
+    opacity: 0.5;
+  }
+  .hx {
+    stroke: #7f98b2;
+    stroke-width: 0.8;
+  }
+  .wt {
+    fill: rgb(95 211 220 / 13%);
+  }
+  .wl {
+    stroke: var(--c-teal-light);
+    stroke-width: 1.4;
+  }
+  .wh {
+    stroke: var(--c-teal-light);
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+  .ml {
+    stroke: var(--c-teal-light);
+    stroke-width: 1;
+    stroke-dasharray: 5 4;
+    opacity: 0.8;
+  }
+  .zone {
+    stroke: #dbe7f2;
+    stroke-width: 0.9;
+  }
+  .zone--line {
+    fill: none;
+  }
+  .sh {
+    fill: none;
+    stroke: #6f8aa6;
+    stroke-width: 0.7;
+  }
+  .dt {
+    fill: #9fb6cc;
+  }
+  .core {
+    stroke: #dbe7f2;
+    stroke-width: 1.1;
+  }
+  .rr {
+    stroke: #dbe7f2;
+    stroke-width: 3;
+    stroke-dasharray: 1 3;
+  }
+  .drn {
+    stroke: #dbe7f2;
+    stroke-width: 1;
+  }
+  .out {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .gc {
+    stroke: var(--c-teal-light);
+    stroke-width: 1;
+    stroke-dasharray: 6 4;
+  }
+  .sym {
+    fill: none;
+    stroke: var(--c-teal-light);
+    stroke-width: 1.1;
+  }
+  .lb {
+    font: 500 11px var(--font-mono);
+    fill: #cfe0ef;
+  }
+  .sm {
+    font-size: 10px;
+  }
+  .ld {
+    stroke: #9fb6cc;
+    stroke-width: 0.8;
+  }
+  .ext {
+    stroke: #9fb6cc;
+    stroke-width: 0.7;
+    stroke-dasharray: 2 3;
+  }
+  .dim {
+    stroke: #cfe0ef;
+    stroke-width: 0.9;
+  }
+  .am {
+    fill: #cfe0ef;
+  }
+  .co {
+    fill: var(--c-navy);
+    stroke: var(--c-teal-light);
+    stroke-width: 1.1;
+  }
+  .cn {
+    font: 700 10px var(--font-mono);
+    fill: #fff;
+    text-anchor: middle;
+  }
+  .lg text {
+    font: 500 10px var(--font-mono);
+    fill: #b9cde0;
+    white-space: pre;
+  }
+  .tb rect {
+    fill: rgb(11 42 74 / 85%);
+    stroke: #9fb6cc;
+    stroke-width: 0.8;
+  }
+  .tb path {
+    fill: none;
+    stroke: #9fb6cc;
+    stroke-width: 0.8;
+  }
+  .tb text {
+    font: 500 9.5px var(--font-mono);
+    fill: #b9cde0;
+  }
+  .tb .tbh {
+    font-weight: 700;
+    fill: #fff;
+    letter-spacing: 0.14em;
+  }
+</style>

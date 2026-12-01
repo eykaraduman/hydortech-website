@@ -1,0 +1,128 @@
+---
+// Kuruma özel yazılım slaytının görseli: Manning bağıntısıyla debi hesaplayan
+// kısa bir kod ve yanında anahtar eğrisi. Sayılar tutarlıdır:
+// R = 6.2 / 7.9 = 0.785, Q = 6.2 / 0.014 · 0.785^(2/3) · 0.0008^0.5 ≈ 10.66 m³/s
+import type { Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const L =
+  lang === 'tr'
+    ? { comment: '# hidrolik yarıçap', chart: 'Anahtar eğrisi', h: 'h (m)', q: 'Q (m³/s)' }
+    : { comment: '# hydraulic radius', chart: 'Rating curve', h: 'h (m)', q: 'Q (m³/s)' };
+---
+
+<div class="code-art">
+  <div class="editor">
+    <div class="bar" aria-hidden="true"><span></span><span></span><span></span><em>debi.py</em></div>
+    <pre aria-hidden="true"><code><span class="k">def</span> <span class="f">manning</span>(A, P, S, n=<span class="n">0.014</span>):
+    R = A / P          <span class="c">{L.comment}</span>
+    <span class="k">return</span> A / n * R**(<span class="n">2</span>/<span class="n">3</span>) * S**<span class="n">0.5</span>
+
+Q = manning(A=<span class="n">6.2</span>, P=<span class="n">7.9</span>, S=<span class="n">0.0008</span>)
+<span class="r">→ Q ≈ 10.66 m³/s</span></code></pre>
+  </div>
+
+  <div class="chart">
+    <div class="chart__title">{L.chart}</div>
+    <svg viewBox="0 0 240 170" role="img" aria-label={L.chart}>
+      <g stroke="#dde3ea" stroke-width="1">
+        <path d="M30 20h200M30 55h200M30 90h200M30 125h200"></path>
+        <path d="M80 15v135M130 15v135M180 15v135"></path>
+      </g>
+      <path d="M30 150h205M30 150V12" stroke="#0b2a4a" stroke-width="1.4" fill="none"></path>
+      <path d="M30 150C60 118 90 92 125 72s75-38 100-46" stroke="#12a4b4" stroke-width="2.6" fill="none" stroke-linecap="round"></path>
+      <circle cx="125" cy="72" r="4.5" fill="#0b2a4a"></circle>
+      <path d="M125 72v78M30 72h95" stroke="#0b2a4a" stroke-dasharray="3 3" stroke-width="1"></path>
+      <text x="235" y="164" text-anchor="end">{L.q}</text>
+      <text x="34" y="10">{L.h}</text>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .code-art {
+    position: relative;
+  }
+  .editor {
+    background: #061a2e;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 14px;
+    box-shadow: 0 30px 70px rgb(0 0 0 / 35%);
+    overflow: hidden;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1rem;
+    background: rgb(255 255 255 / 6%);
+  }
+  .bar span {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 22%);
+  }
+  .bar em {
+    margin-left: 0.6rem;
+    font: 0.8rem var(--font-mono);
+    color: #8ea2b7;
+    font-style: normal;
+  }
+  pre {
+    margin: 0;
+    padding: 1.3rem 1.4rem 1.6rem;
+    font: 0.92rem/1.75 var(--font-mono);
+    color: #dbe7f2;
+    overflow-x: auto;
+  }
+  .k {
+    color: #ff9e7a;
+  }
+  .f {
+    color: var(--c-teal-light);
+  }
+  .n {
+    color: #ffd479;
+  }
+  .c {
+    color: #7f93a8;
+  }
+  .r {
+    color: #fff;
+    font-weight: 700;
+  }
+  /* Grafik kodun altında durur, yalnız editörün alt kenarına biner; kodu kapatmaz. */
+  .chart {
+    position: relative;
+    margin: -1.75rem -0.75rem 0 auto;
+    width: 15.5rem;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: 12px;
+    padding: 0.8rem 0.9rem 0.5rem;
+    box-shadow: var(--shadow);
+  }
+  .chart__title {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-teal-dark);
+    font-weight: 650;
+  }
+  .chart svg {
+    display: block;
+    width: 100%;
+  }
+  .chart text {
+    font: 600 10px var(--font);
+    fill: var(--c-muted);
+  }
+  @media (max-width: 600px) {
+    .chart {
+      display: none;
+    }
+  }
+</style>

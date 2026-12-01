@@ -39,8 +39,12 @@ const products = defineCollection({
       status: z.enum(['gelistiriliyor', 'beta', 'yayinda']),
       platforms: z.array(z.string()).default([]), // Web, Windows, AutoCAD eklentisi...
       features: z.array(z.string()).default([]),
+      // Yan kutudaki bilgi satırları: { label: 'Sürüm', value: '0.9.0' }
+      facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      // Ekran görüntüleri galerisi; tıklanınca büyür.
+      screenshots: z.array(z.object({ src: image(), caption: z.string() })).default([]),
       links: z
         .object({
           demo: z.url().optional(),
