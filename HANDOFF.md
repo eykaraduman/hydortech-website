@@ -24,10 +24,18 @@ günlük kullanım README.md'dedir; burada tekrarlanmaz.
   henüz gelmedi. Adres gelince yayındaki sayfalar, İngilizce sayfalar, kılavuz ve 404 denetlenecek.
 - **Alan adı:** `hydortech.com.tr`, Turhost'tan alındı. Cloudflare'e eklendi (Free plan), durumu
   **pending**. DNS taramasında hiç kayıt çıkmadı (MX dahil).
+- **Nameserver değişikliği (2026-12-01):** Kullanıcı Turhost panelinde nameserver'ları
+  Cloudflare'inkilerle değiştirdi. Aynı gün yapılan DNS sorgusunda değişiklik TRABİS'e henüz
+  işlenmemişti: `.tr` kaydı alan adını hâlâ `37.230.110.110` ve `37.230.111.111`'e (büyük olasılıkla
+  Turhost'un eski sunucuları) yönlendiriyor, bu sunucular sorguyu reddediyor, sonuç SERVFAIL.
+  DS kaydı yok, yani DNSSEC engel değil. Bu ağdan `ns1.nic.tr`'ye ulaşılamıyor; denetim için
+  Google DNS JSON API kullanıldı:
+  `curl -s "https://dns.google/resolve?name=hydortech.com.tr&type=NS"` (yanıttaki "Comment"
+  alanı reddeden sunucuları gösterir). Cloudflare'in nameserver'ları yanıtta görününce ve
+  Cloudflare'den "active" e-postası gelince 2. adıma geçilir. Kullanıcıya Turhost'ta işlemin
+  durumunu ve onay e-postası olup olmadığını kontrol etmesi söylendi.
 - **Sıradaki adımlar (kullanıcıda):**
-  1. Cloudflare Overview sayfasındaki iki nameserver'ı Turhost panelinde `hydortech.com.tr`'ye
-     yazmak, Turhost'unkileri silmek; DNSSEC açıksa önce kapatmak. `.com.tr` TRABİS üzerinden
-     işlendiği için etkinleşme saatler sürebilir.
+  1. ~~Turhost'ta nameserver değişikliği~~ (yapıldı, TRABİS'e işlenmesi bekleniyor).
   2. "Active" e-postası gelince: Worker → Settings → Domains & Routes → Custom domain olarak
      önce `www.hydortech.com.tr`, sonra `hydortech.com.tr`. A/CNAME kayıtları elle eklenmez,
      Cloudflare kendisi oluşturur (DNS sayfasındaki "Visitors cannot reach" önerileri yok sayılır).
