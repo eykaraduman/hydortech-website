@@ -1,0 +1,114 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+import { route, t, type Lang } from '../i18n/ui';
+import { services } from '../data/services';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div class="about">
+      <Logo inverse />
+      <p>{t(lang, 'footer.tagline')}</p>
+    </div>
+
+    <div>
+      <h3>{t(lang, 'nav.services')}</h3>
+      <ul>
+        {
+          services.map((s) => (
+            <li>
+              <a href={`${route(lang, 'services')}#${s.id}`}>{s.title[lang]}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3>{site.name}</h3>
+      <ul>
+        <li><a href={route(lang, 'about')}>{t(lang, 'nav.about')}</a></li>
+        <li><a href={route(lang, 'software')}>{t(lang, 'nav.software')}</a></li>
+        <li><a href={route(lang, 'contact')}>{t(lang, 'nav.contact')}</a></li>
+        <li><a href={route(lang, 'privacy')}>{t(lang, 'footer.privacy')}</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>{t(lang, 'nav.contact')}</h3>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {site.phone && <li><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
+        {site.address && <li>{site.address}</li>}
+        {site.linkedin && <li><a href={site.linkedin} rel="me">LinkedIn</a></li>}
+        {site.github && <li><a href={site.github} rel="me">GitHub</a></li>}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>© {year} {site.legalName}. {t(lang, 'footer.rights')}</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--c-navy);
+    color: #b9c8d8;
+    padding-top: 3.5rem;
+    font-size: 0.95rem;
+  }
+  .cols {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+  }
+  .about p {
+    margin-top: 1rem;
+    max-width: 18rem;
+  }
+  h3 {
+    color: #fff;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    margin-bottom: 0.45rem;
+  }
+  a {
+    color: #b9c8d8;
+    text-decoration: none;
+  }
+  a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .legal {
+    border-top: 1px solid rgb(255 255 255 / 12%);
+    margin-top: 2.5rem;
+    padding-block: 1.25rem;
+    font-size: 0.85rem;
+    color: #8ea2b7;
+  }
+  @media (max-width: 820px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+    .about {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

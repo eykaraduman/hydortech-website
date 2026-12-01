@@ -1,0 +1,91 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { slugOf } from '../i18n/content';
+import { route, t, type Lang, type UIKey } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'products'>;
+  lang: Lang;
+}
+const { entry, lang } = Astro.props;
+const d = entry.data;
+const href = `${route(lang, 'software')}${slugOf(entry)}/`;
+---
+
+<a class="prod" href={href}>
+  <div class="prod__head">
+    <span class="prod__glyph" aria-hidden="true">{d.name.slice(0, 1)}</span>
+    <div>
+      <h3>{d.name}</h3>
+      <div class="prod__tag">{d.tagline}</div>
+    </div>
+  </div>
+  <p>{d.summary}</p>
+  <div class="prod__meta">
+    <span class="badge">{t(lang, `product.status.${d.status}` as UIKey)}</span>
+    {d.draft && <span class="badge badge--draft">{t(lang, 'draft')}</span>}
+    {d.platforms.map((p) => <span class="chip">{p}</span>)}
+  </div>
+</a>
+
+<style>
+  .prod {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: #fff;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .prod:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+    color: inherit;
+  }
+  .prod__head {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .prod__glyph {
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 10px;
+    background: var(--c-navy);
+    color: var(--c-teal-light);
+    font: 700 1.25rem var(--font-mono);
+    flex: none;
+  }
+  h3 {
+    margin: 0;
+  }
+  .prod__tag {
+    font-size: 0.9rem;
+    color: var(--c-teal-dark);
+    font-weight: 550;
+  }
+  p {
+    color: var(--c-muted);
+    font-size: 0.97rem;
+  }
+  .prod__meta {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chip {
+    font-size: 0.78rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--c-line);
+    color: var(--c-muted);
+  }
+</style>

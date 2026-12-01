@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { route, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c =
+  lang === 'tr'
+    ? { title: 'Sayfa bulunamadı', body: 'Aradığınız sayfa taşınmış ya da kaldırılmış olabilir.', home: 'Ana sayfaya dön' }
+    : { title: 'Page not found', body: 'The page you are looking for may have been moved or removed.', home: 'Back to home' };
+---
+
+<Base lang={lang} title={c.title} description={c.body}>
+  <section class="section">
+    <div class="wrap nf">
+      <span class="code">404</span>
+      <h1>{c.title}</h1>
+      <p class="lead">{c.body}</p>
+      <a class="btn btn--primary" href={route(lang, 'home')}>{c.home}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+  }
+  .code {
+    font: 700 4rem var(--font-mono);
+    color: var(--c-teal);
+  }
+</style>

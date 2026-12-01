@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { hasTranslation, slugOf } from '../i18n/content';
+import { formatDate, otherLang, route, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'news'>;
+  lang: Lang;
+}
+const { entry, lang } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const slug = slugOf(entry);
+const other = otherLang(lang);
+const alt = (await hasTranslation('news', slug, other)) ? `${route(other, 'news')}${slug}/` : route(other, 'news');
+---
+
+<Base lang={lang} title={d.title} description={d.summary} alt={alt} active="news" image={d.cover?.src}>
+  <article>
+    <section class="page-hero">
+      <div class="wrap">
+        <a class="back" href={route(lang, 'news')}>← {t(lang, 'news.back')}</a>
+        <div>
+          <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
+          {d.draft && <span class="badge badge--draft">{t(lang, 'draft')}</span>}
+        </div>
+        <h1>{d.title}</h1>
+        <p class="lead">{d.summary}</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap prose">
+        {d.cover && <Image src={d.cover} alt={d.coverAlt ?? d.title} widths={[600, 1000, 1400]} sizes="(max-width: 800px) 100vw, 46rem" />}
+        <Content />
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+  time {
+    color: var(--c-muted);
+    margin-right: 0.5rem;
+  }
+  h1 {
+    margin-top: 0.5rem;
+  }
+</style>

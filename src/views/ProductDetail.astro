@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { hasTranslation, slugOf } from '../i18n/content';
+import { otherLang, route, t, type Lang, type UIKey } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'products'>;
+  lang: Lang;
+}
+const { entry, lang } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const slug = slugOf(entry);
+const other = otherLang(lang);
+const alt = (await hasTranslation('products', slug, other))
+  ? `${route(other, 'software')}${slug}/`
+  : route(other, 'software');
+const linkLabels = {
+  tr: { demo: 'Demoyu aç', docs: 'Belgeler', download: 'İndir' },
+  en: { demo: 'Open demo', docs: 'Documentation', download: 'Download' },
+}[lang];
+const links = (Object.entries(d.links) as [keyof typeof linkLabels, string | undefined][]).filter(([, v]) => v);
+---
+
+<Base lang={lang} title={d.name} description={d.summary} alt={alt} active="software" image={d.cover?.src}>
+  <section class="page-hero">
+    <div class="wrap">
+      <a class="back" href={route(lang, 'software')}>← {t(lang, 'nav.software')}</a>
+      <div class="badges">
+        <span class="badge">{t(lang, `product.status.${d.status}` as UIKey)}</span>
+        {d.draft && <span class="badge badge--draft">{t(lang, 'draft')}</span>}
+      </div>
+      <h1>{d.name}</h1>
+      <p class="lead">{d.tagline}</p>
+      {
+        links.length > 0 && (
+          <div class="btn-row" style="margin-top:1.5rem">
+            {links.map(([k, v], i) => (
+              <a class:list={['btn', i === 0 ? 'btn--primary' : 'btn--ghost']} href={v}>
+                {linkLabels[k]}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap layout">
+      <div class="prose">
+        {d.cover && <Image src={d.cover} alt={d.coverAlt ?? d.name} widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 46rem" />}
+        <p class="sum">{d.summary}</p>
+        <Content />
+      </div>
+      <aside class="side">
+        {
+          d.features.length > 0 && (
+            <>
+              <h3>{t(lang, 'product.features')}</h3>
+              <ul>
+                {d.features.map((f) => (
+                  <li>{f}</li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+        {
+          d.platforms.length > 0 && (
+            <>
+              <h3>{t(lang, 'product.platforms')}</h3>
+              <p>{d.platforms.join(' · ')}</p>
+            </>
+          )
+        }
+      </aside>
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .badges {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+  .sum {
+    font-size: 1.15rem;
+    color: var(--c-navy);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 20rem;
+    gap: 3rem;
+    align-items: start;
+  }
+  .side {
+    background: var(--c-sand);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .side h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .side h3:not(:first-child) {
+    margin-top: 1.5rem;
+  }
+  .side ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .side p {
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

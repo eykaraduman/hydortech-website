@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config/site';
+import { otherLang, route, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+// UYARI: Bu metin bir şablondur. Yayına almadan önce bir hukukçuya inceletin.
+---
+
+<Base lang={lang} title={t(lang, 'footer.privacy')} description={t(lang, 'footer.privacy')} alt={route(otherLang(lang), 'privacy')}>
+  <PageHero title={t(lang, 'footer.privacy')} />
+  <section class="section">
+    <div class="wrap prose">
+      {
+        lang === 'tr' ? (
+          <>
+            <p>
+              Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca veri sorumlusu sıfatıyla {site.legalName} tarafından hazırlanmıştır.
+            </p>
+            <h2>İşlenen kişisel veriler</h2>
+            <p>İletişim formu ya da e-posta yoluyla bize ilettiğiniz ad soyad, kurum, e-posta adresi ve mesaj içeriği.</p>
+            <h2>İşleme amacı ve hukuki sebep</h2>
+            <p>
+              Verileriniz yalnızca iletişim talebinizi yanıtlamak ve talep ettiğiniz hizmete ilişkin teklif sürecini yürütmek amacıyla, KVKK'nin 5. maddesinin 2. fıkrasının (c) ve (f) bentlerine dayanılarak işlenir.
+            </p>
+            <h2>Aktarım</h2>
+            <p>
+              Form gönderimleri, hizmet aldığımız form ve e-posta altyapısı sağlayıcıları üzerinden iletilir. Bu sağlayıcıların sunucuları yurt dışında bulunabilir. Verileriniz bunun dışında üçüncü kişilerle paylaşılmaz.
+            </p>
+            <h2>Çerezler</h2>
+            <p>Bu site reklam ya da takip amaçlı çerez kullanmaz.</p>
+            <h2>Haklarınız</h2>
+            <p>
+              KVKK'nin 11. maddesi kapsamındaki haklarınızı kullanmak için <a href={`mailto:${site.email}`}>{site.email}</a> adresine yazabilirsiniz.
+            </p>
+          </>
+        ) : (
+          <>
+            <p>
+              This notice is provided by {site.legalName} as data controller under the Turkish Personal Data Protection Law No. 6698 (KVKK).
+            </p>
+            <h2>Data we process</h2>
+            <p>The name, organization, email address and message content you send us via the contact form or email.</p>
+            <h2>Purpose and legal basis</h2>
+            <p>
+              Your data is processed solely to respond to your inquiry and to carry out any quotation process for the services you request, under Article 5(2)(c) and (f) of KVKK.
+            </p>
+            <h2>Transfers</h2>
+            <p>
+              Form submissions are delivered through our form and email service providers, whose servers may be located outside Türkiye. Your data is not otherwise shared with third parties.
+            </p>
+            <h2>Cookies</h2>
+            <p>This website does not use advertising or tracking cookies.</p>
+            <h2>Your rights</h2>
+            <p>
+              To exercise your rights under Article 11 of KVKK, please write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+            </p>
+          </>
+        )
+      }
+    </div>
+  </section>
+</Base>

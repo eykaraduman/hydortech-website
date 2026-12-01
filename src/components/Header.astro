@@ -1,0 +1,168 @@
+---
+import Logo from './Logo.astro';
+import { getNews, getProjects } from '../i18n/content';
+import { route, t, type Lang, type RouteKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  altHref: string;
+  active?: string;
+}
+const { lang, altHref, active } = Astro.props;
+
+// Projeler ve Haberler, içerik yayımlanana kadar menüde görünmez.
+const [projects, news] = await Promise.all([getProjects(lang), getNews(lang)]);
+
+const items: { key: RouteKey; label: string; show: boolean }[] = [
+  { key: 'services', label: t(lang, 'nav.services'), show: true },
+  { key: 'projects', label: t(lang, 'nav.projects'), show: projects.length > 0 },
+  { key: 'software', label: t(lang, 'nav.software'), show: true },
+  { key: 'news', label: t(lang, 'nav.news'), show: news.length > 0 },
+  { key: 'about', label: t(lang, 'nav.about'), show: true },
+];
+const nav = items.filter((i) => i.show);
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a href={route(lang, 'home')} class="brand" aria-label="HydorTech">
+      <Logo />
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={t(lang, 'nav.menu')}>
+      <span class="burger" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label={t(lang, 'nav.menu')}>
+        {
+          nav.map((i) => (
+            <a href={route(lang, i.key)} aria-current={active === i.key ? 'page' : undefined}>
+              {i.label}
+            </a>
+          ))
+        }
+        <a href={altHref} class="lang" hreflang={lang === 'tr' ? 'en' : 'tr'}>
+          {t(lang, 'lang.switch')}
+        </a>
+        <a href={route(lang, 'contact')} class="btn btn--primary nav-cta">{t(lang, 'nav.contact')}</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 92%);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.25rem;
+  }
+  .brand {
+    text-decoration: none;
+  }
+  .menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0.9rem 0.6rem;
+  }
+  .burger,
+  .burger::before,
+  .burger::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--c-navy);
+    border-radius: 2px;
+    position: relative;
+  }
+  .burger::before,
+  .burger::after {
+    content: '';
+    position: absolute;
+  }
+  .burger::before {
+    top: -7px;
+  }
+  .burger::after {
+    top: 7px;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .nav a {
+    color: var(--c-ink);
+    text-decoration: none;
+    font-weight: 550;
+    font-size: 0.97rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+  }
+  .nav a:hover {
+    color: var(--c-teal-dark);
+  }
+  .nav a[aria-current='page'] {
+    color: var(--c-teal-dark);
+    box-shadow: inset 0 -2px 0 var(--c-teal);
+    border-radius: 0;
+  }
+  .nav .lang {
+    color: var(--c-muted);
+    font-size: 0.9rem;
+  }
+  .nav .nav-cta {
+    color: #fff;
+    margin-left: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+  }
+  .nav .nav-cta:hover {
+    color: #fff;
+  }
+
+  @media (max-width: 899px) {
+    .menu-btn {
+      display: block;
+    }
+    .nav:not(.is-open) {
+      display: none;
+    }
+    .nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      background: #fff;
+      border-bottom: 1px solid var(--c-line);
+      padding: 0.75rem 1.25rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .nav a {
+      padding: 0.75rem 0.5rem;
+    }
+    .nav .nav-cta {
+      margin: 0.5rem 0 0;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('site-nav');
+  btn?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('is-open') ?? false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+</script>

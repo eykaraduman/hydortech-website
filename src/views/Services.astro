@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/services';
+import { otherLang, route, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = {
+  tr: {
+    desc: 'Baraj, gölet, sulama, taşkın koruma, hidroloji ve fizibilite alanlarında mühendislik hizmetleri ile mühendislik yazılımları.',
+    lead: 'Su kaynaklarının planlanmasından uygulama projesine kadar, kamu ve özel sektör işverenlerine mühendislik hizmeti veriyoruz.',
+  },
+  en: {
+    desc: 'Engineering services for dams, ponds, irrigation, flood protection, hydrology and feasibility, plus engineering software.',
+    lead: 'From water resources planning to construction design, we serve public and private sector clients.',
+  },
+}[lang];
+---
+
+<Base lang={lang} title={t(lang, 'nav.services')} description={c.desc} alt={route(otherLang(lang), 'services')} active="services">
+  <PageHero eyebrow={t(lang, 'nav.services')} title={t(lang, 'nav.services')} lead={c.lead} />
+
+  <section class="section">
+    <div class="wrap list">
+      {
+        services.map((s) => (
+          <article class="svc" id={s.id}>
+            <div class="svc__icon">
+              <ServiceIcon name={s.icon} />
+            </div>
+            <div>
+              <h2>{s.title[lang]}</h2>
+              <p class="svc__sum">{s.summary[lang]}</p>
+              <ul>
+                {s.items[lang].map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+              {s.id === 'yazilim' && <a href={route(lang, 'software')}>{t(lang, 'nav.software')} →</a>}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  .list {
+    display: grid;
+    gap: 0;
+  }
+  .svc {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1.5rem;
+    padding-block: 2.25rem;
+    border-bottom: 1px solid var(--c-line);
+    scroll-margin-top: 5rem;
+  }
+  .svc:first-child {
+    padding-top: 0;
+  }
+  .svc__icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    display: grid;
+    place-items: center;
+    background: var(--c-sand);
+    border-radius: 14px;
+  }
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .svc__sum {
+    color: var(--c-muted);
+    max-width: 42rem;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 0.35rem 2rem;
+    padding: 0;
+    list-style: none;
+    margin: 0 0 0.75rem;
+  }
+  li {
+    padding-left: 1.3rem;
+    position: relative;
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 0.55rem;
+    height: 2px;
+    background: var(--c-teal);
+  }
+  @media (max-width: 600px) {
+    .svc {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+</style>

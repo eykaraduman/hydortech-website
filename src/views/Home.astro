@@ -1,0 +1,246 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/services';
+import { getProducts, getProjects } from '../i18n/content';
+import { route, t, otherLang, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const projects = (await getProjects(lang)).filter((p) => p.data.featured).slice(0, 3);
+const products = (await getProducts(lang)).slice(0, 3);
+
+const c = {
+  tr: {
+    desc: 'HydorTech; baraj, gölet, sulama ve taşkın koruma projelerinde mühendislik hizmeti veren, su yapıları için yazılım geliştiren bir mühendislik firmasıdır.',
+    eyebrow: 'Su yapıları mühendisliği · Yazılım',
+    h1: 'Suyu yöneten yapıları tasarlıyor, onları hesaplayan yazılımları geliştiriyoruz.',
+    lead: 'Baraj, gölet, sulama ve taşkın koruma projelerinde etüt, planlama ve projelendirme hizmeti veriyoruz. Mühendislik birikimimizi yazılıma dönüştürerek hesabı hızlı, sonucu izlenebilir kılıyoruz.',
+    svcEyebrow: 'Hizmetler',
+    svcTitle: 'Havzadan tarlaya, su yapılarının her aşaması',
+    whyEyebrow: 'Neden HydorTech',
+    whyTitle: 'Mühendislik ve yazılım aynı ekipte',
+    why: [
+      ['Hesap tekrarlanabilir', 'Hidrolik ve statik hesaplarımızı kendi araçlarımızla yapıyoruz. Bir girdi değiştiğinde tüm proje dakikalar içinde güncellenir.'],
+      ['Ölçülebilir kalite', 'Hesap, çizim ve rapor aynı veriden üretilir. Tutarsızlık ve elle aktarım hatası en aza iner.'],
+      ['Sahaya yakın yazılım', 'Geliştirdiğimiz yazılımlar masa başında değil, gerçek projelerin ihtiyacından doğar.'],
+    ],
+    projTitle: 'Öne çıkan projeler',
+    prodEyebrow: 'Yazılım',
+    prodTitle: 'Mühendislik yazılımlarımız',
+    prodTeaser: 'Su yapıları projelerinde kendi kullandığımız hesap ve tasarım araçlarını ürünleştiriyoruz. İlk ürünlerimizi yakında burada tanıtacağız.',
+  },
+  en: {
+    desc: 'HydorTech is an engineering company providing design services for dams, ponds, irrigation and flood protection projects, and developing software for hydraulic structures.',
+    eyebrow: 'Hydraulic engineering · Software',
+    h1: 'We design the structures that manage water, and build the software that calculates them.',
+    lead: 'We provide surveys, planning and design for dams, ponds, irrigation and flood protection projects. By turning our engineering know-how into software, we make calculations fast and results traceable.',
+    svcEyebrow: 'Services',
+    svcTitle: 'From catchment to field, every stage of water infrastructure',
+    whyEyebrow: 'Why HydorTech',
+    whyTitle: 'Engineering and software in one team',
+    why: [
+      ['Repeatable calculations', 'We run hydraulic and structural calculations with our own tools. When an input changes, the whole project updates in minutes.'],
+      ['Measurable quality', 'Calculations, drawings and reports come from the same data, minimizing inconsistencies and manual transfer errors.'],
+      ['Software born in the field', 'Our software grows out of the needs of real projects, not the drawing board.'],
+    ],
+    projTitle: 'Featured projects',
+    prodEyebrow: 'Software',
+    prodTitle: 'Our engineering software',
+    prodTeaser: 'We are turning the calculation and design tools we use on our own projects into products. Our first releases will be introduced here soon.',
+  },
+}[lang];
+---
+
+<Base lang={lang} description={c.desc} alt={route(otherLang(lang), 'home')}>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="eyebrow">{c.eyebrow}</span>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={route(lang, 'contact')}>{t(lang, 'cta.contact')} →</a>
+          <a class="btn btn--ghost" href={route(lang, 'services')}>{t(lang, 'cta.services')}</a>
+        </div>
+      </div>
+      <HeroArt lang={lang} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">{c.svcEyebrow}</span>
+        <h2>{c.svcTitle}</h2>
+      </div>
+      <div class="grid">
+        {
+          services.map((s) => (
+            <a class:list={['card svc', { 'svc--wide': s.id === 'yazilim' }]} href={`${route(lang, 'services')}#${s.id}`}>
+              <ServiceIcon name={s.icon} />
+              <h3>{s.title[lang]}</h3>
+              <p>{s.summary[lang]}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">{c.whyEyebrow}</span>
+        <h2>{c.whyTitle}</h2>
+      </div>
+      <div class="why">
+        {
+          c.why.map(([title, body], i) => (
+            <div class="why__item">
+              <span class="why__n">0{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    projects.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <div class="head-row">
+            <h2>{c.projTitle}</h2>
+            <a href={route(lang, 'projects')}>{t(lang, 'cta.all')} →</a>
+          </div>
+          <div class="grid">
+            {projects.map((p) => <ProjectCard entry={p} lang={lang} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="section-head" style="margin:0">
+          <span class="eyebrow">{c.prodEyebrow}</span>
+          <h2>{c.prodTitle}</h2>
+        </div>
+        {products.length > 0 && <a href={route(lang, 'software')}>{t(lang, 'cta.all')} →</a>}
+      </div>
+      {
+        products.length > 0 ? (
+          <div class="grid">
+            {products.map((p) => <ProductCard entry={p} lang={lang} />)}
+          </div>
+        ) : (
+          <p class="lead">{c.prodTeaser}</p>
+        )
+      }
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(4rem, 8vw, 6rem);
+    background:
+      radial-gradient(50rem 30rem at 0% 0%, rgb(18 164 180 / 9%), transparent 60%),
+      linear-gradient(180deg, #fff, var(--c-sand));
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 2.9rem);
+  }
+  .hero .lead {
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 900px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .svc {
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .svc:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--c-teal-light);
+    color: inherit;
+  }
+  /* Yazılım kartı satırın tamamını kaplar: mühendislikten yazılıma geçişi vurgular. */
+  .svc--wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.25rem;
+    align-items: center;
+    background: var(--c-navy);
+    border-color: var(--c-navy);
+  }
+  .svc--wide :global(.svc-icon) {
+    grid-row: span 2;
+    stroke: #fff;
+  }
+  .svc--wide :global(.svc-icon .w) {
+    stroke: var(--c-teal-light);
+  }
+  .svc--wide h3 {
+    color: #fff;
+    margin: 0 0 0.25rem;
+  }
+  .svc--wide p {
+    color: #b9c8d8;
+    margin: 0;
+  }
+  .svc--wide:hover {
+    border-color: var(--c-teal);
+  }
+  .why {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .why__n {
+    font: 700 0.9rem var(--font-mono);
+    color: var(--c-teal-dark);
+  }
+  .why__item h3 {
+    margin-top: 0.5rem;
+  }
+  .why__item p {
+    color: var(--c-muted);
+  }
+  .head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .head-row h2 {
+    margin: 0;
+  }
+</style>

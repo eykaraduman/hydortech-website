@@ -1,0 +1,48 @@
+---
+import { route, t, type Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const text =
+  lang === 'tr'
+    ? {
+        title: 'Bir su yapısı projeniz mi var?',
+        body: 'Etüt aşamasından uygulama projesine kadar her adımda yanınızdayız. Kısa bir görüşmeyle başlayalım.',
+      }
+    : {
+        title: 'Planning a water project?',
+        body: 'We support you at every step, from preliminary studies to construction design. Let’s start with a short call.',
+      };
+---
+
+<section class="section section--navy cta">
+  <div class="wrap cta__inner">
+    <div>
+      <h2>{text.title}</h2>
+      <p>{text.body}</p>
+    </div>
+    <a class="btn btn--primary" href={route(lang, 'contact')}>{t(lang, 'cta.contact')} →</a>
+  </div>
+</section>
+
+<style>
+  .cta__inner {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .cta__inner > div {
+    max-width: 40rem;
+  }
+  .cta p {
+    margin: 0;
+  }
+  .cta {
+    background:
+      radial-gradient(60rem 20rem at 100% 0%, rgb(18 164 180 / 22%), transparent 60%),
+      var(--c-navy);
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getProducts } from '../i18n/content';
+import { otherLang, route, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const products = await getProducts(lang);
+const c = {
+  tr: {
+    desc: 'Su yapıları projeleri için HydorTech tarafından geliştirilen mühendislik yazılımları ve kuruma özel yazılım çözümleri.',
+    lead: 'Su yapıları projelerinde hesap, çizim ve raporlamayı hızlandıran yazılımlar geliştiriyoruz.',
+    customTitle: 'Kuruma özel yazılım',
+    customBody:
+      'Hazır ürünlerimizin yanında kurumların kendi iş akışlarına göre yazılım da geliştiriyoruz: proje takip sistemleri, hesap otomasyonları, CBS ve CAD entegrasyonları, saha veri toplama uygulamaları.',
+    stack: ['Hidrolik ve hidrolojik hesap', 'CAD ve CBS entegrasyonu', 'Web ve masaüstü uygulamaları', 'Raporlama otomasyonu'],
+  },
+  en: {
+    desc: 'Engineering software developed by HydorTech for hydraulic structures, and custom software solutions.',
+    lead: 'We build software that speeds up calculation, drafting and reporting on hydraulic engineering projects.',
+    customTitle: 'Custom software',
+    customBody:
+      'Alongside our products, we build software tailored to organizations’ workflows: project tracking systems, calculation automation, GIS and CAD integrations, and field data collection apps.',
+    stack: ['Hydraulic and hydrological calculation', 'CAD and GIS integration', 'Web and desktop applications', 'Report automation'],
+  },
+}[lang];
+---
+
+<Base lang={lang} title={t(lang, 'nav.software')} description={c.desc} alt={route(otherLang(lang), 'software')} active="software">
+  <PageHero eyebrow={t(lang, 'nav.software')} title={t(lang, 'nav.software')} lead={c.lead} />
+
+  <section class="section">
+    <div class="wrap">
+      {
+        products.length > 0 ? (
+          <div class="grid">
+            {products.map((p) => <ProductCard entry={p} lang={lang} />)}
+          </div>
+        ) : (
+          <div class="empty">
+            <h2>{t(lang, 'product.empty.title')}</h2>
+            <p>{t(lang, 'product.empty.text')}</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap custom">
+      <div>
+        <h2>{c.customTitle}</h2>
+        <p>{c.customBody}</p>
+        <a class="btn btn--primary" href={route(lang, 'contact')}>{t(lang, 'nav.contact')} →</a>
+      </div>
+      <ul>
+        {c.stack.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  .custom {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .custom p {
+    color: var(--c-muted);
+    margin-bottom: 1.5rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  li {
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-left: 3px solid var(--c-teal);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-weight: 550;
+    color: var(--c-navy);
+  }
+  @media (max-width: 800px) {
+    .custom {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

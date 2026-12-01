@@ -1,0 +1,236 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config/site';
+import { otherLang, route, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = {
+  tr: {
+    desc: 'HydorTech ile iletişime geçin: su yapıları projeleri ve mühendislik yazılımları.',
+    lead: 'Projenizi, ihtiyacınızı ya da sorunuzu kısaca anlatın. En geç iki iş günü içinde dönüş yapıyoruz.',
+    name: 'Ad soyad',
+    org: 'Kurum / firma',
+    email: 'E-posta',
+    topic: 'Konu',
+    topics: ['Mühendislik hizmeti', 'Yazılım ürünleri', 'Kuruma özel yazılım', 'Kariyer', 'Diğer'],
+    message: 'Mesajınız',
+    consentPre: '',
+    consentLink: 'KVKK Aydınlatma Metni',
+    consentPost: "'ni okudum, iletişim talebim için kişisel verilerimin işlenmesini kabul ediyorum.",
+    send: 'Gönder',
+    direct: 'Doğrudan ulaşın',
+    noForm: 'Bize e-postayla yazabilirsiniz:',
+  },
+  en: {
+    desc: 'Contact HydorTech about hydraulic engineering projects and engineering software.',
+    lead: 'Briefly describe your project, need or question. We reply within two business days.',
+    name: 'Full name',
+    org: 'Organization / company',
+    email: 'Email',
+    topic: 'Topic',
+    topics: ['Engineering services', 'Software products', 'Custom software', 'Careers', 'Other'],
+    message: 'Your message',
+    consentPre: 'I have read the ',
+    consentLink: 'Privacy Notice',
+    consentPost: ' and consent to the processing of my personal data for this inquiry.',
+    send: 'Send',
+    direct: 'Reach us directly',
+    noForm: 'You can write to us by email:',
+  },
+}[lang];
+---
+
+<Base lang={lang} title={t(lang, 'nav.contact')} description={c.desc} alt={route(otherLang(lang), 'contact')} active="contact">
+  <PageHero eyebrow={t(lang, 'nav.contact')} title={t(lang, 'cta.contact')} lead={c.lead} />
+
+  <section class="section">
+    <div class="wrap layout">
+      {
+        site.formEndpoint ? (
+          <form class="form" action={site.formEndpoint} method="POST">
+            <div class="row">
+              <label>
+                {c.name}
+                <input name="name" required autocomplete="name" />
+              </label>
+              <label>
+                {c.org}
+                <input name="organization" autocomplete="organization" />
+              </label>
+            </div>
+            <div class="row">
+              <label>
+                {c.email}
+                <input name="email" type="email" required autocomplete="email" />
+              </label>
+              <label>
+                {c.topic}
+                <select name="topic">
+                  {c.topics.map((x) => (
+                    <option>{x}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <label>
+              {c.message}
+              <textarea name="message" rows="6" required />
+            </label>
+            <label class="consent">
+              <input type="checkbox" name="consent" required />
+              <span>
+                {c.consentPre}
+                <a href={route(lang, 'privacy')}>{c.consentLink}</a>
+                {c.consentPost}
+              </span>
+            </label>
+            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn btn--primary" type="submit">
+              {c.send} →
+            </button>
+          </form>
+        ) : (
+          <div class="form noform">
+            <p>{c.noForm}</p>
+            <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+        )
+      }
+
+      <aside class="direct">
+        <h2>{c.direct}</h2>
+        <dl>
+          <dt>{c.email}</dt>
+          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          {
+            site.phone && (
+              <>
+                <dt>{lang === 'tr' ? 'Telefon' : 'Phone'}</dt>
+                <dd><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></dd>
+              </>
+            )
+          }
+          {
+            site.address && (
+              <>
+                <dt>{lang === 'tr' ? 'Adres' : 'Address'}</dt>
+                <dd>{site.address}</dd>
+              </>
+            )
+          }
+          {
+            !site.address && site.city && (
+              <>
+                <dt>{lang === 'tr' ? 'Konum' : 'Location'}</dt>
+                <dd>{site.city}</dd>
+              </>
+            )
+          }
+        </dl>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .form {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+  }
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.93rem;
+    color: var(--c-navy);
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-weight: 400;
+    color: var(--c-ink);
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #c4cfdb;
+    border-radius: 8px;
+    background: #fff;
+    width: 100%;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--c-teal);
+    outline-offset: 0;
+    border-color: var(--c-teal);
+  }
+  .consent {
+    display: flex;
+    gap: 0.6rem;
+    align-items: start;
+    font-weight: 400;
+    color: var(--c-muted);
+  }
+  .consent input {
+    width: auto;
+    margin-top: 0.3rem;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .form .btn {
+    justify-self: start;
+  }
+  .noform {
+    background: var(--c-sand);
+    border-radius: var(--radius);
+    padding: 2rem;
+  }
+  .mail {
+    font-size: 1.4rem;
+    font-weight: 650;
+  }
+  .direct {
+    background: var(--c-sand);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+  }
+  .direct h2 {
+    font-size: 1.2rem;
+  }
+  dl {
+    margin: 0;
+  }
+  dt {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--c-muted);
+    margin-top: 1rem;
+  }
+  dd {
+    margin: 0.2rem 0 0;
+    font-weight: 600;
+  }
+  @media (max-width: 800px) {
+    .layout,
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

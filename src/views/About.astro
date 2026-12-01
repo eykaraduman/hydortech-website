@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import { otherLang, route, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// Metinler başlangıç taslağıdır. Firmanın kendi hikâyesiyle değiştirin.
+const c = {
+  tr: {
+    desc: 'HydorTech; su yapıları mühendisliğini yazılım geliştirme ile birleştiren bir mühendislik firmasıdır.',
+    lead: 'Su yapıları mühendisliğini yazılım geliştirmeyle bir araya getiren bir ekibiz.',
+    story: [
+      `HydorTech, ${site.foundedYear} yılında su kaynakları ve su yapıları alanında deneyimli mühendisler tarafından kuruldu. Adını Yunancada su anlamına gelen "hydor" sözcüğünden alır.`,
+      'Baraj, gölet, sulama ve taşkın koruma projelerinde etüt, planlama ve projelendirme hizmeti veriyoruz. Projelerde kullandığımız hesap ve tasarım araçlarını kendimiz geliştiriyor, bu araçları zamanla başka mühendislerin de kullanabileceği ürünlere dönüştürüyoruz.',
+    ],
+    valuesTitle: 'Çalışma ilkelerimiz',
+    values: [
+      ['Mühendislik doğruluğu', 'Her hesabın kaynağı, varsayımı ve sonucu izlenebilir olmalı.'],
+      ['Yönetmeliklere uyum', 'Projelerimizi DSİ teknik şartnameleri ve ilgili yönetmeliklere uygun hazırlıyoruz.'],
+      ['Açık iletişim', 'İşverenle düzenli, şeffaf ve zamanında bilgi paylaşımı.'],
+      ['Sürekli gelişim', 'Her projeden öğrendiğimizi bir sonraki projeye ve yazılımlarımıza aktarıyoruz.'],
+    ],
+    teamTitle: 'Ekibimiz',
+    teamText: 'Kadro bilgileri ve uzmanlık alanları yakında bu sayfada yer alacak.',
+  },
+  en: {
+    desc: 'HydorTech is an engineering company that brings together hydraulic engineering and software development.',
+    lead: 'We are a team that brings hydraulic engineering and software development together.',
+    story: [
+      `HydorTech was founded in ${site.foundedYear} by engineers experienced in water resources and hydraulic structures. Its name comes from "hydor", the Greek word for water.`,
+      'We provide surveys, planning and design for dam, pond, irrigation and flood protection projects. We build the calculation and design tools we use on our own projects, and over time turn them into products other engineers can use too.',
+    ],
+    valuesTitle: 'How we work',
+    values: [
+      ['Engineering accuracy', 'Every calculation’s source, assumptions and results should be traceable.'],
+      ['Code compliance', 'Our designs follow the technical specifications of DSİ (State Hydraulic Works) and applicable regulations.'],
+      ['Open communication', 'Regular, transparent and timely information sharing with our clients.'],
+      ['Continuous improvement', 'What we learn on each project feeds into the next one and into our software.'],
+    ],
+    teamTitle: 'Our team',
+    teamText: 'Team members and areas of expertise will be listed on this page soon.',
+  },
+}[lang];
+---
+
+<Base lang={lang} title={t(lang, 'nav.about')} description={c.desc} alt={route(otherLang(lang), 'about')} active="about">
+  <PageHero eyebrow={t(lang, 'nav.about')} title={t(lang, 'nav.about')} lead={c.lead} />
+
+  <section class="section">
+    <div class="wrap prose">
+      {c.story.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <h2>{c.valuesTitle}</h2>
+      <div class="grid values">
+        {
+          c.values.map(([title, body]) => (
+            <div class="card">
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{c.teamTitle}</h2>
+      <p class="lead">{c.teamText}</p>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  .values {
+    margin-top: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  }
+  .values h3 {
+    margin-top: 0;
+  }
+  .values p {
+    margin: 0;
+  }
+</style>
