@@ -1,7 +1,7 @@
 // Firma bilgileri. Sitenin her yerinde buradan okunur; tek yerden güncellenir.
 export const site = {
   name: 'HydorTech',
-  legalName: 'HydorTech Mühendislik ve Yazılım', // Ticaret sicilindeki tam unvanla değiştirin.
+  legalName: 'HydorTech Proje İnşaat Yazılım Anonim Şirketi', // Ticaret sicilindeki tam unvan
   email: 'info@hydortech.com.tr', // Cloudflare Email Routing ile yönlendirilir.
   phone: '+90 312 472 78 10', // Boş bırakılırsa gösterilmez.
   // Sayfada görünen adres. Boş bırakılırsa gösterilmez.

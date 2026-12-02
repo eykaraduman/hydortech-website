@@ -53,8 +53,16 @@ kodu 6); öyle olursa `--resolve "ad:port:188.114.96.7"` ile Cloudflare IP'si el
 
 ### Sıradaki adımlar (kullanıcıda)
 
-3. Google Search Console kaydı (asıl adres `https://hydortech.com.tr`; doğrulama DNS TXT kaydıyla
-   Cloudflare'den yapılabilir). Kullanıcıya önerildi, henüz başlanmadı.
+3. Search Console'da URL denetimiyle `https://hydortech.com.tr/` ve `/en/` için dizine ekleme
+   isteği (kullanıcıya söylendi; yapılıp yapılmadığı bilinmiyor). Birkaç gün sonra Sayfalar raporu.
+
+### Google Search Console (tamam, 2026-12-02)
+
+"Alan adı" türünde mülk `hydortech.com.tr`; sahiplik DNS TXT kaydıyla
+(`google-site-verification=…`) doğrulandı. Bu kayıt silinmemeli. Site haritası tam adresle
+gönderildi: `https://hydortech.com.tr/sitemap-index.xml` (alan adı mülkünde yalnız dosya adı
+kabul edilmiyor). `public/robots.txt` tarama izni ve sitemap satırı verir; Cloudflare kendi
+"content signals" açıklamalarını başına ekler.
 
 ### E-posta (tamam)
 
@@ -106,9 +114,9 @@ Presiyometre'nin C# hesap çekirdeği tarayıcıya konmaz (geri çözülebilir, 
 
 ## Yayından önce kullanıcıda bekleyen işler
 
-- `src/config/site.ts`: ticaret sicilindeki tam unvan (`legalName` hâlâ taslak). Adres ve telefon
-  2026-12-02'de girildi; kullanıcıya bunların barsu.com.tr'dekiyle aynı olduğu hatırlatıldı
-  (ortak ofis varsayıldı).
+- Firma bilgileri tamam (2026-12-02): unvan "HydorTech Proje İnşaat Yazılım Anonim Şirketi",
+  adres ve telefon. Adres ve telefonun barsu.com.tr'dekiyle aynı olduğu kullanıcıya hatırlatıldı
+  (ortak ofis varsayıldı). İsteğe bağlı: workers.dev üretim adresi kapatılabilir.
 - Alan adı bağlandı (`hydortech.com.tr`), asıl adres kök; `info@hydortech.com.tr` çalışıyor.
 - `formEndpoint` (Formspree vb.). Boşken iletişim sayfası e-posta bağlantısı, deneme formu
   e-posta programında hazır ileti açar.
