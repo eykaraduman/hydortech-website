@@ -104,6 +104,8 @@ const c = {
       <aside class="direct">
         <h2>{c.direct}</h2>
         <dl>
+          <dt>{lang === 'tr' ? 'Unvan' : 'Company'}</dt>
+          <dd>{site.legalName}</dd>
           <dt>{c.email}</dt>
           <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
           {
