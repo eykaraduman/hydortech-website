@@ -1,11 +1,12 @@
 // HydorTech Worker: sitenin statik dosyalarını sunar, /api/* isteklerini karşılar.
 //
-// POST /api/deneme  Presiyometre deneme sürümü isteği. Başvuruyu doğrular (bal kabı,
-//                   zorunlu alanlar, KVKK onayı, Cloudflare Turnstile) ve FORM_EPOSTA
-//                   bağlamasıyla e-postayla iletir. "Yanıtla" başvuranın adresidir.
+// POST /api/deneme    Presiyometre deneme sürümü isteği
+// POST /api/iletisim  İletişim formu
 //
-// İstek JSON yanıt bekliyorsa (Accept: application/json) JSON döner; düz form
-// gönderiminde (JavaScript kapalı) sonuç sorgu dizesiyle forma geri yönlendirilir.
+// Her form aynı yoldan geçer (formIstegi): bal kabı, zorunlu alanlar, KVKK onayı,
+// Cloudflare Turnstile doğrulaması, sonra FORM_EPOSTA bağlamasıyla e-posta. "Yanıtla"
+// formu dolduranın adresidir. İstek JSON yanıt bekliyorsa (Accept: application/json)
+// JSON döner; düz form gönderiminde sonuç sorgu dizesiyle forma geri yönlendirilir.
 //
 // Gerekenler (wrangler.jsonc ve Cloudflare paneli):
 //   send_email bağlaması FORM_EPOSTA  (hedef: doğrulanmış adres)
@@ -16,48 +17,74 @@
 import { EmailMessage } from 'cloudflare:email';
 import { createMimeMessage, Mailbox } from 'mimetext';
 
-const SINIR = { kisa: 200, uzun: 2000 };
+const SINIR = { kisa: 200, uzun: 5000 };
 const EPOSTA = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// Form tanımları. alanlar: [form alanı adı, e-postadaki etiket, uzun mu]
+const FORMLAR = {
+  '/api/deneme': {
+    baslik: 'Presiyometre deneme sürümü isteği',
+    alanlar: [
+      ['ad', 'Ad soyad'],
+      ['kurum', 'Kurum / firma'],
+      ['eposta', 'E-posta'],
+      ['telefon', 'Telefon'],
+      ['isletim-sistemi', 'İşletim sistemi'],
+      ['kullanim', 'Kullanım'],
+      ['not', 'Not', true],
+    ],
+    zorunlu: ['ad', 'kurum', 'eposta'],
+    konu: (f) => `Presiyometre deneme isteği: ${f.ad} (${f.kurum})`,
+    geri: { tr: '/yazilim/presiyometre/deneme/', en: '/en/software/presiyometre/trial/' },
+  },
+  '/api/iletisim': {
+    baslik: 'İletişim formu',
+    alanlar: [
+      ['ad', 'Ad soyad'],
+      ['kurum', 'Kurum / firma'],
+      ['eposta', 'E-posta'],
+      ['konu', 'Konu'],
+      ['mesaj', 'Mesaj', true],
+    ],
+    zorunlu: ['ad', 'eposta', 'mesaj'],
+    konu: (f) => `İletişim formu: ${f.konu || 'Genel'} · ${f.ad}${f.kurum ? ` (${f.kurum})` : ''}`,
+    geri: { tr: '/iletisim/', en: '/en/contact/' },
+  },
+};
+
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/api/deneme') {
+    const form = FORMLAR[url.pathname];
+    if (form) {
       if (request.method !== 'POST') return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
-      return denemeIstegi(request, env);
+      return formIstegi(request, env, form);
     }
     if (url.pathname.startsWith('/api/')) return new Response('Not Found', { status: 404 });
     return env.ASSETS.fetch(request);
   },
 };
 
-async function denemeIstegi(request, env) {
+async function formIstegi(request, env, form) {
   const json = (request.headers.get('Accept') ?? '').includes('application/json');
   let veri;
   try {
     veri = await request.formData();
   } catch {
-    return sonuc(request, json, 400, 'gecersiz');
+    return sonuc(request, json, form, 400, 'gecersiz');
   }
   const al = (ad, sinir = SINIR.kisa) => String(veri.get(ad) ?? '').trim().slice(0, sinir);
   const dil = al('dil') === 'en' ? 'en' : 'tr';
+  const don = (status, durum) => sonuc(request, json, form, status, durum, dil);
 
   // Bal kabı: insanlar görmez, robotlar doldurur. Robota başarılı gibi görünür, e-posta gitmez.
-  if (al('_gotcha')) return sonuc(request, json, 200, 'tamam', dil);
+  if (al('_gotcha')) return don(200, 'tamam');
 
-  const f = {
-    ad: al('ad'),
-    kurum: al('kurum'),
-    eposta: al('eposta'),
-    telefon: al('telefon'),
-    isletimSistemi: al('isletim-sistemi'),
-    kullanim: al('kullanim'),
-    not: al('not', SINIR.uzun),
-    kvkk: al('kvkk'),
-  };
-  if (!f.ad || !f.kurum || !EPOSTA.test(f.eposta) || !f.kvkk) return sonuc(request, json, 400, 'eksik', dil);
+  const f = Object.fromEntries(form.alanlar.map(([ad, , uzun]) => [ad, al(ad, uzun ? SINIR.uzun : SINIR.kisa)]));
+  const eksik = form.zorunlu.some((ad) => !f[ad]) || !EPOSTA.test(f.eposta) || !al('kvkk');
+  if (eksik) return don(400, 'eksik');
 
-  if (!env.TURNSTILE_SECRET || !env.FORM_EPOSTA || !env.FORM_GONDEREN || !env.FORM_ALICI) return sonuc(request, json, 503, 'kapali', dil);
+  if (!env.TURNSTILE_SECRET || !env.FORM_EPOSTA || !env.FORM_GONDEREN || !env.FORM_ALICI) return don(503, 'kapali');
 
   const turnstile = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
@@ -66,30 +93,29 @@ async function denemeIstegi(request, env) {
       response: al('cf-turnstile-response', 4096),
       remoteip: request.headers.get('CF-Connecting-IP') ?? '',
     }),
-  }).then((r) => r.json()).catch(() => ({ success: false }));
-  if (!turnstile.success) return sonuc(request, json, 403, 'dogrulama', dil);
+  })
+    .then((r) => r.json())
+    .catch(() => ({ success: false }));
+  if (!turnstile.success) return don(403, 'dogrulama');
 
   const zaman = new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' });
+  const kisa = form.alanlar.filter(([, , uzun]) => !uzun);
+  const uzunlar = form.alanlar.filter(([, , uzun]) => uzun);
+  const genislik = Math.max(...kisa.map(([, etiket]) => etiket.length), 'Sayfa dili'.length) + 2;
+  const satir = (etiket, deger) => `${(etiket + ':').padEnd(genislik)}${deger || '-'}`;
   const satirlar = [
-    'Presiyometre deneme sürümü isteği',
+    form.baslik,
     '',
-    `Ad soyad:        ${f.ad}`,
-    `Kurum / firma:   ${f.kurum}`,
-    `E-posta:         ${f.eposta}`,
-    `Telefon:         ${f.telefon || '-'}`,
-    `İşletim sistemi: ${f.isletimSistemi || '-'}`,
-    `Kullanım:        ${f.kullanim || '-'}`,
-    `Sayfa dili:      ${dil === 'tr' ? 'Türkçe' : 'İngilizce'}`,
-    `KVKK onayı:      verildi`,
-    `Zaman:           ${zaman} (TSİ)`,
-    `Ülke:            ${request.cf?.country ?? '-'}`,
-    '',
-    'Not:',
-    f.not || '-',
+    ...kisa.map(([ad, etiket]) => satir(etiket, f[ad])),
+    satir('Sayfa dili', dil === 'tr' ? 'Türkçe' : 'İngilizce'),
+    satir('KVKK onayı', 'verildi'),
+    satir('Zaman', `${zaman} (TSİ)`),
+    satir('Ülke', request.cf?.country),
+    ...uzunlar.flatMap(([ad, etiket]) => ['', `${etiket}:`, f[ad] || '-']),
     '',
     '--',
-    'Bu ileti hydortech.com.tr deneme sürümü formundan gönderildi.',
-    'Yanıtla dediğinizde başvurana yazarsınız.',
+    'Bu ileti hydortech.com.tr web sitesindeki formdan gönderildi.',
+    'Yanıtla dediğinizde formu dolduran kişiye yazarsınız.',
   ];
 
   try {
@@ -97,26 +123,25 @@ async function denemeIstegi(request, env) {
     msg.setSender({ name: 'HydorTech web sitesi', addr: env.FORM_GONDEREN });
     msg.setRecipient(env.FORM_ALICI);
     msg.setHeader('Reply-To', new Mailbox({ name: f.ad, addr: f.eposta }));
-    msg.setSubject(`Presiyometre deneme isteği: ${f.ad} (${f.kurum})`);
+    msg.setSubject(form.konu(f));
     // Gövde Türkçe karakter içerir; 7bit beyanı yanlış olurdu.
     msg.addMessage({ contentType: 'text/plain', data: satirlar.join('\n'), encoding: '8bit' });
     await env.FORM_EPOSTA.send(new EmailMessage(env.FORM_GONDEREN, env.FORM_ALICI, msg.asRaw()));
   } catch (e) {
-    console.error('deneme e-postası gönderilemedi', e);
-    return sonuc(request, json, 502, 'gonderilemedi', dil);
+    console.error('form e-postası gönderilemedi', e);
+    return don(502, 'gonderilemedi');
   }
-  return sonuc(request, json, 200, 'tamam', dil);
+  return don(200, 'tamam');
 }
 
 // Sonuç: JSON ya da forma geri yönlendirme (?durum=…#form-sonuc).
-function sonuc(request, json, status, durum, dil = 'tr') {
+function sonuc(request, json, form, status, durum, dil = 'tr') {
   if (json) {
     return new Response(JSON.stringify({ ok: durum === 'tamam', durum }), {
       status,
       headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
     });
   }
-  const yol = dil === 'en' ? '/en/software/presiyometre/trial/' : '/yazilim/presiyometre/deneme/';
-  const hedef = new URL(`${yol}?durum=${durum}#form-sonuc`, request.url);
+  const hedef = new URL(`${form.geri[dil]}?durum=${durum}#form-sonuc`, request.url);
   return Response.redirect(hedef.toString(), 303);
 }

@@ -22,6 +22,13 @@ const c = {
     consentLink: 'KVKK Aydınlatma Metni',
     consentPost: "'ni okudum, iletişim talebim için kişisel verilerimin işlenmesini kabul ediyorum.",
     send: 'Gönder',
+    sending: 'Gönderiliyor…',
+    msgs: {
+      tamam: 'Teşekkürler, iletiniz bize ulaştı. En geç iki iş günü içinde dönüş yapıyoruz.',
+      eksik: 'Lütfen ad, e-posta ve mesaj alanlarını doldurun ve KVKK onayını işaretleyin.',
+      dogrulama: 'Güvenlik doğrulaması tamamlanamadı. Kutucuğun onaylanmasını bekleyip yeniden deneyin.',
+      hata: 'İletiniz şu an gönderilemedi. Lütfen info@hydortech.com.tr adresine yazın.',
+    },
     direct: 'Doğrudan ulaşın',
     noForm: 'Bize e-postayla yazabilirsiniz:',
   },
@@ -38,38 +45,56 @@ const c = {
     consentLink: 'Privacy Notice',
     consentPost: ' and consent to the processing of my personal data for this inquiry.',
     send: 'Send',
+    sending: 'Sending…',
+    msgs: {
+      tamam: 'Thank you, your message has reached us. We reply within two business days.',
+      eksik: 'Please fill in your name, email and message, and tick the privacy consent.',
+      dogrulama: 'The security check could not be completed. Wait for the box to confirm, then try again.',
+      hata: 'Your message could not be sent right now. Please write to info@hydortech.com.tr.',
+    },
     direct: 'Reach us directly',
     noForm: 'You can write to us by email:',
   },
 }[lang];
+// Turnstile anahtarı varsa form Worker'a (/api/iletisim) gönderilir; yoksa e-posta bağlantısı gösterilir.
+const useApi = Boolean(site.turnstileSiteKey);
 ---
 
 <Base lang={lang} title={t(lang, 'nav.contact')} description={c.desc} alt={route(otherLang(lang), 'contact')} active="contact">
+  {useApi && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
   <PageHero eyebrow={t(lang, 'nav.contact')} title={t(lang, 'cta.contact')} lead={c.lead} />
 
   <section class="section">
     <div class="wrap layout">
       {
-        site.formEndpoint ? (
-          <form class="form" action={site.formEndpoint} method="POST">
+        useApi ? (
+          <form
+            class="form"
+            action="/api/iletisim"
+            method="POST"
+            data-api="true"
+            data-msgs={JSON.stringify(c.msgs)}
+            data-sending={c.sending}
+          >
+            <input type="hidden" name="dil" value={lang} />
             <div class="row">
               <label>
                 {c.name}
-                <input name="name" required autocomplete="name" />
+                <input name="ad" required autocomplete="name" />
               </label>
               <label>
                 {c.org}
-                <input name="organization" autocomplete="organization" />
+                <input name="kurum" autocomplete="organization" />
               </label>
             </div>
             <div class="row">
               <label>
                 {c.email}
-                <input name="email" type="email" required autocomplete="email" />
+                <input name="eposta" type="email" required autocomplete="email" />
               </label>
               <label>
                 {c.topic}
-                <select name="topic">
+                <select name="konu">
                   {c.topics.map((x) => (
                     <option>{x}</option>
                   ))}
@@ -78,10 +103,10 @@ const c = {
             </div>
             <label>
               {c.message}
-              <textarea name="message" rows="6" required />
+              <textarea name="mesaj" rows="6" required maxlength="5000" />
             </label>
             <label class="consent">
-              <input type="checkbox" name="consent" required />
+              <input type="checkbox" name="kvkk" required />
               <span>
                 {c.consentPre}
                 <a href={route(lang, 'privacy')}>{c.consentLink}</a>
@@ -89,9 +114,11 @@ const c = {
               </span>
             </label>
             <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-language={lang} />
             <button class="btn btn--primary" type="submit">
               {c.send} →
             </button>
+            <p class="result" id="form-sonuc" role="status" aria-live="polite" hidden />
           </form>
         ) : (
           <div class="form noform">
@@ -191,6 +218,20 @@ const c = {
     width: auto;
     margin-top: 0.3rem;
   }
+  .result {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-weight: 550;
+  }
+  .result[data-ok='true'] {
+    background: #e3f5ec;
+    color: #145c3a;
+  }
+  .result[data-ok='false'] {
+    background: #fdecec;
+    color: #8a1f1f;
+  }
   .hp {
     position: absolute;
     left: -9999px;
@@ -236,3 +277,10 @@ const c = {
     }
   }
 </style>
+
+<script>
+  import { initApiForm } from '../scripts/api-form';
+
+  const form = document.querySelector<HTMLFormElement>('form.form');
+  if (form) initApiForm(form);
+</script>

@@ -303,54 +303,11 @@ const useMail = !useApi;
 </style>
 
 <script>
-  type Msgs = Record<'tamam' | 'eksik' | 'dogrulama' | 'hata', string>;
+  import { initApiForm } from '../scripts/api-form';
+
   const form = document.querySelector<HTMLFormElement>('form.form');
-  const out = document.getElementById('form-sonuc');
-  const msgs: Msgs = JSON.parse(form?.dataset.msgs ?? '{}');
-  const show = (durum: string) => {
-    if (!out) return;
-    const key = (durum in msgs ? durum : 'hata') as keyof Msgs;
-    out.textContent = msgs[key];
-    out.dataset.ok = String(key === 'tamam');
-    out.hidden = false;
-  };
-
-  // Worker gönderiminden geri yönlendirildiyse (?durum=…) sonucu göster.
-  const durum = new URLSearchParams(location.search).get('durum');
-  if (durum) show(durum);
-
-  // Turnstile anahtarı varsa: başvuruyu Worker'a gönder, sonucu sayfada göster.
-  if (form?.dataset.api) {
-    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
-    const label = btn?.textContent ?? '';
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = form.dataset.sending ?? label;
-      }
-      let sonuc = 'hata';
-      try {
-        const r = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' },
-        });
-        sonuc = (await r.json()).durum ?? 'hata';
-      } catch {
-        sonuc = 'hata';
-      }
-      show(sonuc);
-      if (sonuc === 'tamam') form.reset();
-      // Turnstile belirteci tek kullanımlıktır; her denemeden sonra yenilenir.
-      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
-      if (btn) {
-        btn.disabled = false;
-        btn.textContent = label;
-      }
-    });
-  }
+  // Turnstile anahtarı varsa başvuru Worker'a gider, sonuç sayfada gösterilir.
+  if (form) initApiForm(form);
 
   // Turnstile anahtarı yoksa: bilgileri e-posta programında hazır bir iletiye dönüştür.
   if (form?.dataset.mail) {

@@ -64,11 +64,15 @@ gönderildi: `https://hydortech.com.tr/sitemap-index.xml` (alan adı mülkünde 
 kabul edilmiyor). `public/robots.txt` tarama izni ve sitemap satırı verir; Cloudflare kendi
 "content signals" açıklamalarını başına ekler.
 
-### Deneme formu e-postası (devrede, 2026-12-02)
+### Form e-postaları: deneme sürümü ve iletişim (devrede, 2026-12-02)
 
 Deneme sürümü formu (`/yazilim/presiyometre/deneme/`, `/en/software/presiyometre/trial/`)
-Worker'daki `POST /api/deneme` alıcısına gönderilir; başvuru e-postayla iletilir
-(`worker/index.js`). Kullanıcının seçimi: Formspree değil Cloudflare Worker (veri üçüncü
+`POST /api/deneme`'ye, iletişim formu (`/iletisim/`, `/en/contact/`) `POST /api/iletisim`'e
+gönderilir; ikisi de e-postayla `hydortechnic@gmail.com`'a iletilir (`worker/index.js`).
+Worker'daki `FORMLAR` tablosu her formun alanlarını, zorunlularını, e-posta konusunu ve
+dönüş sayfasını tanımlar; yeni form bu tabloya eklenir. Ön yüzün ortak betiği
+`src/scripts/api-form.ts` (`initApiForm`). Deneme formunun gerçek gönderimi kullanıcı
+tarafından denendi, e-posta ulaştı. Kullanıcının seçimi: Formspree değil Cloudflare Worker (veri üçüncü
 firmaya gitmez, ücretsiz).
 
 - `wrangler.jsonc`: `main: worker/index.js`, `assets.run_worker_first: ["/api/*"]` (yalnız
@@ -94,8 +98,9 @@ firmaya gitmez, ücretsiz).
   sınamayı Python'la UTF-8 gövdeyle ya da tarayıcıdan yapın. 2026-12-02'de uçtan uca
   sınandı: Worker yanıtı, e-posta başlıkları ve gövde (Türkçe karakterler), tarayıcıda
   sonuç iletisi.
-- İletişim formu henüz bu alıcıyı kullanmıyor (`site.formEndpoint` boş, sayfada e-posta
-  bağlantısı var); istenirse aynı Worker'a ikinci bir uç eklenir.
+- `site.formEndpoint` (Formspree) kaldırıldı; iki form da Worker'ı kullanır. Turnstile site
+  anahtarı boşaltılırsa deneme formu e-posta programını açar, iletişim sayfası yalnız
+  e-posta bağlantısı gösterir.
 
 ### E-posta (tamam)
 
