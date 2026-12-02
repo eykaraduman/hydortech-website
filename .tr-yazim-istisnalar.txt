@@ -22,3 +22,6 @@ kanaletli
 öntanımlıları
 geoteknik
 Geoteknik
+önkonsolidasyon
+Önkonsolidasyon
+Presiyometresi

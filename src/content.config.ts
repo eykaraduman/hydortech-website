@@ -74,6 +74,25 @@ const news = defineCollection({
     }),
 });
 
+// Teknik yazılar: src/content/yazilar/tr/*.md (İngilizceler en/ altında).
+// Formüller $…$ ve $$…$$ ile yazılır, derlemede KaTeX'le dizilir.
+const yazilar = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/yazilar' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      date: z.coerce.date(),
+      updated: z.coerce.date().optional(),
+      tags: z.array(z.string()).default([]),
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      // Yazının ilgili olduğu ürün sayfası, sonunda tanıtım kutusu olarak gösterilir.
+      product: z.string().optional(),
+      draft: z.boolean().default(false),
+    }),
+});
+
 // Presiyometre çevrimiçi kılavuzu. Dosyalar scripts/kilavuz-aktar.mjs ile programın
 // yardımından üretilir; elle değiştirilmez.
 const kilavuz = defineCollection({
@@ -86,4 +105,4 @@ const kilavuz = defineCollection({
   }),
 });
 
-export const collections = { projects, products, news, kilavuz };
+export const collections = { projects, products, news, kilavuz, yazilar };

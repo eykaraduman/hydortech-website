@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { getNews, getProjects } from '../i18n/content';
+import { getNews, getProjects, getYazilar } from '../i18n/content';
 import { route, t, type Lang, type RouteKey } from '../i18n/ui';
 
 interface Props {
@@ -10,13 +10,14 @@ interface Props {
 }
 const { lang, altHref, active } = Astro.props;
 
-// Projeler ve Haberler, içerik yayımlanana kadar menüde görünmez.
-const [projects, news] = await Promise.all([getProjects(lang), getNews(lang)]);
+// Projeler, Teknik Yazılar ve Haberler, içerik yayımlanana kadar menüde görünmez.
+const [projects, news, yazilar] = await Promise.all([getProjects(lang), getNews(lang), getYazilar(lang)]);
 
 const items: { key: RouteKey; label: string; show: boolean }[] = [
   { key: 'services', label: t(lang, 'nav.services'), show: true },
   { key: 'projects', label: t(lang, 'nav.projects'), show: projects.length > 0 },
   { key: 'software', label: t(lang, 'nav.software'), show: true },
+  { key: 'articles', label: t(lang, 'nav.articles'), show: yazilar.length > 0 },
   { key: 'news', label: t(lang, 'nav.news'), show: news.length > 0 },
   { key: 'about', label: t(lang, 'nav.about'), show: true },
 ];

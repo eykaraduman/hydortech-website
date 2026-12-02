@@ -1,0 +1,229 @@
+---
+// Teknik yazı sayfası. Formüller derlemede KaTeX'le dizilir; burada yalnız CSS'i yüklenir.
+import 'katex/dist/katex.min.css';
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { hasTranslation, slugOf } from '../i18n/content';
+import { site } from '../config/site';
+import { formatDate, otherLang, route, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'yazilar'>;
+  lang: Lang;
+}
+const { entry, lang } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const slug = slugOf(entry);
+const other = otherLang(lang);
+const alt = (await hasTranslation('yazilar', slug, other)) ? `${route(other, 'articles')}${slug}/` : route(other, 'articles');
+const okuma = Math.max(1, Math.round((entry.body ?? '').split(/\s+/).length / 200));
+
+const urun =
+  d.product === 'presiyometre'
+    ? lang === 'tr'
+      ? {
+          baslik: 'Presiyometre programında',
+          metin: 'Bu yazıdaki hesapların hepsi Presiyometre programının kendi hesap çekirdeğinden alınmıştır. Program kalibrasyondan sonuç raporuna kadar deneyin değerlendirmesini, taşıma gücü ve oturma hesabını tek yerde yapar.',
+          urun: { href: '/yazilim/presiyometre/', label: 'Programı inceleyin' },
+          deneme: { href: '/yazilim/presiyometre/deneme/', label: 'Deneme sürümü isteyin' },
+        }
+      : {
+          baslik: 'In the Presiyometre software',
+          metin: 'All calculations in this article come from the calculation core of the Presiyometre software, which handles the full test evaluation, bearing capacity and settlement in one place.',
+          urun: { href: '/en/software/presiyometre/', label: 'Explore the software' },
+          deneme: { href: '/en/software/presiyometre/trial/', label: 'Request a trial' },
+        }
+    : null;
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: d.title,
+  description: d.summary,
+  datePublished: d.date.toISOString().slice(0, 10),
+  ...(d.updated ? { dateModified: d.updated.toISOString().slice(0, 10) } : {}),
+  inLanguage: lang === 'tr' ? 'tr-TR' : 'en-US',
+  author: { '@type': 'Organization', name: site.legalName, url: Astro.site?.toString() },
+  publisher: { '@type': 'Organization', name: site.legalName },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+  keywords: d.tags.join(', '),
+};
+---
+
+<Base lang={lang} title={d.title} description={d.summary} alt={alt} active="articles" image={d.cover?.src}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <article>
+    <header class="page-hero">
+      <div class="wrap head">
+        <a class="back" href={route(lang, 'articles')}>← {t(lang, 'articles.back')}</a>
+        <div class="meta">
+          <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
+          <span>{okuma} {t(lang, 'articles.read')}</span>
+          {
+            d.updated && (
+              <span>
+                {t(lang, 'articles.updated')}: {formatDate(d.updated, lang)}
+              </span>
+            )
+          }
+          {d.draft && <span class="badge badge--draft">{t(lang, 'draft')}</span>}
+        </div>
+        <h1>{d.title}</h1>
+        <p class="lead">{d.summary}</p>
+        {
+          d.tags.length > 0 && (
+            <div class="tags">
+              {d.tags.map((tag) => (
+                <span>{tag}</span>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="prose yazi">
+          {d.cover && <Image src={d.cover} alt={d.coverAlt ?? d.title} widths={[700, 1100]} sizes="(max-width: 800px) 100vw, 46rem" />}
+          <Content />
+        </div>
+
+        {
+          urun && (
+            <aside class="urun">
+              <h2>{urun.baslik}</h2>
+              <p>{urun.metin}</p>
+              <div class="btn-row">
+                <a class="btn btn--primary" href={urun.deneme.href}>
+                  {urun.deneme.label} →
+                </a>
+                <a class="btn btn--ghost" href={urun.urun.href}>
+                  {urun.urun.label}
+                </a>
+              </div>
+            </aside>
+          )
+        }
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .head {
+    max-width: 52rem;
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    align-items: center;
+    color: var(--c-muted);
+    font-size: 0.92rem;
+    margin-bottom: 0.6rem;
+  }
+  .head h1 {
+    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+  .tags span {
+    font-size: 0.8rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--c-stone);
+    background: #fff;
+    color: var(--c-muted);
+  }
+
+  .yazi {
+    max-width: 46rem;
+  }
+  .yazi :global(h2) {
+    scroll-margin-top: 5.5rem;
+  }
+  .yazi :global(table) {
+    display: block;
+    overflow-x: auto;
+    margin-bottom: 1.25rem;
+  }
+  .yazi :global(th) {
+    background: var(--c-sand);
+    color: var(--c-navy);
+    white-space: nowrap;
+  }
+  .yazi :global(td) {
+    vertical-align: top;
+  }
+  .yazi :global(td:has(> .katex:only-child)),
+  .yazi :global(th:has(> .katex:only-child)) {
+    white-space: nowrap;
+  }
+  /* Blok formüller ortalanır, sığmazsa yatay kayar */
+  .yazi :global(.math-block) {
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 1.25rem 0 1.5rem;
+    padding: 0.25rem 0;
+  }
+  .yazi :global(.katex) {
+    font-size: 1.08em;
+  }
+  .yazi :global(img) {
+    border: 1px solid var(--c-line);
+    background: #fff;
+  }
+  /* Şekil altyazısı: görselden hemen sonra gelen italik paragraf */
+  .yazi :global(p:has(> img) + p:has(> em:only-child)) {
+    font-size: 0.92rem;
+    color: var(--c-muted);
+    margin-top: -0.5rem;
+  }
+  .yazi :global(blockquote) {
+    margin: 1.5rem 0;
+    padding: 0.9rem 1.2rem;
+    background: var(--c-sand);
+    border-left: 3px solid var(--c-teal);
+    border-radius: 0 8px 8px 0;
+  }
+  .yazi :global(blockquote p:last-child) {
+    margin: 0;
+  }
+
+  .urun {
+    max-width: 46rem;
+    margin-top: 3rem;
+    padding: 1.6rem 1.8rem;
+    border-radius: var(--radius);
+    background: var(--c-navy);
+    color: #cfe0ef;
+  }
+  .urun h2 {
+    color: #fff;
+    font-size: 1.25rem;
+  }
+  .urun p {
+    margin-bottom: 1.25rem;
+  }
+  .urun .btn--ghost {
+    color: #fff;
+    border-color: rgb(255 255 255 / 55%);
+  }
+  .urun .btn--ghost:hover {
+    background: #fff;
+    color: var(--c-navy);
+  }
+</style>

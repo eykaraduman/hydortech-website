@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Lang } from './ui';
 
-type Name = 'projects' | 'products' | 'news';
+type Name = 'projects' | 'products' | 'news' | 'yazilar';
 
 // Taslaklar yalnız `npm run dev` sırasında görünür, yayına çıkmaz.
 const showDrafts = import.meta.env.DEV;
@@ -33,6 +33,11 @@ export async function getProducts(lang: Lang) {
 
 export async function getNews(lang: Lang) {
   const list = await getLocalized('news', lang);
+  return list.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}
+
+export async function getYazilar(lang: Lang) {
+  const list = await getLocalized('yazilar', lang);
   return list.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 

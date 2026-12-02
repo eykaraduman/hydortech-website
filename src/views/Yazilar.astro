@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { getYazilar, slugOf } from '../i18n/content';
+import { formatDate, otherLang, route, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const yazilar = await getYazilar(lang);
+const okuma = (body = '') => Math.max(1, Math.round(body.split(/\s+/).length / 200));
+---
+
+<Base lang={lang} title={t(lang, 'nav.articles')} description={t(lang, 'articles.lead')} alt={route(otherLang(lang), 'articles')} active="articles">
+  <PageHero eyebrow={t(lang, 'nav.articles')} title={t(lang, 'nav.articles')} lead={t(lang, 'articles.lead')} />
+  <section class="section">
+    <div class="wrap">
+      {
+        yazilar.length > 0 ? (
+          <ul class="list">
+            {yazilar.map((y) => (
+              <li>
+                <div class="meta">
+                  <time datetime={y.data.date.toISOString()}>{formatDate(y.data.date, lang)}</time>
+                  <span>
+                    {okuma(y.body)} {t(lang, 'articles.read')}
+                  </span>
+                  {y.data.draft && <span class="badge badge--draft">{t(lang, 'draft')}</span>}
+                </div>
+                <h2>
+                  <a href={`${route(lang, 'articles')}${slugOf(y)}/`}>{y.data.title}</a>
+                </h2>
+                <p>{y.data.summary}</p>
+                {y.data.tags.length > 0 && (
+                  <div class="tags">
+                    {y.data.tags.map((tag) => (
+                      <span>{tag}</span>
+                    ))}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="empty">
+            <h2>{t(lang, 'articles.empty.title')}</h2>
+            <p>{t(lang, 'articles.empty.text')}</p>
+            {lang === 'en' && (
+              <p>
+                <a href={route('tr', 'articles')}>Teknik Yazılar (Turkish) →</a>
+              </p>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 52rem;
+  }
+  li {
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+  li:first-child {
+    padding-top: 0;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    align-items: center;
+    color: var(--c-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.5rem;
+  }
+  h2 a {
+    color: var(--c-navy);
+    text-decoration: none;
+  }
+  h2 a:hover {
+    color: var(--c-teal-dark);
+  }
+  p {
+    color: var(--c-muted);
+    margin: 0;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+  }
+  .tags span {
+    font-size: 0.8rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--c-line);
+    color: var(--c-muted);
+  }
+</style>
