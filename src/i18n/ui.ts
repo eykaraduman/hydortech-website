@@ -40,9 +40,9 @@ export const ui = {
     'project.status.tasarim': 'Tasarım aşamasında',
     'project.status.devam': 'Devam ediyor',
     'project.status.tamamlandi': 'Tamamlandı',
-    'project.empty.title': 'İlk projelerimiz yakında burada',
+    'project.empty.title': 'Proje sayfalarımız hazırlanıyor',
     'project.empty.text':
-      'HydorTech yeni kurulan bir firma. Tamamlanan ve süren projelerimizi bu sayfada yayımlayacağız. Bu arada hizmet alanlarımıza göz atabilir ya da bizimle doğrudan iletişime geçebilirsiniz.',
+      'Tamamlanan ve süren projelerimizi bu sayfada yayımlamaya hazırlanıyoruz. Bu arada hizmet alanlarımıza göz atabilir ya da bizimle doğrudan iletişime geçebilirsiniz.',
     'product.status.gelistiriliyor': 'Geliştiriliyor',
     'product.status.beta': 'Beta',
     'product.status.yayinda': 'Yayında',
@@ -94,9 +94,9 @@ export const ui = {
     'project.status.tasarim': 'In design',
     'project.status.devam': 'Ongoing',
     'project.status.tamamlandi': 'Completed',
-    'project.empty.title': 'Our first projects will appear here soon',
+    'project.empty.title': 'Our project pages are being prepared',
     'project.empty.text':
-      'HydorTech is a newly founded company. Completed and ongoing projects will be published on this page. In the meantime, take a look at our services or get in touch with us directly.',
+      'We are preparing to publish our completed and ongoing projects on this page. In the meantime, take a look at our services or get in touch with us directly.',
     'product.status.gelistiriliyor': 'In development',
     'product.status.beta': 'Beta',
     'product.status.yayinda': 'Available',

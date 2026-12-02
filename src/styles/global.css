@@ -209,6 +209,14 @@ p {
 .prose {
   max-width: 46rem;
 }
+/* "wrap prose" birlikteyken sütun ortalanmasın: kapsayıcı tam genişlikte kalır,
+   içerik dar sütun olarak başlıkla aynı sol hizaya yaslanır. */
+.wrap.prose {
+  max-width: none;
+}
+.wrap.prose > * {
+  max-width: 46rem;
+}
 .prose h2 {
   margin-top: 2em;
   font-size: 1.5rem;

@@ -23,5 +23,5 @@ export const site = {
   // programında hazır bir ileti açar, iletişim sayfası yalnız e-posta bağlantısı gösterir.
   // Gizli anahtar (TURNSTILE_SECRET) Cloudflare'de Worker ayarlarına girilir.
   turnstileSiteKey: '0x4AAAAAAGcTKWPADbgbE2f0',
-  foundedYear: 2026,
+  foundedYear: 2012,
 };
