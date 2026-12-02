@@ -8,43 +8,60 @@ günlük kullanım README.md'dedir; burada tekrarlanmaz.
 
 - Astro 7 ile Türkçe ve İngilizce statik site. Türkçe kökte (`/hizmetler/`), İngilizce `/en/` altında.
 - 40 sayfa hatasız derleniyor, `astro check` temiz, iç bağlantı denetimi 1202 bağlantıda sorunsuz.
-- Depo: https://github.com/eykaraduman/hydortech-website (özel). Son commit `b07e8d4`, `main`.
+- Depo: https://github.com/eykaraduman/hydortech-website (özel), dal `main`.
   `site-guncellemeleri` dalı `main`'e birleştirildi, artık gereksiz (yerelde ve GitHub'da duruyor, silinebilir).
-  Bu dosya (HANDOFF.md) henüz commit edilmedi.
 - Git kimliği: esen.yalim <esen.yalim@gmail.com> (genel git ayarından).
 
-## Yayın ve alan adı (2026-12-01 itibarıyla)
+## Yayın ve alan adı (son denetim 2026-12-01)
 
-- **Cloudflare Workers** projesi `hydortech-website` oluşturuldu (Pages değil; Cloudflare yeni
-  hesabı Workers akışına aldı). GitHub `main`'e bağlı: build `npm run build`, deploy
-  `npx wrangler deploy`, preview build açık. Workers akışında "Framework preset" yoktur; yerini
-  `wrangler.jsonc` tutar (dist/ statik dosyalar, bulunamayan adreste 404 sayfası).
-  `npx wrangler deploy --dry-run` yerelde 119 dosyayla başarılı.
-- **Doğrulanmadı:** ilk başarılı dağıtım ve `….workers.dev` adresi. Kullanıcıdan adres istendi,
-  henüz gelmedi. Adres gelince yayındaki sayfalar, İngilizce sayfalar, kılavuz ve 404 denetlenecek.
-- **Alan adı:** `hydortech.com.tr`, Turhost'tan alındı. Cloudflare'e eklendi (Free plan), durumu
-  **pending**. DNS taramasında hiç kayıt çıkmadı (MX dahil).
-- **Nameserver değişikliği (2026-12-01):** Kullanıcı Turhost panelinde nameserver'ları
-  Cloudflare'inkilerle değiştirdi. Aynı gün yapılan DNS sorgusunda değişiklik TRABİS'e henüz
-  işlenmemişti: `.tr` kaydı alan adını hâlâ `37.230.110.110` ve `37.230.111.111`'e (büyük olasılıkla
-  Turhost'un eski sunucuları) yönlendiriyor, bu sunucular sorguyu reddediyor, sonuç SERVFAIL.
-  DS kaydı yok, yani DNSSEC engel değil. Bu ağdan `ns1.nic.tr`'ye ulaşılamıyor; denetim için
-  Google DNS JSON API kullanıldı:
-  `curl -s "https://dns.google/resolve?name=hydortech.com.tr&type=NS"` (yanıttaki "Comment"
-  alanı reddeden sunucuları gösterir). Cloudflare'in nameserver'ları yanıtta görününce ve
-  Cloudflare'den "active" e-postası gelince 2. adıma geçilir. Kullanıcıya Turhost'ta işlemin
-  durumunu ve onay e-postası olup olmadığını kontrol etmesi söylendi.
-- **Sıradaki adımlar (kullanıcıda):**
-  1. ~~Turhost'ta nameserver değişikliği~~ (yapıldı, TRABİS'e işlenmesi bekleniyor).
-  2. "Active" e-postası gelince: Worker → Settings → Domains & Routes → Custom domain olarak
-     önce `www.hydortech.com.tr`, sonra `hydortech.com.tr`. A/CNAME kayıtları elle eklenmez,
-     Cloudflare kendisi oluşturur (DNS sayfasındaki "Visitors cannot reach" önerileri yok sayılır).
-  3. Rules → Redirect Rules → "Redirect from root to WWW" şablonu: asıl adres `www`.
-     `astro.config.mjs` → `SITE` zaten `https://www.hydortech.com.tr`; kod değişikliği gerekmez.
-  4. **E-posta:** MX kaydı yok, `info@hydortech.com.tr`'ye gelen e-posta geri döner; sitenin her
-     yerinde bu adres yazıyor. Önerilen: Cloudflare Email Routing ile kullanıcının Gmail'ine
-     yönlendirme (alan adı etkinleşince). Kurumsal e-posta tercih edilirse ona göre MX.
-  5. Sonra Google Search Console kaydı.
+**Site yayında: https://hydortech.com.tr** (geçerli SSL). Asıl adres köktür (kullanıcı kararı,
+2026-12-02): `astro.config.mjs` → `SITE`; canonical, sitemap ve hreflang buna göre üretilir.
+Cloudflare'de hazır şablonlar arasında yalnız "WWW to root" vardı; o kural etkin ve `www`'yu köke
+301 ile yönlendiriyor. Cloudflare adresi: https://hydortech-website.ekaraduman.workers.dev
+
+- **Cloudflare Workers** projesi `hydortech-website`, hesap `ekaraduman` (Pages değil; Cloudflare
+  yeni hesabı Workers akışına aldı). GitHub `main`'e bağlı: her gönderim yeniden dağıtır. Build
+  `npm run build`, deploy `npx wrangler deploy`, preview build açık. Workers akışında
+  "Framework preset" yoktur; yerini `wrangler.jsonc` tutar (dist/ statik dosyalar, bulunamayan
+  adreste 404 sayfası).
+- **Yayında denetlenen ve sorunsuz olanlar:** ana sayfa, `/en/`, Hizmetler, Presiyometre, kılavuz,
+  deneme formu, İngilizce sürüm notları (200); sitemap, favicon, og.png; `/hizmetler` →
+  `/hizmetler/` (307); olmayan adres sitenin 404 sayfası (404).
+- **Alan adı** `hydortech.com.tr`: Turhost'tan alındı, Cloudflare'de (Free plan) **active**.
+  Nameserver'lar `vern.ns.cloudflare.com`, `sasha.ns.cloudflare.com`. DNSSEC (DS) yok.
+- **Custom domain:** `www.hydortech.com.tr` ve `hydortech.com.tr` Worker'a bağlandı; ikisi de
+  Cloudflare IP'lerine çözülüyor (188.114.96.7, 188.114.97.7).
+
+### Açık sorun
+
+**`http` → `https` yönlendirmesi çalışmıyordu:** `http://` adresleri 200 veriyordu (SSL/TLS özetinde
+son 24 saatte 189 güvensiz istek). Kullanıcıya zone sayfasında SSL/TLS → Edge Certificates →
+Always Use HTTPS'i açması, bulamazsa Rules → Templates → "Redirect from HTTP to HTTPS" şablonunu
+kullanması söylendi. SSL/TLS şifreleme modu "Full"; Worker'da kaynak sunucu olmadığı için sorun değil.
+
+Yeniden denetim:
+
+```
+for u in https://www.hydortech.com.tr/ "https://www.hydortech.com.tr/hizmetler/?a=1" http://hydortech.com.tr/ http://www.hydortech.com.tr/en/; do
+  curl -s -o /dev/null --max-time 15 -w " %{http_code} -> %{redirect_url}   $u
+" "$u"
+done
+```
+
+Hepsi 301 ve hedef `https://hydortech.com.tr/...` olmalı (`http://www` iki adımda gelebilir).
+Bu ağın yerel DNS'i bir ara kök alan adı için eski negatif yanıtı önbellekte tuttu (`curl` çıkış
+kodu 6); öyle olursa `--resolve "ad:port:188.114.96.7"` ile Cloudflare IP'si elle verilir.
+
+### Sıradaki adımlar (kullanıcıda)
+
+3. Google Search Console kaydı (https yönlendirmesi düzelince; asıl adres `https://hydortech.com.tr`).
+
+### E-posta (tamam)
+
+Cloudflare Email Routing açık (MX `route1-3.mx.cloudflare.net`, SPF TXT). Kural:
+`info@hydortech.com.tr` → `hydortechnic@gmail.com` (doğrulandı, deneme e-postası ulaştı).
+Catch-all → Drop (diğer adresler silinir; yeni adres gerekirse ayrı kural eklenir).
+Yalnız gelen e-posta yönlenir; Gmail'den yanıt `hydortechnic@gmail.com` adresinden gider.
 
 ## Verilmiş kararlar ve gerekçeleri
 
@@ -90,8 +107,7 @@ Presiyometre'nin C# hesap çekirdeği tarayıcıya konmaz (geri çözülebilir, 
 ## Yayından önce kullanıcıda bekleyen işler
 
 - `src/config/site.ts`: tam unvan, gerçek e-posta, telefon, adres (şimdiki e-posta ve şehir geçici).
-- Alan adı kesinleşti (`hydortech.com.tr`); `SITE` ve `info@hydortech.com.tr` zaten bununla uyumlu.
-  E-posta yönlendirmesi kurulmadan bu adres çalışmaz (yukarıda, Yayın ve alan adı → 4).
+- Alan adı bağlandı (`hydortech.com.tr`), asıl adres kök; `info@hydortech.com.tr` çalışıyor.
 - `formEndpoint` (Formspree vb.). Boşken iletişim sayfası e-posta bağlantısı, deneme formu
   e-posta programında hazır ileti açar.
 - KVKK metni (`src/views/Privacy.astro`) hukukçuya inceletilecek.

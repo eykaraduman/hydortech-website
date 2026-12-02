@@ -4,8 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import trHeadingIds from './src/lib/rehype-tr-slug.mjs';
 
-// Alan adı kesinleşince burayı güncelleyin.
-const SITE = 'https://www.hydortech.com.tr';
+// Sitenin tek asıl adresi. www'lu adres Cloudflare'deki yönlendirme kuralıyla buraya gelir.
+const SITE = 'https://hydortech.com.tr';
 
 export default defineConfig({
   site: SITE,
