@@ -82,7 +82,7 @@ Program SAP2000 olmadan çalışır. İsteyen, sonuçları SAP2000'de de görebi
 - **Metin modeli (.\$2k):** elemanlar, zemin yayları, yük desenleri, hareketli yük tanımı, deprem durumları ve kombinasyonlar programdaki hesapla aynıdır. Dosya SAP2000 v15 ve sonraki sürümlerde içe aktarılır, SAP2000 aynı sonuçları verir.
 - **SAP2000 v15'te çöz:** bilgisayarda SAP2000 v15 kuruluysa program modeli doğrudan kurar, çözer ve .sdb olarak kaydeder.
 
-Programın sonuçları SAP2000 v15 çözümleriyle karşılaştırılarak doğrulanmıştır. Eski SAP2000 eklentisinin .ktm dosyaları da içe aktarılabilir.
+Programın sonuçları SAP2000 v15 çözümleriyle karşılaştırılarak doğrulanmıştır.
 
 ## Deneme ve lisans
 

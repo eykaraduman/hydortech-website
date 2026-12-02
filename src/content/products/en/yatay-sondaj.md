@@ -8,7 +8,7 @@ facts:
   - { label: "Version", value: "3.0.0" }
   - { label: "Platform", value: "Windows 10 and 11 (64-bit)" }
   - { label: "Interface language", value: "Turkish" }
-  - { label: "Report output", value: "PDF; Excel for the earlier method" }
+  - { label: "Report output", value: "PDF" }
   - { label: "Method", value: "DSİ HY-01 R02 (2023); method of the earlier SAP2000 add-in" }
   - { label: "SAP2000", value: "Not required; .$2k export, direct solution with v15" }
   - { label: "License", value: "30-day free trial; license tied to the computer" }
@@ -76,7 +76,7 @@ Each check is shown on a card with its value, limit and status:
 
 ## Report
 
-The PDF calculation report covers the inputs, load calculation, model, force diagrams, checks, and sketches of the thrust wall and isolators. It is previewed in the application. For the earlier method, the Excel template of the earlier add-in can also be filled in.
+The PDF calculation report covers the inputs, load calculation, model, force diagrams, checks, and sketches of the thrust wall and isolators. It is previewed in the application.
 
 ## Working with SAP2000
 

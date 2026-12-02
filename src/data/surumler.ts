@@ -198,13 +198,11 @@ export const kutuMenfezSurumleri: Surum[] = [
           tr: [
             'Girdilerden sonuca dokuz bölümlük PDF hesap raporu, program içinde önizleme',
             'SAP2000 metin modeli (.$2k); SAP2000 v15 kuruluysa modeli kurup çözme',
-            'Eski eklentinin .ktm dosyalarını içe aktarma',
             '30 gün tam işlevli deneme; bilgisayara bağlı lisans',
           ],
           en: [
             'Nine-section PDF calculation report, from inputs to conclusions, with an in-app preview',
             'SAP2000 text model (.$2k); builds and solves the model when SAP2000 v15 is installed',
-            'Import of .ktm files from the earlier add-in',
             '30-day full-featured trial; license tied to the computer',
           ],
         },
@@ -287,14 +285,12 @@ export const yataySondajSurumleri: Surum[] = [
         maddeler: {
           tr: [
             'PDF hesap raporu: girdiler, yükler, model, kesit tesiri diyagramları, tahkikler, itme duvarı ve izolatör krokileri',
-            'Eski yöntem için Excel raporu',
             'SAP2000 metin modeli (.$2k); SAP2000 v15 kuruluysa modeli kurup çözme',
             'Kesit tesirleri, şekil değiştirme, gerilme ve deplasman çizelgeleri',
             '30 gün tam işlevli deneme; bilgisayara bağlı lisans',
           ],
           en: [
             'PDF calculation report: inputs, loads, model, force diagrams, checks, thrust wall and isolator sketches',
-            'Excel report for the earlier method',
             'SAP2000 text model (.$2k); builds and solves the model when SAP2000 v15 is installed',
             'Force diagrams, deformed shape, stress and displacement tables',
             '30-day full-featured trial; license tied to the computer',

@@ -82,7 +82,7 @@ The software runs without SAP2000. If you want to see the results in SAP2000 as 
 - **Text model (.\$2k):** members, soil springs, load patterns, moving load definitions, seismic cases and combinations match the calculation in the software. The file imports into SAP2000 v15 and later, and SAP2000 gives the same results.
 - **Solve in SAP2000 v15:** if SAP2000 v15 is installed, the software builds the model, runs it and saves it as an .sdb file.
 
-The results have been verified against SAP2000 v15 solutions. Files from the earlier SAP2000 add-in (.ktm) can also be imported.
+The results have been verified against SAP2000 v15 solutions.
 
 ## Trial and license
 

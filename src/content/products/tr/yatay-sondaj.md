@@ -8,7 +8,7 @@ facts:
   - { label: "Sürüm", value: "3.0.0" }
   - { label: "Platform", value: "Windows 10 ve 11 (64 bit)" }
   - { label: "Arayüz dili", value: "Türkçe" }
-  - { label: "Rapor çıktısı", value: "PDF; eski yöntem için Excel" }
+  - { label: "Rapor çıktısı", value: "PDF" }
   - { label: "Hesap yöntemi", value: "DSİ HY-01 R02 (2023); eski SAP2000 eklentisinin yöntemi" }
   - { label: "SAP2000", value: "Gerekmez; .$2k aktarımı, v15 ile doğrudan çözüm" }
   - { label: "Lisans", value: "30 gün ücretsiz deneme; bilgisayara bağlı lisans" }
@@ -76,7 +76,7 @@ Her tahkik bir kartta değeri, sınırı ve durumuyla gösterilir:
 
 ## Rapor
 
-PDF hesap raporu girdileri, yük hesabını, modeli, kesit tesiri diyagramlarını, tahkikleri ve itme duvarı ile izolatör krokilerini içerir. Rapor program içinde önizlenir. Eski yöntem için eski eklentinin Excel şablonu da doldurulabilir.
+PDF hesap raporu girdileri, yük hesabını, modeli, kesit tesiri diyagramlarını, tahkikleri ve itme duvarı ile izolatör krokilerini içerir. Rapor program içinde önizlenir.
 
 ## SAP2000 ile birlikte
 
