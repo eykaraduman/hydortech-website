@@ -17,6 +17,11 @@ export const site = {
   city: 'Ankara',
   linkedin: '', // Örnek: 'https://www.linkedin.com/company/hydortech'
   github: '',
+  // Cloudflare Turnstile site anahtarı (herkese açık). Doluyken deneme sürümü formu
+  // Worker'daki /api/deneme alıcısına gönderilir ve e-posta kendiliğinden gider.
+  // Boşken form, ziyaretçinin e-posta programında hazır bir ileti açar.
+  // Gizli anahtar (TURNSTILE_SECRET) Cloudflare'de Worker ayarlarına girilir.
+  turnstileSiteKey: '',
   // İletişim formu için Formspree (formspree.io) gibi bir servisin adresi.
   // Boş bırakılırsa form yerine e-posta bağlantısı gösterilir.
   formEndpoint: '',

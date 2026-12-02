@@ -1,12 +1,26 @@
-// Cloudflare Workers dağıtım ayarı. Site yalnız statik dosyalardan oluşur:
-// `npm run build` çıktısı dist/ klasörü olduğu gibi yayımlanır, sunucu kodu yoktur.
+// Cloudflare Workers dağıtım ayarı.
+// - Statik site: `npm run build` çıktısı dist/ klasörü olduğu gibi yayımlanır.
+// - Yalnız /api/* istekleri worker/index.js'e gider (form alıcısı); geri kalan her şey
+//   doğrudan statik dosyalardan sunulur.
+// - TURNSTILE_SECRET gizli değişkeni Cloudflare panelinden girilir, bu dosyada durmaz.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "hydortech-website",
   "compatibility_date": "2026-11-01",
+  // mimetext kütüphanesi Buffer kullanır.
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // Bulunamayan adreslerde sitenin 404 sayfası gösterilir.
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Form e-postaları yalnız bu doğrulanmış adrese gönderilebilir (Email Routing → Destination addresses).
+  "send_email": [{ "name": "FORM_EPOSTA", "destination_address": "hydortechnic@gmail.com" }],
+  "vars": {
+    "FORM_GONDEREN": "form@hydortech.com.tr",
+    "FORM_ALICI": "hydortechnic@gmail.com"
   }
 }

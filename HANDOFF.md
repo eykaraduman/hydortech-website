@@ -64,6 +64,39 @@ gönderildi: `https://hydortech.com.tr/sitemap-index.xml` (alan adı mülkünde 
 kabul edilmiyor). `public/robots.txt` tarama izni ve sitemap satırı verir; Cloudflare kendi
 "content signals" açıklamalarını başına ekler.
 
+### Deneme formu e-postası (kod hazır, Turnstile anahtarı bekleniyor)
+
+Deneme sürümü formu (`/yazilim/presiyometre/deneme/`, `/en/software/presiyometre/trial/`)
+Worker'daki `POST /api/deneme` alıcısına gönderilir; başvuru e-postayla iletilir
+(`worker/index.js`). Kullanıcının seçimi: Formspree değil Cloudflare Worker (veri üçüncü
+firmaya gitmez, ücretsiz).
+
+- `wrangler.jsonc`: `main: worker/index.js`, `assets.run_worker_first: ["/api/*"]` (yalnız
+  API Worker'dan geçer), `send_email` bağlaması `FORM_EPOSTA` (hedef `hydortechnic@gmail.com`,
+  Email Routing'de doğrulanmış), `vars`: `FORM_GONDEREN=form@hydortech.com.tr`,
+  `FORM_ALICI`. `nodejs_compat` gerekli (mimetext Buffer kullanır).
+- Denetimler: bal kabı `_gotcha`, zorunlu alanlar ve KVKK onayı, Turnstile. "Yanıtla"
+  başvuranın adresidir. Accept JSON ise JSON, değilse forma `?durum=…` ile 303 yönlendirme.
+- **Geçiş anahtarı:** `src/config/site.ts` → `turnstileSiteKey`. Boşken form eskisi gibi
+  e-posta programını açar (şu anki durum); doluyken Worker'a gönderir. Kod bu yüzden
+  anahtar gelmeden güvenle yayına alındı.
+- **Kullanıcıda bekleyen:** (1) Cloudflare → Turnstile → widget: alan adı `hydortech.com.tr`,
+  mod Managed; site anahtarı ve gizli anahtar alınır. (2) Worker → Settings → Variables and
+  Secrets → Secret `TURNSTILE_SECRET` = gizli anahtar. (3) Site anahtarı bana verilir,
+  `turnstileSiteKey`'e yazılıp gönderilir. Sonra canlıda gerçek bir başvuruyla denenir.
+  `wrangler.jsonc`'deki `vars` her dağıtımda paneldeki düz değişkenlerin üstüne yazar;
+  gizli değişkenler (secret) korunur.
+- **Yerel sınama:** `.dev.vars` (git dışı) `TURNSTILE_SECRET=1x0000000000000000000000000000000AA`
+  (Cloudflare test anahtarı, her belirteci geçer); test site anahtarı `1x00000000000000000000AA`
+  geçici olarak `turnstileSiteKey`'e yazılıp `npm run build` + `npx wrangler dev --local`.
+  Yerel modda e-posta gönderilmez, `.wrangler/tmp/email/…/*.eml` dosyasına yazılır.
+  Windows'ta `curl -F` ile Türkçe karakter gönderilirse kabuk kod sayfası yüzünden bozulur;
+  sınamayı Python'la UTF-8 gövdeyle ya da tarayıcıdan yapın. 2026-12-02'de uçtan uca
+  sınandı: Worker yanıtı, e-posta başlıkları ve gövde (Türkçe karakterler), tarayıcıda
+  sonuç iletisi.
+- İletişim formu henüz bu alıcıyı kullanmıyor (`site.formEndpoint` boş, sayfada e-posta
+  bağlantısı var); istenirse aynı Worker'a ikinci bir uç eklenir.
+
 ### E-posta (tamam)
 
 Cloudflare Email Routing açık (MX `route1-3.mx.cloudflare.net`, SPF TXT). Kural:

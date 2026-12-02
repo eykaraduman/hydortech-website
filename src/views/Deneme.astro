@@ -1,7 +1,8 @@
 ---
 // Presiyometre deneme sürümü isteği.
-// site.formEndpoint tanımlıysa form o servise gönderilir. Tanımlı değilse gönderim,
-// ziyaretçinin e-posta programında konu ve gövdesi doldurulmuş bir e-postaya dönüşür.
+// site.turnstileSiteKey doluysa form, Worker'daki /api/deneme alıcısına gönderilir; başvuru
+// e-postayla iletilir ve sonuç sayfada gösterilir (worker/index.js). Boşsa gönderim,
+// ziyaretçinin e-posta programında konu ve gövdesi doldurulmuş bir iletiye dönüşür.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site } from '../config/site';
@@ -32,6 +33,13 @@ const c = {
     consentPre: '',
     send: 'Deneme sürümü iste',
     mailNote: 'Gönder düğmesi e-posta programınızda hazır bir ileti açar; iletiyi göndermeniz yeterli.',
+    sending: 'Gönderiliyor…',
+    msgs: {
+      tamam: 'Teşekkürler, isteğiniz bize ulaştı. İndirme bağlantısını en geç iki iş günü içinde e-postayla gönderiyoruz.',
+      eksik: 'Lütfen zorunlu alanları doldurun ve KVKK onayını işaretleyin.',
+      dogrulama: 'Güvenlik doğrulaması tamamlanamadı. Kutucuğun onaylanmasını bekleyip yeniden deneyin.',
+      hata: 'İsteğiniz şu an gönderilemedi. Lütfen info@hydortech.com.tr adresine yazın.',
+    },
     subject: 'Presiyometre deneme sürümü isteği',
     stepsTitle: 'Deneme nasıl işler',
     steps: [
@@ -71,6 +79,13 @@ const c = {
     consentPre: 'I have read the ',
     send: 'Request trial',
     mailNote: 'The send button opens a ready-made message in your email app; just send it.',
+    sending: 'Sending…',
+    msgs: {
+      tamam: 'Thank you, your request has reached us. We will email you the download link within two business days.',
+      eksik: 'Please fill in the required fields and tick the privacy consent.',
+      dogrulama: 'The security check could not be completed. Wait for the box to confirm, then try again.',
+      hata: 'Your request could not be sent right now. Please write to info@hydortech.com.tr.',
+    },
     subject: 'Presiyometre trial request',
     stepsTitle: 'How the trial works',
     steps: [
@@ -91,21 +106,28 @@ const c = {
     notesLabel: 'Release notes',
   },
 }[lang];
-const useMail = !site.formEndpoint;
+// Turnstile anahtarı varsa form Worker'a gider; yoksa e-posta programında ileti açılır.
+const useApi = Boolean(site.turnstileSiteKey);
+const useMail = !useApi;
 ---
 
 <Base lang={lang} title={c.title} description={c.lead} alt={c.alt} active="software">
+  {useApi && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
   <PageHero eyebrow="Presiyometre" title={c.title} lead={c.lead} />
 
   <section class="section">
     <div class="wrap layout">
       <form
         class="form"
-        action={site.formEndpoint || `mailto:${site.email}`}
+        action={useApi ? '/api/deneme' : `mailto:${site.email}`}
         method="POST"
         data-mail={useMail ? site.email : undefined}
+        data-api={useApi ? 'true' : undefined}
         data-subject={c.subject}
+        data-msgs={JSON.stringify(c.msgs)}
+        data-sending={c.sending}
       >
+        <input type="hidden" name="dil" value={lang} />
         <input type="hidden" name="_subject" value={c.subject} />
         <input type="hidden" name="urun" value="Presiyometre" />
         <div class="row">
@@ -138,8 +160,10 @@ const useMail = !site.formEndpoint;
           <span>{c.consentPre}<a href={route(lang, 'privacy')}>{c.consentLink}</a>{c.consentPost}</span>
         </label>
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        {useApi && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-language={lang}></div>}
         <button class="btn btn--primary" type="submit">{c.send} →</button>
         {useMail && <p class="mailnote">{c.mailNote}</p>}
+        <p class="result" id="form-sonuc" role="status" aria-live="polite" hidden></p>
       </form>
 
       <aside class="side">
@@ -221,6 +245,20 @@ const useMail = !site.formEndpoint;
   .form .btn {
     justify-self: start;
   }
+  .result {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-weight: 550;
+  }
+  .result[data-ok='true'] {
+    background: #e3f5ec;
+    color: #145c3a;
+  }
+  .result[data-ok='false'] {
+    background: #fdecec;
+    color: #8a1f1f;
+  }
   .mailnote {
     margin: 0;
     font-size: 0.88rem;
@@ -265,23 +303,73 @@ const useMail = !site.formEndpoint;
 </style>
 
 <script>
-  // Form servisi yoksa: bilgileri e-posta programında hazır bir iletiye dönüştür.
-  const form = document.querySelector<HTMLFormElement>('form[data-mail]');
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    const lines: string[] = [];
-    form.querySelectorAll<HTMLElement>('label').forEach((label) => {
-      const field = label.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
-        'input:not([type=checkbox]), select, textarea',
-      );
-      if (field && field.value.trim()) {
-        const name = label.childNodes[0]?.textContent?.trim() ?? field.name;
-        lines.push(`${name}: ${field.value.trim()}`);
+  type Msgs = Record<'tamam' | 'eksik' | 'dogrulama' | 'hata', string>;
+  const form = document.querySelector<HTMLFormElement>('form.form');
+  const out = document.getElementById('form-sonuc');
+  const msgs: Msgs = JSON.parse(form?.dataset.msgs ?? '{}');
+  const show = (durum: string) => {
+    if (!out) return;
+    const key = (durum in msgs ? durum : 'hata') as keyof Msgs;
+    out.textContent = msgs[key];
+    out.dataset.ok = String(key === 'tamam');
+    out.hidden = false;
+  };
+
+  // Worker gönderiminden geri yönlendirildiyse (?durum=…) sonucu göster.
+  const durum = new URLSearchParams(location.search).get('durum');
+  if (durum) show(durum);
+
+  // Turnstile anahtarı varsa: başvuruyu Worker'a gönder, sonucu sayfada göster.
+  if (form?.dataset.api) {
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+    const label = btn?.textContent ?? '';
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = form.dataset.sending ?? label;
+      }
+      let sonuc = 'hata';
+      try {
+        const r = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        sonuc = (await r.json()).durum ?? 'hata';
+      } catch {
+        sonuc = 'hata';
+      }
+      show(sonuc);
+      if (sonuc === 'tamam') form.reset();
+      // Turnstile belirteci tek kullanımlıktır; her denemeden sonra yenilenir.
+      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = label;
       }
     });
-    const subject = encodeURIComponent(form.dataset.subject ?? '');
-    const body = encodeURIComponent(lines.join('\n'));
-    window.location.href = `mailto:${form.dataset.mail}?subject=${subject}&body=${body}`;
-  });
+  }
+
+  // Turnstile anahtarı yoksa: bilgileri e-posta programında hazır bir iletiye dönüştür.
+  if (form?.dataset.mail) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const lines: string[] = [];
+      form.querySelectorAll<HTMLElement>('label').forEach((label) => {
+        const field = label.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+          'input:not([type=checkbox]), select, textarea',
+        );
+        if (field && field.value.trim()) {
+          const name = label.childNodes[0]?.textContent?.trim() ?? field.name;
+          lines.push(`${name}: ${field.value.trim()}`);
+        }
+      });
+      const subject = encodeURIComponent(form.dataset.subject ?? '');
+      const body = encodeURIComponent(lines.join('\n'));
+      window.location.href = `mailto:${form.dataset.mail}?subject=${subject}&body=${body}`;
+    });
+  }
 </script>
