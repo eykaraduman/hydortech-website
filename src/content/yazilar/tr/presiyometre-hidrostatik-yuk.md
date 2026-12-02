@@ -4,7 +4,7 @@ summary: "Manometre ile sonda arasındaki su sütunu, deneyin basınç düzeltme
 date: 2026-12-02
 tags: ["Presiyometre", "Arazi deneyleri", "TS EN ISO 22476-4", "ASTM D4719"]
 product: presiyometre
-draft: true
+draft: false
 ---
 
 Ménard presiyometre deneyinde basınç yer yüzeyindeki manometrede okunur, sonda ise kuyunun içindedir. Aradaki hortum suyla doludur ve bu su sütunu, sondadaki basıncı manometrenin gösterdiğinden büyük yapar. Bu farkın hesaba nasıl katılacağı basit bir soru gibi görünür. Ancak standartlar ile Türkçe kaynakların uygulaması farklı yanıt verir ve aradaki fark 10 m derinlikte 1 kg/cm²'ye ulaşır.
