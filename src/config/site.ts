@@ -21,7 +21,7 @@ export const site = {
   // Worker'daki /api/deneme alıcısına gönderilir ve e-posta kendiliğinden gider.
   // Boşken form, ziyaretçinin e-posta programında hazır bir ileti açar.
   // Gizli anahtar (TURNSTILE_SECRET) Cloudflare'de Worker ayarlarına girilir.
-  turnstileSiteKey: '',
+  turnstileSiteKey: '0x4AAAAAAGcTKWPADbgbE2f0',
   // İletişim formu için Formspree (formspree.io) gibi bir servisin adresi.
   // Boş bırakılırsa form yerine e-posta bağlantısı gösterilir.
   formEndpoint: '',

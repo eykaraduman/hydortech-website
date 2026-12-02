@@ -64,7 +64,7 @@ gönderildi: `https://hydortech.com.tr/sitemap-index.xml` (alan adı mülkünde 
 kabul edilmiyor). `public/robots.txt` tarama izni ve sitemap satırı verir; Cloudflare kendi
 "content signals" açıklamalarını başına ekler.
 
-### Deneme formu e-postası (kod hazır, Turnstile anahtarı bekleniyor)
+### Deneme formu e-postası (devrede, 2026-12-02)
 
 Deneme sürümü formu (`/yazilim/presiyometre/deneme/`, `/en/software/presiyometre/trial/`)
 Worker'daki `POST /api/deneme` alıcısına gönderilir; başvuru e-postayla iletilir
@@ -80,12 +80,12 @@ firmaya gitmez, ücretsiz).
 - **Geçiş anahtarı:** `src/config/site.ts` → `turnstileSiteKey`. Boşken form eskisi gibi
   e-posta programını açar (şu anki durum); doluyken Worker'a gönderir. Kod bu yüzden
   anahtar gelmeden güvenle yayına alındı.
-- **Kullanıcıda bekleyen:** (1) Cloudflare → Turnstile → widget: alan adı `hydortech.com.tr`,
-  mod Managed; site anahtarı ve gizli anahtar alınır. (2) Worker → Settings → Variables and
-  Secrets → Secret `TURNSTILE_SECRET` = gizli anahtar. (3) Site anahtarı bana verilir,
-  `turnstileSiteKey`'e yazılıp gönderilir. Sonra canlıda gerçek bir başvuruyla denenir.
-  `wrangler.jsonc`'deki `vars` her dağıtımda paneldeki düz değişkenlerin üstüne yazar;
-  gizli değişkenler (secret) korunur.
+- **Turnstile:** widget `hydortech.com.tr` (Managed). Site anahtarı `site.ts`'te; gizli anahtar
+  Worker'da Secret `TURNSTILE_SECRET` olarak tanımlı (canlıda geçersiz belirteçle yoklandı:
+  yanıt `dogrulama`, yani anahtar okunuyor). `wrangler.jsonc`'deki `vars` her dağıtımda
+  paneldeki düz değişkenlerin üstüne yazar; gizli değişkenler (secret) korunur.
+- Canlı yoklamada Python urllib Cloudflare tarayıcı denetimine takılır (hata 1010); `curl`
+  ya da tarayıcı kullanın.
 - **Yerel sınama:** `.dev.vars` (git dışı) `TURNSTILE_SECRET=1x0000000000000000000000000000000AA`
   (Cloudflare test anahtarı, her belirteci geçer); test site anahtarı `1x00000000000000000000AA`
   geçici olarak `turnstileSiteKey`'e yazılıp `npm run build` + `npx wrangler dev --local`.
