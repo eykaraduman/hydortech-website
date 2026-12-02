@@ -28,8 +28,6 @@ const c = {
     ],
     teamTitle: 'Ekibimiz',
     teamText: 'Kadro bilgileri ve uzmanlık alanları yakında bu sayfada yer alacak.',
-    planAlt: 'Baraj, hazne, pompa istasyonu, sulama ana kanalı ve sulama bloklarını gösteren vaziyet planı çizimi',
-    planCap: 'Barajdan sulama alanına: bir su kaynakları projesinin vaziyet planı (temsilî).',
   },
   en: {
     desc: 'HydorTech is an engineering company that brings together hydraulic engineering and software development.',
@@ -47,21 +45,12 @@ const c = {
     ],
     teamTitle: 'Our team',
     teamText: 'Team members and areas of expertise will be listed on this page soon.',
-    planAlt: 'Site plan drawing showing a dam, reservoir, pumping station, main irrigation canal and irrigation blocks',
-    planCap: 'From dam to irrigation area: site plan of a water resources project (illustrative).',
   },
 }[lang];
 ---
 
 <Base lang={lang} title={t(lang, 'nav.about')} description={c.desc} alt={route(otherLang(lang), 'about')} active="about">
   <PageHero eyebrow={t(lang, 'nav.about')} title={t(lang, 'nav.about')} lead={c.lead} />
-
-  <div class="wrap">
-    <figure class="plan">
-      <img src={`/gorseller/vaziyet-plani-${lang}.svg`} alt={c.planAlt} width="1400" height="620" />
-      <figcaption>{c.planCap}</figcaption>
-    </figure>
-  </div>
 
   <section class="section">
     <div class="wrap prose">
@@ -96,25 +85,6 @@ const c = {
 </Base>
 
 <style>
-  /* Vaziyet planı: başlık bölümünün altına biner */
-  .plan {
-    margin: -1.5rem 0 0;
-    position: relative;
-  }
-  .plan img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
-    box-shadow:
-      0 2px 6px rgb(11 42 74 / 8%),
-      0 24px 60px rgb(11 42 74 / 18%);
-  }
-  .plan figcaption {
-    margin-top: 0.75rem;
-    font-size: 0.92rem;
-    color: var(--c-muted);
-  }
   .values {
     margin-top: 2rem;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));

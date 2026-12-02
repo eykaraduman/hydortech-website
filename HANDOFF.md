@@ -109,6 +109,22 @@ Cloudflare Email Routing açık (MX `route1-3.mx.cloudflare.net`, SPF TXT). Kura
 Catch-all → Drop (diğer adresler silinir; yeni adres gerekirse ayrı kural eklenir).
 Yalnız gelen e-posta yönlenir; Gmail'den yanıt `hydortechnic@gmail.com` adresinden gider.
 
+## Teknik Yazılar (altyapı yayında, ilk yazı taslak)
+
+- Koleksiyon `yazilar` (`src/content/yazilar/tr|en/*.md`), adresler `/teknik-yazilar/` ve
+  `/en/articles/`. Menü bağlantısı ilk yazı yayımlanınca kendiliğinden görünür.
+- Formüller `$…$` ve `$$…$$`; derlemede KaTeX ile dizilir (`src/lib/katex-math.mjs`, Sätteri
+  `features.math`). Yazı sayfası KaTeX CSS'ini yalnız kendisi yükler. Uzun açıklamalı
+  çizelgeler dar sütunda taşar; öyle içerik maddeli listeyle yazılır.
+- İlk yazı: `presiyometre-hidrostatik-yuk.md`, Presiyometre deposundaki
+  `docs/hidrostatik/hidrostatik-yuk.md` ve `docs/elle-hesap/hidrostatik-kabul.md`'den.
+  Kaynak raporda "Hazırlayan: BARSU" yazıyor; kullanıcı yazının HydorTech adına, Barsu'dan
+  söz edilmeden yayımlanmasına karar verdi. Sayılar raporlardan, türetilen oranlar yeniden
+  hesaplandı. **Kullanıcı şimdilik yayımlanmamasını istedi (`draft: true`).**
+- Taslak yalnız `npm run dev`'de görünür. Cloudflare dal önizlemesi denendi
+  (`taslak-hidrostatik` dalı) ama önizleme adresi oluşmadı (Cloudflare 404); dal gereksiz,
+  silinebilir.
+
 ## Verilmiş kararlar ve gerekçeleri
 
 **Barsu (barsu.com.tr) yalnız ilham kaynağıdır.** HydorTech ile Barsu ayrı firmalar. Barsu'nun
@@ -131,6 +147,11 @@ aldığı projeler" gibi atfedilerek yazılabilir.
 Barsu logosunun dilinden esinlenildi ama sitenin lacivert ve su yeşili renkleri kullanıldı.
 Çizim iki yerde: `src/components/Logo.astro` ve `public/favicon.svg` (biri değişirse öteki de).
 `public/og.png` aynı logoyla üretildi. Basılı iş ve tescil için grafik tasarımcı ve marka vekili önerildi.
+
+**Hakkımızda:** kuruluş yılı 2012 (`site.foundedYear`), "hydor" adının kökenini anlatan cümle
+kullanıcının isteğiyle kaldırıldı. Pafta üslubunda bir vaziyet planı görseli (baraj, hazne,
+sulama kanalı ve blokları) denendi, onaylandı, yayında görülünce kullanıcı beğenmedi ve
+kaldırıldı. Sayfa şimdilik görselsiz.
 
 **Ana sayfa slider'ı:** üç slayt (`src/data/hero.ts`): pafta üslubunda baraj tip enkesiti
 (`BlueprintArt.astro`), Presiyometre, kuruma özel yazılım (`CodeArt.astro`). Zemin lacivert,
