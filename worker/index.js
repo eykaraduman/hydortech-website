@@ -1,6 +1,6 @@
 // HydorTech Worker: sitenin statik dosyalarını sunar, /api/* isteklerini karşılar.
 //
-// POST /api/deneme    Presiyometre deneme sürümü isteği
+// POST /api/deneme    Deneme sürümü isteği (formdaki "urun" alanı hangi program olduğunu söyler)
 // POST /api/iletisim  İletişim formu
 //
 // Her form aynı yoldan geçer (formIstegi): bal kabı, zorunlu alanlar, KVKK onayı,
@@ -20,11 +20,23 @@ import { createMimeMessage, Mailbox } from 'mimetext';
 const SINIR = { kisa: 200, uzun: 5000 };
 const EPOSTA = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// Deneme sürümü istenebilen programlar: form alanı "urun" (sitedeki adres) → ad.
+// Bilinmeyen ya da boş değer Presiyometre sayılır (eski sayfalardan gelen istekler).
+const URUNLER = {
+  presiyometre: 'Presiyometre',
+  'kutu-menfez': 'Kutu Menfez Statik',
+  'yatay-sondaj': 'Yatay Sondaj',
+};
+const urunYolu = (f) => (Object.hasOwn(URUNLER, f.urun ?? '') ? f.urun : 'presiyometre');
+const urunAdi = (f) => URUNLER[urunYolu(f)];
+
 // Form tanımları. alanlar: [form alanı adı, e-postadaki etiket, uzun mu]
+// baslik, konu ve geri, form alanlarından (f) üretilir.
 const FORMLAR = {
   '/api/deneme': {
-    baslik: 'Presiyometre deneme sürümü isteği',
+    baslik: (f) => `${urunAdi(f)} deneme sürümü isteği`,
     alanlar: [
+      ['urun', 'Program'],
       ['ad', 'Ad soyad'],
       ['kurum', 'Kurum / firma'],
       ['eposta', 'E-posta'],
@@ -34,11 +46,12 @@ const FORMLAR = {
       ['not', 'Not', true],
     ],
     zorunlu: ['ad', 'kurum', 'eposta'],
-    konu: (f) => `Presiyometre deneme isteği: ${f.ad} (${f.kurum})`,
-    geri: { tr: '/yazilim/presiyometre/deneme/', en: '/en/software/presiyometre/trial/' },
+    goster: (f) => ({ urun: urunAdi(f) }),
+    konu: (f) => `${urunAdi(f)} deneme isteği: ${f.ad} (${f.kurum})`,
+    geri: (f) => ({ tr: `/yazilim/${urunYolu(f)}/deneme/`, en: `/en/software/${urunYolu(f)}/trial/` }),
   },
   '/api/iletisim': {
-    baslik: 'İletişim formu',
+    baslik: () => 'İletişim formu',
     alanlar: [
       ['ad', 'Ad soyad'],
       ['kurum', 'Kurum / firma'],
@@ -48,7 +61,7 @@ const FORMLAR = {
     ],
     zorunlu: ['ad', 'eposta', 'mesaj'],
     konu: (f) => `İletişim formu: ${f.konu || 'Genel'} · ${f.ad}${f.kurum ? ` (${f.kurum})` : ''}`,
-    geri: { tr: '/iletisim/', en: '/en/contact/' },
+    geri: () => ({ tr: '/iletisim/', en: '/en/contact/' }),
   },
 };
 
@@ -71,16 +84,16 @@ async function formIstegi(request, env, form) {
   try {
     veri = await request.formData();
   } catch {
-    return sonuc(request, json, form, 400, 'gecersiz');
+    return sonuc(request, json, form.geri({}), 400, 'gecersiz');
   }
   const al = (ad, sinir = SINIR.kisa) => String(veri.get(ad) ?? '').trim().slice(0, sinir);
   const dil = al('dil') === 'en' ? 'en' : 'tr';
-  const don = (status, durum) => sonuc(request, json, form, status, durum, dil);
+  const f = Object.fromEntries(form.alanlar.map(([ad, , uzun]) => [ad, al(ad, uzun ? SINIR.uzun : SINIR.kisa)]));
+  const don = (status, durum) => sonuc(request, json, form.geri(f), status, durum, dil);
 
   // Bal kabı: insanlar görmez, robotlar doldurur. Robota başarılı gibi görünür, e-posta gitmez.
   if (al('_gotcha')) return don(200, 'tamam');
 
-  const f = Object.fromEntries(form.alanlar.map(([ad, , uzun]) => [ad, al(ad, uzun ? SINIR.uzun : SINIR.kisa)]));
   const eksik = form.zorunlu.some((ad) => !f[ad]) || !EPOSTA.test(f.eposta) || !al('kvkk');
   if (eksik) return don(400, 'eksik');
 
@@ -98,15 +111,17 @@ async function formIstegi(request, env, form) {
     .catch(() => ({ success: false }));
   if (!turnstile.success) return don(403, 'dogrulama');
 
+  // E-postada gösterilecek değerler (ör. ürün adresi yerine ürün adı)
+  const gosterilen = { ...f, ...(form.goster?.(f) ?? {}) };
   const zaman = new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' });
   const kisa = form.alanlar.filter(([, , uzun]) => !uzun);
   const uzunlar = form.alanlar.filter(([, , uzun]) => uzun);
   const genislik = Math.max(...kisa.map(([, etiket]) => etiket.length), 'Sayfa dili'.length) + 2;
   const satir = (etiket, deger) => `${(etiket + ':').padEnd(genislik)}${deger || '-'}`;
   const satirlar = [
-    form.baslik,
+    form.baslik(f),
     '',
-    ...kisa.map(([ad, etiket]) => satir(etiket, f[ad])),
+    ...kisa.map(([ad, etiket]) => satir(etiket, gosterilen[ad])),
     satir('Sayfa dili', dil === 'tr' ? 'Türkçe' : 'İngilizce'),
     satir('KVKK onayı', 'verildi'),
     satir('Zaman', `${zaman} (TSİ)`),
@@ -135,13 +150,13 @@ async function formIstegi(request, env, form) {
 }
 
 // Sonuç: JSON ya da forma geri yönlendirme (?durum=…#form-sonuc).
-function sonuc(request, json, form, status, durum, dil = 'tr') {
+function sonuc(request, json, geri, status, durum, dil = 'tr') {
   if (json) {
     return new Response(JSON.stringify({ ok: durum === 'tamam', durum }), {
       status,
       headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
     });
   }
-  const hedef = new URL(`${form.geri[dil]}?durum=${durum}#form-sonuc`, request.url);
+  const hedef = new URL(`${geri[dil]}?durum=${durum}#form-sonuc`, request.url);
   return Response.redirect(hedef.toString(), 303);
 }

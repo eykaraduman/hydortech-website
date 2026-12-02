@@ -1,0 +1,11 @@
+---
+import View from '../../../views/SurumNotlari.astro';
+import { urunAnahtarlari } from '../../../data/urunler';
+
+export function getStaticPaths() {
+  return urunAnahtarlari.map((urun) => ({ params: { urun } }));
+}
+const { urun } = Astro.params;
+---
+
+<View lang="tr" urun={urun} />

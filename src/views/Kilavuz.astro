@@ -1,31 +1,31 @@
 ---
-// Presiyometre çevrimiçi kılavuzu: içindekiler (entry yoksa) ya da tek bir konu.
+// Bir programın çevrimiçi kılavuzu: içindekiler (entry yoksa) ya da tek bir konu.
 // İçerik scripts/kilavuz-aktar.mjs ile programın yardımından üretilir. Kılavuz yalnız Türkçedir.
+// Konular src/content/kilavuz/<ürün>/ altındadır; kimlikleri "<ürün>/<konu>" biçimindedir.
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import surum from '../data/kilavuz-surum.json';
+import surumler from '../data/kilavuz-surum.json';
+import { urunler, urunYolu } from '../data/urunler';
 
 interface Props {
+  urun: string;
   entry?: CollectionEntry<'kilavuz'>;
 }
-const { entry } = Astro.props;
+const { urun, entry } = Astro.props;
+const tanim = urunler[urun];
+const surum = (surumler as Record<string, { surum: string }>)[urun]?.surum;
 
-const BASE = '/yazilim/presiyometre/kilavuz/';
-const URUN = '/yazilim/presiyometre/';
-const konular = (await getCollection('kilavuz')).sort((a, b) => a.data.order - b.data.order);
+const BASE = urunYolu.kilavuz(urun);
+const URUN = urunYolu.sayfa(urun, 'tr');
+const konuAdi = (k: CollectionEntry<'kilavuz'>) => k.id.slice(urun.length + 1);
+const konular = (await getCollection('kilavuz', (k) => k.id.startsWith(`${urun}/`))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 
-// Konular yardımdaki sıra numarasının onlar basamağına göre gruplanır.
-const GRUP: Record<number, string> = {
-  0: 'Başlarken',
-  1: 'Kalibrasyon ve deneyler',
-  2: 'Proje ve referanslar',
-  3: 'Hesap',
-  4: 'Rapor',
-  5: 'Program',
-};
+// Konular sıra numarasının onlar basamağına göre gruplanır (src/data/urunler.ts).
 const gruplar = new Map<string, typeof konular>();
 for (const k of konular) {
-  const ad = GRUP[Math.floor(k.data.order / 10)] ?? 'Diğer';
+  const ad = tanim.kilavuzGruplari[Math.floor(k.data.order / 10)] ?? 'Diğer';
   gruplar.set(ad, [...(gruplar.get(ad) ?? []), k]);
 }
 
@@ -34,21 +34,19 @@ const onceki = i > 0 ? konular[i - 1] : null;
 const sonraki = i >= 0 && i < konular.length - 1 ? konular[i + 1] : entry ? null : konular[0];
 const Content = entry ? (await render(entry)).Content : null;
 
-const title = entry ? `${entry.data.title} · Presiyometre kılavuzu` : 'Presiyometre kullanım kılavuzu';
-const desc = entry
-  ? `Presiyometre programının kullanım kılavuzu: ${entry.data.title}.`
-  : 'Presiyometre programının çevrimiçi kullanım kılavuzu: kalibrasyon, deney eğrisi, föy aktarımı, taşıma gücü, oturma, korelasyonlar ve rapor.';
+const title = entry ? `${entry.data.title} · ${tanim.ad} kılavuzu` : `${tanim.ad} kullanım kılavuzu`;
+const desc = entry ? `${tanim.ad} programının kullanım kılavuzu: ${entry.data.title}.` : tanim.kilavuzAciklama;
 ---
 
-<Base lang="tr" title={title} description={desc} alt="/en/software/presiyometre/" active="software">
+<Base lang="tr" title={title} description={desc} alt={urunYolu.sayfa(urun, 'en')} active="software">
   <section class="kh">
     <div class="wrap">
       <nav class="crumbs" aria-label="Konum">
-        <a href="/yazilim/">Yazılım</a><span>/</span><a href={URUN}>Presiyometre</a><span>/</span>
+        <a href="/yazilim/">Yazılım</a><span>/</span><a href={URUN}>{tanim.ad}</a><span>/</span>
         {entry ? <a href={BASE}>Kullanım kılavuzu</a> : <span>Kullanım kılavuzu</span>}
       </nav>
       <h1>{entry ? entry.data.title : 'Kullanım kılavuzu'}</h1>
-      <p class="ver">Presiyometre {surum.surum} · programın yardımından</p>
+      <p class="ver">{tanim.ad} {surum} · programın yardımından</p>
     </div>
   </section>
 
@@ -63,7 +61,7 @@ const desc = entry
               <ul>
                 {liste.map((k) => (
                   <li>
-                    <a href={`${BASE}${k.id}/`} aria-current={entry?.id === k.id ? 'page' : undefined}>
+                    <a href={`${BASE}${konuAdi(k)}/`} aria-current={entry?.id === k.id ? 'page' : undefined}>
                       {k.data.title}
                     </a>
                   </li>
@@ -83,17 +81,14 @@ const desc = entry
           </div>
         ) : (
           <div class="prose">
-            <p class="lead">
-              Programın yardımındaki bütün konular burada. Programda her ekranın başlığındaki <b>?</b> düğmesi ya da{' '}
-              <b>F1</b> tuşu aynı konuyu açar.
-            </p>
+            <p class="lead" set:html={tanim.kilavuzGiris}></p>
             {[...gruplar].map(([ad, liste]) => (
               <section class="idx">
                 <h2>{ad}</h2>
                 <ul>
                   {liste.map((k) => (
                     <li>
-                      <a href={`${BASE}${k.id}/`}>{k.data.title}</a>
+                      <a href={`${BASE}${konuAdi(k)}/`}>{k.data.title}</a>
                     </li>
                   ))}
                 </ul>
@@ -104,14 +99,14 @@ const desc = entry
       }
 
       <p class="note">
-        Formüller, referans çizelgeleri, abaklar ve örnekler program tarafından üretilir; programın içindeki yardımda
-        yer alır. Programı denemek için <a href={`${URUN}deneme/`}>deneme sürümü isteyin</a>.
+        {tanim.kilavuzNot && `${tanim.kilavuzNot} `}Programı denemek için{' '}
+        <a href={urunYolu.deneme(urun, 'tr')}>deneme sürümü isteyin</a>.
       </p>
 
       <nav class="pager" aria-label="Konular arasında">
         {
           onceki ? (
-            <a class="pg pg--prev" href={`${BASE}${onceki.id}/`}>
+            <a class="pg pg--prev" href={`${BASE}${konuAdi(onceki)}/`}>
               <span>← Önceki</span>
               {onceki.data.title}
             </a>
@@ -121,7 +116,7 @@ const desc = entry
         }
         {
           sonraki && (
-            <a class="pg pg--next" href={`${BASE}${sonraki.id}/`}>
+            <a class="pg pg--next" href={`${BASE}${konuAdi(sonraki)}/`}>
               <span>{entry ? 'Sonraki →' : 'Başla →'}</span>
               {sonraki.data.title}
             </a>
@@ -270,6 +265,54 @@ const desc = entry
     display: block;
     font-size: 0.92rem;
     color: var(--c-muted);
+  }
+  /* Yatay Sondaj kılavuzunun HTML öğeleri */
+  .doc .prose :global(kbd) {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    padding: 0.05em 0.4em;
+    border: 1px solid #c4cfdb;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: #fff;
+    white-space: nowrap;
+  }
+  .doc .prose :global(.durum) {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 650;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: #eef2f6;
+    color: var(--c-muted);
+  }
+  .doc .prose :global(.durum.uygun) {
+    background: #e3f5ec;
+    color: #145c3a;
+  }
+  .doc .prose :global(.durum.degil) {
+    background: #fdecec;
+    color: #8a1f1f;
+  }
+  .doc .prose :global(.not),
+  .doc .prose :global(.dikkat) {
+    margin: 1.25rem 0;
+    padding: 0.85rem 1.1rem;
+    border-left: 3px solid var(--c-teal);
+    background: var(--c-sand);
+    border-radius: 0 8px 8px 0;
+  }
+  .doc .prose :global(.dikkat) {
+    border-left-color: #d9a400;
+    background: #fff8e6;
+  }
+  .doc .prose :global(.not p),
+  .doc .prose :global(.dikkat p) {
+    margin: 0;
+  }
+  .doc .prose :global(td.birim),
+  .doc .prose :global(th.birim) {
+    white-space: nowrap;
   }
   .idx h2 {
     font-size: 1.2rem;

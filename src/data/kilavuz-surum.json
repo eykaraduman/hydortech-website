@@ -1,4 +1,14 @@
 {
-  "surum": "0.9.0",
-  "aktarim": "2026-12-01"
+  "presiyometre": {
+    "surum": "0.9.0",
+    "aktarim": "2026-12-02"
+  },
+  "kutu-menfez": {
+    "surum": "2.0.0",
+    "aktarim": "2026-12-02"
+  },
+  "yatay-sondaj": {
+    "surum": "3.0.0",
+    "aktarim": "2026-12-02"
+  }
 }

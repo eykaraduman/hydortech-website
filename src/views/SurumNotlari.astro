@@ -1,46 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { presiyometreSurumleri } from '../data/surumler';
+import { surumler } from '../data/surumler';
+import { urunler, urunYolu } from '../data/urunler';
 import { formatDate, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
+  urun: string;
 }
-const { lang } = Astro.props;
+const { lang, urun } = Astro.props;
+const ad = urunler[urun].ad;
+const liste = surumler[urun] ?? [];
+const diger: Lang = lang === 'tr' ? 'en' : 'tr';
 const c = {
   tr: {
-    title: 'Presiyometre sürüm notları',
+    title: `${ad} sürüm notları`,
     lead: 'Her sürümde gelen yenilikler ve bilinen kısıtlar.',
     beta: 'Beta',
     kararli: 'Kararlı',
     kisit: 'Bilinen kısıtlar',
-    product: '/yazilim/presiyometre/',
-    productLabel: 'Presiyometre',
-    trial: '/yazilim/presiyometre/deneme/',
     trialLabel: 'Deneme sürümü isteyin',
-    alt: '/en/software/presiyometre/release-notes/',
   },
   en: {
-    title: 'Presiyometre release notes',
+    title: `${ad} release notes`,
     lead: 'What is new in each release, and known limitations.',
     beta: 'Beta',
     kararli: 'Stable',
     kisit: 'Known limitations',
-    product: '/en/software/presiyometre/',
-    productLabel: 'Presiyometre',
-    trial: '/en/software/presiyometre/trial/',
     trialLabel: 'Request a trial',
-    alt: '/yazilim/presiyometre/surum-notlari/',
   },
 }[lang];
+const product = urunYolu.sayfa(urun, lang);
+const trial = urunYolu.deneme(urun, lang);
+const alt = urunYolu.surumNotlari(urun, diger);
 ---
 
-<Base lang={lang} title={c.title} description={c.lead} alt={c.alt} active="software">
-  <PageHero eyebrow={c.productLabel} title={c.title} lead={c.lead}>
+<Base lang={lang} title={c.title} description={c.lead} alt={alt} active="software">
+  <PageHero eyebrow={ad} title={c.title} lead={c.lead}>
     <div class="btn-row" style="margin-top:1.5rem">
-      <a class="btn btn--primary" href={c.trial}>{c.trialLabel} →</a>
-      <a class="btn btn--ghost" href={c.product}>← {c.productLabel}</a>
+      <a class="btn btn--primary" href={trial}>{c.trialLabel} →</a>
+      <a class="btn btn--ghost" href={product}>← {ad}</a>
     </div>
   </PageHero>
 
@@ -48,7 +48,7 @@ const c = {
     <div class="wrap">
       <div class="rel">
       {
-        presiyometreSurumleri.map((s) => (
+        liste.map((s) => (
           <article class="ver" id={`v${s.surum}`}>
             <header class="ver__head">
               <h2>{s.surum}</h2>

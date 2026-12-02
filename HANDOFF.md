@@ -66,8 +66,9 @@ kabul edilmiyor). `public/robots.txt` tarama izni ve sitemap satırı verir; Clo
 
 ### Form e-postaları: deneme sürümü ve iletişim (devrede, 2026-12-02)
 
-Deneme sürümü formu (`/yazilim/presiyometre/deneme/`, `/en/software/presiyometre/trial/`)
-`POST /api/deneme`'ye, iletişim formu (`/iletisim/`, `/en/contact/`) `POST /api/iletisim`'e
+Deneme sürümü formu (`/yazilim/<ürün>/deneme/`, `/en/software/<ürün>/trial/`)
+`POST /api/deneme`'ye (formdaki `urun` alanı programı söyler; Worker'daki `URUNLER` listesinde
+olmayan değer Presiyometre sayılır), iletişim formu (`/iletisim/`, `/en/contact/`) `POST /api/iletisim`'e
 gönderilir; ikisi de e-postayla `hydortechnic@gmail.com`'a iletilir (`worker/index.js`).
 Worker'daki `FORMLAR` tablosu her formun alanlarını, zorunlularını, e-posta konusunu ve
 dönüş sayfasını tanımlar; yeni form bu tabloya eklenir. Ön yüzün ortak betiği
@@ -140,6 +141,14 @@ aldığı projeler" gibi atfedilerek yazılabilir.
 - Kılavuzda DSİ ifadeleri nötrleştirilir (`scripts/kilavuz-aktar.mjs` → `DUZELTMELER`).
   `.pdsi` uzantısı programın gerçek dosya uzantısı olduğu için kalır.
 
+**Kutu Menfez Statik ve Yatay Sondaj (2026-12-02 eklendi).** Kaynakları
+`../sap2000.eklenti/KutuMenfezNet` ve `../sap2000.eklenti/YataySondajNet`. Yatay Sondaj'ın hesap
+yöntemi DSİ HY-01 R02 (2023) yönergesinin adıyla anılır (kullanıcı kararı: olgusal ad; logo ya da
+onay iddiası yok). Barsu ve MİMPAŞ adı geçmez; programlardaki örnek proje verisi kullanılmaz.
+Ekran görüntüleri programlar varsayılan girdilerle açılarak alındı, alt çubuktaki lisans sahibi adı
+boyanarak örtüldü. Programların `%APPDATA%\BarSuProje\<program>\son-oturum.json` dosyası görüntü
+alınmadan önce yedeklenip sonra geri konmalı (kullanıcının son oturumu).
+
 **Tasarımlar uygulanmadan önce kullanıcının onayına sunulur.** Logo ve slider görseli için
 önizleme sayfası hazırlanıp seçenekler soruldu; bu düzen sürdürülmeli.
 
@@ -203,9 +212,15 @@ Presiyometre'nin C# hesap çekirdeği tarayıcıya konmaz (geri çözülebilir, 
   eklentisiyle verilir (`satteri({ hastPlugins })`). Astro'nun kendi eklentisi Türkçe harfleri
   bırakır ve "İ" için görünmez birleşik nokta üretir (`i̇ş-akışı`). `@astrojs/markdown-satteri`
   bu yüzden doğrudan bağımlılık olarak eklendi.
-- **Kılavuz dosyaları üretilir:** `src/content/kilavuz/` elle değiştirilmez; `npm run kilavuz`
-  `../presiyometre.dsi/docs/yardim` klasörünü okur. Yardımda nötrleştirilen bir cümle değişirse
+- **Kılavuz dosyaları üretilir:** `src/content/kilavuz/<ürün>/` elle değiştirilmez;
+  `npm run kilavuz -- <presiyometre|kutu-menfez|yatay-sondaj|hepsi>` programın yardımını okur
+  (Presiyometre: `docs/yardim/*.md`; Kutu Menfez: tek `yardim.md`, `# ` başına bir konu;
+  Yatay Sondaj: HTML kılavuz, `<h2>` başına bir konu). Yardımda nötrleştirilen bir cümle değişirse
   betik bilerek durur; `DUZELTMELER` yeni metne göre güncellenir.
+- **Ürün sayfaları altyapısı:** deneme, kılavuz ve sürüm notları sayfaları `src/pages/yazilim/[urun]/`
+  ve `src/pages/en/software/[urun]/` altında, ürün listesinden üretilir. Yeni program:
+  `src/data/urunler.ts` kaydı, `src/data/surumler.ts` sürüm listesi, aktarıcı ve Worker `URUNLER`.
+- **Markdown'da `$`:** matematik açık olduğundan `.$2k` gibi metinlerde `\$` yazılır.
 - **Ekran görüntüsüyle doğrulama:** başsız Chrome `--virtual-time-budget` slider'ın CSS animasyon
   zamanlayıcısını doğru ilerletmez (ikinci slaytta takılmış gibi görünür); gerçek zamanlı ölçüm
   için Chrome DevTools protokolü kullanıldı. Başsız Chrome en küçük pencere genişliği yaklaşık

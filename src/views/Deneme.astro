@@ -1,5 +1,5 @@
 ---
-// Presiyometre deneme sürümü isteği.
+// Bir programın deneme sürümü isteği (ürünler src/data/urunler.ts'te).
 // site.turnstileSiteKey doluysa form, Worker'daki /api/deneme alıcısına gönderilir; başvuru
 // e-postayla iletilir ve sonuç sayfada gösterilir (worker/index.js). Boşsa gönderim,
 // ziyaretçinin e-posta programında konu ve gövdesi doldurulmuş bir iletiye dönüşür.
@@ -7,26 +7,30 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site } from '../config/site';
 import { route, type Lang } from '../i18n/ui';
+import { urunler, urunYolu } from '../data/urunler';
 
 interface Props {
   lang: Lang;
+  urun: string;
 }
-const { lang } = Astro.props;
+const { lang, urun } = Astro.props;
+const tanim = urunler[urun];
+const ad = tanim.ad;
+const diger: Lang = lang === 'tr' ? 'en' : 'tr';
+const guide = urunYolu.kilavuz(urun);
+const notes = urunYolu.surumNotlari(urun, lang);
+const alt = urunYolu.deneme(urun, diger);
+const isletimSistemleri = tanim.deneme.isletimSistemleri;
 const c = {
   tr: {
-    title: 'Presiyometre deneme sürümü',
+    title: `${ad} deneme sürümü`,
     lead: 'Programı 30 gün boyunca bütün işlevleriyle ücretsiz deneyin. Formu doldurun, indirme bağlantısını e-postayla gönderelim.',
-    product: '/yazilim/presiyometre/',
-    guide: '/yazilim/presiyometre/kilavuz/',
-    notes: '/yazilim/presiyometre/surum-notlari/',
-    alt: '/en/software/presiyometre/trial/',
     name: 'Ad soyad',
     org: 'Kurum / firma',
     email: 'E-posta',
     phone: 'Telefon (isteğe bağlı)',
     os: 'İşletim sistemi',
     use: 'Kullanım',
-    uses: ['Kamu kurumu', 'Mühendislik firması', 'Sondaj / laboratuvar firması', 'Akademik', 'Diğer'],
     msg: 'Notunuz (isteğe bağlı)',
     consentLink: 'KVKK Aydınlatma Metni',
     consentPost: "'ni okudum, deneme sürümü isteğim için kişisel verilerimin işlenmesini kabul ediyorum.",
@@ -40,39 +44,22 @@ const c = {
       dogrulama: 'Güvenlik doğrulaması tamamlanamadı. Kutucuğun onaylanmasını bekleyip yeniden deneyin.',
       hata: 'İsteğiniz şu an gönderilemedi. Lütfen info@hydortech.com.tr adresine yazın.',
     },
-    subject: 'Presiyometre deneme sürümü isteği',
+    subject: `${ad} deneme sürümü isteği`,
     stepsTitle: 'Deneme nasıl işler',
-    steps: [
-      'İndirme bağlantısını en geç iki iş günü içinde e-postayla gönderiyoruz.',
-      'Program ilk açılıştan sonra 30 gün bütün işlevleriyle çalışır.',
-      'Deneme bitince program salt okunur olur: projeler açılır, sonuçlar görülür; kayıt ve rapor alınamaz.',
-      'Lisans için programdaki istek kodunu bize gönderirsiniz; lisans o bilgisayara bağlanır.',
-    ],
     reqTitle: 'Sistem gereksinimleri',
-    req: [
-      'Windows 10 ya da 11 (64 bit), kurulum paketi .NET çalışma ortamını içerir',
-      'Windows kurulumu yönetici izni ister',
-      'macOS (Intel ya da Apple Silicon) ve Linux (x64, arm64) paketleri',
-      'Taranmış föyler için karakter tanıma yalnız Windows\'ta',
-    ],
     more: 'Önce incelemek isterseniz',
     guideLabel: 'Kullanım kılavuzu',
     notesLabel: 'Sürüm notları',
   },
   en: {
-    title: 'Presiyometre trial',
+    title: `${ad} trial`,
     lead: 'Try the software free for 30 days with every feature enabled. Fill in the form and we will email you the download link.',
-    product: '/en/software/presiyometre/',
-    guide: '/yazilim/presiyometre/kilavuz/',
-    notes: '/en/software/presiyometre/release-notes/',
-    alt: '/yazilim/presiyometre/deneme/',
     name: 'Full name',
     org: 'Organization / company',
     email: 'Email',
     phone: 'Phone (optional)',
     os: 'Operating system',
     use: 'Use',
-    uses: ['Public agency', 'Engineering firm', 'Drilling / laboratory firm', 'Academic', 'Other'],
     msg: 'Note (optional)',
     consentLink: 'Privacy Notice',
     consentPost: ' and consent to the processing of my personal data for this trial request.',
@@ -86,34 +73,25 @@ const c = {
       dogrulama: 'The security check could not be completed. Wait for the box to confirm, then try again.',
       hata: 'Your request could not be sent right now. Please write to info@hydortech.com.tr.',
     },
-    subject: 'Presiyometre trial request',
+    subject: `${ad} trial request`,
     stepsTitle: 'How the trial works',
-    steps: [
-      'We email you the download link within two business days.',
-      'The software runs with all features for 30 days after first launch.',
-      'After the trial it becomes read-only: projects open and results are visible, but saving and report export are disabled.',
-      'For a license, send us the request code shown in the software; the license is tied to that computer.',
-    ],
     reqTitle: 'System requirements',
-    req: [
-      'Windows 10 or 11 (64-bit); the installer includes the .NET runtime',
-      'The Windows installer requires administrator rights',
-      'Packages for macOS (Intel or Apple Silicon) and Linux (x64, arm64)',
-      'Character recognition for scanned sheets on Windows only',
-    ],
     more: 'Want to look first?',
     guideLabel: 'User guide (Turkish)',
     notesLabel: 'Release notes',
   },
 }[lang];
+const uses = tanim.deneme.kullanimlar[lang];
+const steps = tanim.deneme.adimlar[lang];
+const req = tanim.deneme.gereksinimler[lang];
 // Turnstile anahtarı varsa form Worker'a gider; yoksa e-posta programında ileti açılır.
 const useApi = Boolean(site.turnstileSiteKey);
 const useMail = !useApi;
 ---
 
-<Base lang={lang} title={c.title} description={c.lead} alt={c.alt} active="software">
+<Base lang={lang} title={c.title} description={c.lead} alt={alt} active="software">
   {useApi && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
-  <PageHero eyebrow="Presiyometre" title={c.title} lead={c.lead} />
+  <PageHero eyebrow={ad} title={c.title} lead={c.lead} />
 
   <section class="section">
     <div class="wrap layout">
@@ -129,7 +107,7 @@ const useMail = !useApi;
       >
         <input type="hidden" name="dil" value={lang} />
         <input type="hidden" name="_subject" value={c.subject} />
-        <input type="hidden" name="urun" value="Presiyometre" />
+        <input type="hidden" name="urun" value={urun} />
         <div class="row">
           <label>{c.name}<input name="ad" required autocomplete="name" /></label>
           <label>{c.org}<input name="kurum" required autocomplete="organization" /></label>
@@ -138,19 +116,25 @@ const useMail = !useApi;
           <label>{c.email}<input name="eposta" type="email" required autocomplete="email" /></label>
           <label>{c.phone}<input name="telefon" type="tel" autocomplete="tel" /></label>
         </div>
-        <div class="row">
-          <label>
-            {c.os}
-            <select name="isletim-sistemi">
-              <option>Windows</option>
-              <option>macOS</option>
-              <option>Linux</option>
-            </select>
-          </label>
+        <div class:list={['row', { 'row--one': isletimSistemleri.length === 1 }]}>
+          {
+            isletimSistemleri.length > 1 ? (
+              <label>
+                {c.os}
+                <select name="isletim-sistemi">
+                  {isletimSistemleri.map((o) => (
+                    <option>{o}</option>
+                  ))}
+                </select>
+              </label>
+            ) : (
+              <input type="hidden" name="isletim-sistemi" value={isletimSistemleri[0]} />
+            )
+          }
           <label>
             {c.use}
             <select name="kullanim">
-              {c.uses.map((u) => <option>{u}</option>)}
+              {uses.map((u) => <option>{u}</option>)}
             </select>
           </label>
         </div>
@@ -169,16 +153,16 @@ const useMail = !useApi;
       <aside class="side">
         <h2>{c.stepsTitle}</h2>
         <ol>
-          {c.steps.map((s) => <li>{s}</li>)}
+          {steps.map((s) => <li>{s}</li>)}
         </ol>
         <h2>{c.reqTitle}</h2>
         <ul>
-          {c.req.map((r) => <li>{r}</li>)}
+          {req.map((r) => <li>{r}</li>)}
         </ul>
         <h2>{c.more}</h2>
         <p class="links">
-          <a href={c.guide}>{c.guideLabel} →</a>
-          <a href={c.notes}>{c.notesLabel} →</a>
+          <a href={guide}>{c.guideLabel} →</a>
+          <a href={notes}>{c.notesLabel} →</a>
         </p>
       </aside>
     </div>
@@ -200,6 +184,10 @@ const useMail = !useApi;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.1rem;
+  }
+  .row--one {
+    grid-template-columns: 1fr;
+    max-width: calc(50% - 0.55rem);
   }
   label {
     display: grid;
@@ -298,6 +286,9 @@ const useMail = !useApi;
     .layout,
     .row {
       grid-template-columns: 1fr;
+    }
+    .row--one {
+      max-width: none;
     }
   }
 </style>

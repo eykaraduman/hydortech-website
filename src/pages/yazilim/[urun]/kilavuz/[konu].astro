@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import View from '../../../../views/Kilavuz.astro';
+
+// Kılavuz konusunun kimliği "<ürün>/<konu>" biçimindedir (src/content/kilavuz/<ürün>/<konu>.md).
+export async function getStaticPaths() {
+  const list = await getCollection('kilavuz');
+  return list.map((entry) => {
+    const [urun, konu] = entry.id.split('/');
+    return { params: { urun, konu }, props: { entry } };
+  });
+}
+const { urun } = Astro.params;
+const { entry } = Astro.props;
+---
+
+<View urun={urun} entry={entry} />

@@ -93,10 +93,10 @@ const yazilar = defineCollection({
     }),
 });
 
-// Presiyometre çevrimiçi kılavuzu. Dosyalar scripts/kilavuz-aktar.mjs ile programın
+// Programların çevrimiçi kılavuzları: src/content/kilavuz/<ürün>/*.md. Dosyalar scripts/kilavuz-aktar.mjs ile programın
 // yardımından üretilir; elle değiştirilmez.
 const kilavuz = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/kilavuz' }),
+  loader: glob({ pattern: '*/*.md', base: './src/content/kilavuz' }),
   schema: z.object({
     title: z.string(),
     order: z.number(),
