@@ -33,6 +33,7 @@ const orgLd = {
   logo: new URL('/favicon.svg', Astro.site).toString(),
   email: site.email,
   ...(site.phone ? { telephone: site.phone } : {}),
+  ...(site.address ? { address: { '@type': 'PostalAddress', ...site.postalAddress } } : {}),
   sameAs: [site.linkedin, site.github].filter(Boolean),
 };
 ---

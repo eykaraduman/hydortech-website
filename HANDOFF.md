@@ -32,29 +32,29 @@ Cloudflare'de hazır şablonlar arasında yalnız "WWW to root" vardı; o kural 
 - **Custom domain:** `www.hydortech.com.tr` ve `hydortech.com.tr` Worker'a bağlandı; ikisi de
   Cloudflare IP'lerine çözülüyor (188.114.96.7, 188.114.97.7).
 
-### Açık sorun
+### Yönlendirmeler (tamam, 2026-12-02)
 
-**`http` → `https` yönlendirmesi çalışmıyordu:** `http://` adresleri 200 veriyordu (SSL/TLS özetinde
-son 24 saatte 189 güvensiz istek). Kullanıcıya zone sayfasında SSL/TLS → Edge Certificates →
-Always Use HTTPS'i açması, bulamazsa Rules → Templates → "Redirect from HTTP to HTTPS" şablonunu
-kullanması söylendi. SSL/TLS şifreleme modu "Full"; Worker'da kaynak sunucu olmadığı için sorun değil.
+- Always Use HTTPS açık: her `http://` adresi tek adımda 301 ile `https://`'ye gider.
+- Redirect Rule "Redirect from WWW to root" (şablon) etkin: `https://www.…` → 301 →
+  `https://hydortech.com.tr/…`, yol ve sorgu dizesi korunur. `http://www.…` iki adımda gelir.
+- Kök 200, olmayan adres 404 (sitenin kendi sayfası). SSL/TLS şifreleme modu "Full".
 
 Yeniden denetim:
 
 ```
-for u in https://www.hydortech.com.tr/ "https://www.hydortech.com.tr/hizmetler/?a=1" http://hydortech.com.tr/ http://www.hydortech.com.tr/en/; do
-  curl -s -o /dev/null --max-time 15 -w " %{http_code} -> %{redirect_url}   $u
+for u in http://hydortech.com.tr/ https://www.hydortech.com.tr/ "https://www.hydortech.com.tr/hizmetler/?a=1" http://www.hydortech.com.tr/en/ https://hydortech.com.tr/yok/; do
+  curl -s -o /dev/null -L --max-time 20 -w " %{http_code} %{url_effective} (%{num_redirects})   $u
 " "$u"
 done
 ```
 
-Hepsi 301 ve hedef `https://hydortech.com.tr/...` olmalı (`http://www` iki adımda gelebilir).
 Bu ağın yerel DNS'i bir ara kök alan adı için eski negatif yanıtı önbellekte tuttu (`curl` çıkış
 kodu 6); öyle olursa `--resolve "ad:port:188.114.96.7"` ile Cloudflare IP'si elle verilir.
 
 ### Sıradaki adımlar (kullanıcıda)
 
-3. Google Search Console kaydı (https yönlendirmesi düzelince; asıl adres `https://hydortech.com.tr`).
+3. Google Search Console kaydı (asıl adres `https://hydortech.com.tr`; doğrulama DNS TXT kaydıyla
+   Cloudflare'den yapılabilir). Kullanıcıya önerildi, henüz başlanmadı.
 
 ### E-posta (tamam)
 
@@ -106,7 +106,9 @@ Presiyometre'nin C# hesap çekirdeği tarayıcıya konmaz (geri çözülebilir, 
 
 ## Yayından önce kullanıcıda bekleyen işler
 
-- `src/config/site.ts`: tam unvan, gerçek e-posta, telefon, adres (şimdiki e-posta ve şehir geçici).
+- `src/config/site.ts`: ticaret sicilindeki tam unvan (`legalName` hâlâ taslak). Adres ve telefon
+  2026-12-02'de girildi; kullanıcıya bunların barsu.com.tr'dekiyle aynı olduğu hatırlatıldı
+  (ortak ofis varsayıldı).
 - Alan adı bağlandı (`hydortech.com.tr`), asıl adres kök; `info@hydortech.com.tr` çalışıyor.
 - `formEndpoint` (Formspree vb.). Boşken iletişim sayfası e-posta bağlantısı, deneme formu
   e-posta programında hazır ileti açar.
