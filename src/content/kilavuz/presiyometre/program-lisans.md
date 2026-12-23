@@ -7,7 +7,7 @@ kaynak: "50-lisans.md"
 ---
 ## Deneme sürümü
 
-Program ilk açılıştan sonra 30 gün bütün işlevleriyle çalışır. Kalan gün
+Program ilk açılıştan sonra bir hafta bütün işlevleriyle çalışır. Kalan gün
 durum çubuğunun sağında yazar. Deneme bitince program **salt okunur** olur:
 projeler açılır, hesaplar ve rapor önizlemesi görülür ama proje kaydedilemez.
 Rapor ve deney logu PDF ya da DOCX olarak kaydedilemez, örnekler sayfasına

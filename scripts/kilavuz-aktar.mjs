@@ -14,6 +14,8 @@
 // - Konular arası bağlantılar sitenin adreslerine çevrilir (/yazilim/<ürün>/kilavuz/<konu>/).
 // - DUZELTMELER: kaynakta birebir bulunmalıdır; bulunamazsa yardım değişmiş demektir ve betik
 //   hiçbir şey yazmadan durur.
+// - SITE_DUZELTMELERI: sitenin yardımdan ayrıldığı yerler (ör. deneme süresi), bütün ürünlerde
+//   aktarımdan sonra uygulanır; DUZELTMELER gibi kaynakta birebir bulunmalıdır.
 // - YASAK: çıktıda kalmaması gereken ifadeler. Presiyometre'de kurum adı geçmez. Yatay Sondaj'da
 //   hesap yöntemi DSİ HY-01 R02 yönergesinin adıyla anılır; bu olgusal bir ad olduğu için serbesttir.
 // - Program sürümü projenin .csproj ya da Directory.Build.props dosyasındaki <Version>'dan okunur.
@@ -36,6 +38,14 @@ const URUNLER = {
   'kutu-menfez': { ad: 'Kutu Menfez Statik', kaynak: '../sap2000.eklenti/KutuMenfezNet', aktar: kutuMenfez },
   'yatay-sondaj': { ad: 'Yatay Sondaj', kaynak: '../sap2000.eklenti/YataySondajNet', aktar: yataySondaj },
 };
+
+// [ürün, konu (k.dosya), aranan, yerine]. Sitede deneme süresi bir haftadır.
+const SITE_DUZELTMELERI = [
+  ['presiyometre', '50-lisans.md', 'Program ilk açılıştan sonra 30 gün', 'Program ilk açılıştan sonra bir hafta'],
+  ['kutu-menfez', 'yardim.md # Lisans', 'Program kurulduktan sonra 30 gün', 'Program kurulduktan sonra bir hafta'],
+  ['yatay-sondaj', 'YataySondaj-Yardim.html#baslarken', 'Deneme süresi (30 gün)', 'Deneme süresi (bir hafta)'],
+  ['yatay-sondaj', 'YataySondaj-Yardim.html#lisans', '30 gün deneme süresiyle', 'bir hafta deneme süresiyle'],
+];
 
 const secim = process.argv[2];
 if (!secim || !(secim in URUNLER || secim === 'hepsi')) {
@@ -60,6 +70,9 @@ function calistir(urun, kaynak) {
   }
   const BASE = `/yazilim/${urun}/kilavuz/`;
   const sonuc = tanim.aktar({ kaynak, BASE, fail });
+  const siteDuz = SITE_DUZELTMELERI.filter(([u]) => u === urun).map(([, ...d]) => d);
+  for (const k of sonuc.konular) k.govde = duzelt(k.dosya, k.govde, siteDuz, fail);
+  for (const [d] of siteDuz) if (!sonuc.konular.some((k) => k.dosya === d)) fail(`Site düzeltmesinin konusu bulunamadı: ${d}`);
 
   for (const [desen, aciklama] of sonuc.yasak ?? []) {
     for (const k of sonuc.konular) {

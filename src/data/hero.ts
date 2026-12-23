@@ -60,8 +60,8 @@ export const heroSlides: HeroSlide[] = [
       en: 'From pressuremeter test to final report, in one application.',
     },
     text: {
-      tr: 'Kalibrasyon düzeltmeleri, düzeltilmiş deney eğrisi, Ménard yöntemiyle taşıma gücü ve oturma, PDF ve Word rapor. 30 gün ücretsiz deneyin.',
-      en: 'Calibration corrections, the corrected test curve, bearing capacity and settlement by the Ménard method, PDF and Word reports. Try it free for 30 days.',
+      tr: 'Kalibrasyon düzeltmeleri, düzeltilmiş deney eğrisi, Ménard yöntemiyle taşıma gücü ve oturma, PDF ve Word rapor. Bir hafta ücretsiz deneyin.',
+      en: 'Calibration corrections, the corrected test curve, bearing capacity and settlement by the Ménard method, PDF and Word reports. Try it free for one week.',
     },
     primary: {
       label: { tr: 'Ürünü inceleyin', en: 'Explore the product' },

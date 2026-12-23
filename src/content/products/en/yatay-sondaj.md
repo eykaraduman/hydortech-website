@@ -2,7 +2,7 @@
 name: "Yatay Sondaj"
 tagline: "Structural analysis, checks and PDF calculation report for steel casing pipes jacked under roads and railways"
 summary: "Analysis of the steel casing pipe installed by horizontal boring: compression-only soil springs and nonlinear analysis following the DSİ HY-01 R02 (2023) guideline, Terzaghi earth load, highway and railway traffic, and stress, deflection, buckling, jacking and isolator checks."
-status: yayinda
+status: beta
 platforms: [Windows]
 facts:
   - { label: "Version", value: "3.0.0" }
@@ -11,7 +11,7 @@ facts:
   - { label: "Report output", value: "PDF" }
   - { label: "Method", value: "DSİ HY-01 R02 (2023); method of the earlier SAP2000 add-in" }
   - { label: "SAP2000", value: "Not required; .$2k export, direct solution with v15" }
-  - { label: "License", value: "30-day free trial; license tied to the computer" }
+  - { label: "License", value: "1-week free trial; license tied to the computer" }
 features:
   - DSİ HY-01 R02 (2023) method
   - Compression-only radial soil springs, nonlinear analysis
@@ -86,6 +86,6 @@ The results of both methods have been verified against SAP2000 v15 solutions.
 
 ## Trial and license
 
-The software runs with all features for 30 days on the computer where it is first installed. For a license, send us the machine code shown in the software; the license is tied to that computer.
+The software runs with all features for one week on the computer where it is first installed. For a license, send us the machine code shown in the software; the license is tied to that computer.
 
 [Request a trial](/en/software/yatay-sondaj/trial/). For licensing and pricing, [contact us](/en/contact/).

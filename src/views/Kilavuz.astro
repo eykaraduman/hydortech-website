@@ -4,6 +4,7 @@
 // Konular src/content/kilavuz/<ürün>/ altındadır; kimlikleri "<ürün>/<konu>" biçimindedir.
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import DenemeBaglanti from '../components/DenemeBaglanti.astro';
 import surumler from '../data/kilavuz-surum.json';
 import { urunler, urunYolu } from '../data/urunler';
 
@@ -100,7 +101,7 @@ const desc = entry ? `${tanim.ad} programının kullanım kılavuzu: ${entry.dat
 
       <p class="note">
         {tanim.kilavuzNot && `${tanim.kilavuzNot} `}Programı denemek için{' '}
-        <a href={urunYolu.deneme(urun, 'tr')}>deneme sürümü isteyin</a>.
+        <DenemeBaglanti href={urunYolu.deneme(urun, 'tr')} lang="tr">deneme sürümü isteyin</DenemeBaglanti>.
       </p>
 
       <nav class="pager" aria-label="Konular arasında">

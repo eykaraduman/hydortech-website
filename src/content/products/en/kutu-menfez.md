@@ -2,7 +2,7 @@
 name: "Kutu Menfez Statik"
 tagline: "Structural analysis of reinforced concrete box culverts, moving load analysis, AASHTO LRFD and TS500 design, PDF calculation report"
 summary: "Reinforced concrete box culverts with one to four cells in a single application: frame analysis on soil springs, moving load analysis with AASHTO trucks, the seismic case, reinforcement selection, shear and crack checks. The model can be exported to SAP2000, but the software does not require it."
-status: yayinda
+status: beta
 platforms: [Windows]
 facts:
   - { label: "Version", value: "2.0.0" }
@@ -11,7 +11,7 @@ facts:
   - { label: "Report output", value: "PDF" }
   - { label: "Codes", value: "AASHTO LRFD, TS500" }
   - { label: "SAP2000", value: "Not required; .$2k export, direct solution with v15" }
-  - { label: "License", value: "30-day free trial; license tied to the computer" }
+  - { label: "License", value: "1-week free trial; license tied to the computer" }
 features:
   - Box culverts with 1–4 cells, top and bottom haunches
   - 2D frame analysis on soil springs
@@ -22,6 +22,7 @@ features:
 trialUrl: "/en/software/kutu-menfez/trial/"
 resources:
   - { label: "User guide (Turkish)", href: "/yazilim/kutu-menfez/kilavuz/" }
+  - { label: "Calculation basis (PDF, Turkish)", href: "/belgeler/kutu-menfez-hesap-esaslari.pdf" }
   - { label: "Release notes", href: "/en/software/kutu-menfez/release-notes/" }
 cover: ../../../assets/products/kutu-menfez/ana-pencere.png
 coverAlt: "Main window of Kutu Menfez Statik: inputs on the left, summary cards and the moment envelope of a three-cell culvert on the right"
@@ -62,6 +63,8 @@ The culvert is analyzed as a two-dimensional frame with nodes on the member axes
 - **Moving load:** influence lines, in the same way as the SAP2000 Moving Load solution. The truck travels across the top slab in both directions.
 - **Combinations:** AASHTO STRENGTH and SERVICE combinations and TS500 strength and service combinations, with their envelopes. In the seismic case, AASHTO Extreme Event I and the TS500 seismic combinations join the strength envelopes.
 
+The loads, formulas, combinations and design rules are documented with figures, code references and a worked example in the [calculation basis](/belgeler/kutu-menfez-hesap-esaslari.pdf) document (PDF, 22 pages, in Turkish).
+
 ## Reinforced concrete design
 
 Design is carried out for a 1 m wide strip, separately for each face of each member. Bars are selected from Ø12–Ø25 at 100–250 mm spacing.
@@ -86,6 +89,6 @@ The results have been verified against SAP2000 v15 solutions.
 
 ## Trial and license
 
-After installation the software runs with all features for 30 days. For a license, send us the machine code shown in the software; the license is tied to that computer.
+After installation the software runs with all features for one week. For a license, send us the machine code shown in the software; the license is tied to that computer.
 
 [Request a trial](/en/software/kutu-menfez/trial/). For licensing and pricing, [contact us](/en/contact/).

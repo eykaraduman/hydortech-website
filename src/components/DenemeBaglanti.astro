@@ -1,0 +1,30 @@
+---
+// Deneme sürümü isteği bağlantısı. site.denemeAcik false iken aynı görünümde ama tıklanamayan
+// bir öğe çizilir; üzerine gelince "Yakında" yazar. Deneme sayfasına gitmeyen bağlantılar olduğu gibi kalır.
+import { site } from '../config/site';
+import { DENEME } from '../lib/rehype-deneme.mjs';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  href: string;
+  lang: Lang;
+  class?: string;
+  [nitelik: string]: unknown;
+}
+// Geri kalan nitelikler (çağıran bileşenin kapsamlı stil niteliği dahil) öğeye aktarılır.
+const { href, lang, class: cls, ...rest } = Astro.props;
+const acik = site.denemeAcik || !DENEME.test(href);
+const yakinda = lang === 'tr' ? 'Yakında' : 'Coming soon';
+---
+
+{
+  acik ? (
+    <a class={cls} href={href} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <span class:list={[cls, { 'link-kapali': !cls }]} aria-disabled="true" title={yakinda} {...rest}>
+      <slot />
+    </span>
+  )
+}

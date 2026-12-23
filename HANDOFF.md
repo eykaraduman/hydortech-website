@@ -1,13 +1,23 @@
 # HANDOFF — HydorTech web sitesi
 
-Son güncelleme: 2026-12-01. Bu dosya, işi devralacak oturumun nerede kalındığını,
+Son güncelleme: 2026-12-23. Bu dosya, işi devralacak oturumun nerede kalındığını,
 hangi kararların neden verildiğini ve sırada ne olduğunu bilmesi içindir. Kurulum ve
 günlük kullanım README.md'dedir; burada tekrarlanmaz.
 
 ## Durum özeti
 
 - Astro 7 ile Türkçe ve İngilizce statik site. Türkçe kökte (`/hizmetler/`), İngilizce `/en/` altında.
-- 40 sayfa hatasız derleniyor, `astro check` temiz, iç bağlantı denetimi 1202 bağlantıda sorunsuz.
+- Site hatasız derleniyor, `astro check` temiz, iç bağlantı denetimi 2519 bağlantıda sorunsuz (2026-12-02).
+- Yazılım bölümünde üç program: Presiyometre 0.9.0, Kutu Menfez Statik 2.0.0 ve Yatay Sondaj 3.0.0
+  (ikisi 2026-12-02'de eklendi). Kullanıcı kararıyla (2026-12-23) üçü de **beta**, deneme süresi
+  **bir hafta**. Kutu Menfez sayfasında hesap esasları PDF'i paylaşılıyor
+  (`public/belgeler/kutu-menfez-hesap-esaslari.pdf`, kaynağı programın
+  `belgeler/hesap-esaslari/hesap-esaslari.pdf`'i; program belgesi güncellenince elle yeniden kopyalanır).
+- **Deneme sürümü isteği şimdilik kapalı** (2026-12-23): `src/config/site.ts` → `denemeAcik: false`.
+  Bütün "Deneme sürümü isteyin" bağlantıları görünür ama tıklanamaz (`src/components/DenemeBaglanti.astro`,
+  Markdown içindekiler için `src/lib/rehype-deneme.mjs`); deneme formunda not çıkar, gönder düğmesi
+  devre dışıdır. Açmak için `true` yapılır. Her birinin ürün sayfası (TR/EN), deneme formu,
+  çevrimiçi kılavuzu ve sürüm notları var. Son gönderilen commit `60aeb77`.
 - Depo: https://github.com/eykaraduman/hydortech-website (özel), dal `main`.
   `site-guncellemeleri` dalı `main`'e birleştirildi, artık gereksiz (yerelde ve GitHub'da duruyor, silinebilir).
 - Git kimliği: esen.yalim <esen.yalim@gmail.com> (genel git ayarından).
@@ -145,6 +155,16 @@ aldığı projeler" gibi atfedilerek yazılabilir.
 `../sap2000.eklenti/KutuMenfezNet` ve `../sap2000.eklenti/YataySondajNet`. Yatay Sondaj'ın hesap
 yöntemi DSİ HY-01 R02 (2023) yönergesinin adıyla anılır (kullanıcı kararı: olgusal ad; logo ya da
 onay iddiası yok). Barsu ve MİMPAŞ adı geçmez; programlardaki örnek proje verisi kullanılmaz.
+Kullanıcı kararı (2026-12-02): eski SAP2000 eklentisinin .ktm dosyalarını içe aktarma ve Yatay
+Sondaj'ın eski yöntem Excel raporu ürün sayfalarında, yan kutuda ve sürüm notlarında anılmaz.
+**Açık soru:** bu iki konu çevrimiçi kılavuzlarda (programların yardımından birebir aktarılır)
+hâlâ geçiyor. Kılavuzdan da çıkarılacaksa ya program yardımları düzeltilip yeniden aktarılır ya da
+`scripts/kilavuz-aktar.mjs`'e siteye özel düzeltme eklenir; kullanıcı henüz karar vermedi.
+Deneme süresi sitede bir haftadır; program yardımları hâlâ 30 gün diyorsa kılavuza
+`scripts/kilavuz-aktar.mjs` → `SITE_DUZELTMELERI` ile bir hafta olarak aktarılır.
+Kutu Menfez yardımında (2026-12-23) commit'lenmemiş yeni içerik vardı ("Hareketli yük" konusu,
+"vute" yerine "guse", hendek içinde gömme); kılavuza aktarılmadı. Aktarılırsa ürün sayfasındaki
+"vute" terimi de gözden geçirilmeli, `GRUP`'a "Hareketli yük" konusu eklenmeli.
 Ekran görüntüleri programlar varsayılan girdilerle açılarak alındı, alt çubuktaki lisans sahibi adı
 boyanarak örtüldü. Programların `%APPDATA%\BarSuProje\<program>\son-oturum.json` dosyası görüntü
 alınmadan önce yedeklenip sonra geri konmalı (kullanıcının son oturumu).

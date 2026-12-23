@@ -2,7 +2,7 @@
 name: "Kutu Menfez Statik"
 tagline: "Betonarme kutu menfezlerin statik hesabı, hareketli yük analizi, AASHTO LRFD ve TS500 tasarımı, PDF hesap raporu"
 summary: "Bir ile dört gözlü betonarme kutu menfezlerin hesabı tek programda: zemin yayları üzerinde çerçeve çözümü, AASHTO kamyonlarıyla hareketli yük analizi, depremli durum, donatı seçimi, kesme ve çatlak tahkikleri. Model SAP2000'e aktarılabilir, ama program SAP2000 gerektirmez."
-status: yayinda
+status: beta
 platforms: [Windows]
 facts:
   - { label: "Sürüm", value: "2.0.0" }
@@ -11,7 +11,7 @@ facts:
   - { label: "Rapor çıktısı", value: "PDF" }
   - { label: "Yönetmelikler", value: "AASHTO LRFD, TS500" }
   - { label: "SAP2000", value: "Gerekmez; .$2k aktarımı, v15 ile doğrudan çözüm" }
-  - { label: "Lisans", value: "30 gün ücretsiz deneme; bilgisayara bağlı lisans" }
+  - { label: "Lisans", value: "1 hafta ücretsiz deneme; bilgisayara bağlı lisans" }
 features:
   - 1–4 gözlü kutu menfez, alt ve üst vute
   - Zemin yayları üzerinde 2B çerçeve çözümü
@@ -22,6 +22,7 @@ features:
 trialUrl: "/yazilim/kutu-menfez/deneme/"
 resources:
   - { label: "Kullanım kılavuzu", href: "/yazilim/kutu-menfez/kilavuz/" }
+  - { label: "Hesap esasları (PDF)", href: "/belgeler/kutu-menfez-hesap-esaslari.pdf" }
   - { label: "Sürüm notları", href: "/yazilim/kutu-menfez/surum-notlari/" }
 cover: ../../../assets/products/kutu-menfez/ana-pencere.png
 coverAlt: "Kutu Menfez Statik programının ana penceresi: solda girdiler, sağda özet kartları ve üç gözlü menfezin moment zarfı"
@@ -62,6 +63,8 @@ Menfez, düğümleri eleman eksenlerinde olan iki boyutlu bir çerçeve olarak �
 - **Hareketli yük:** tesir çizgisi yöntemiyle, SAP2000'in Moving Load çözümüyle aynı biçimde bulunur. Kamyon tavan boyunca iki yönde gezdirilir.
 - **Kombinasyonlar:** AASHTO STRENGTH ve SERVICE kombinasyonları ile TS500 taşıma ve kullanım kombinasyonları, zarflarıyla birlikte. Depremli durumda AASHTO Extreme Event I ve TS500 depremli kombinasyonları taşıma zarflarına katılır.
 
+Yükler, bağıntılar, kombinasyonlar ve tasarım kuralları şekilleri, şartname maddeleri ve bir örnek hesapla birlikte [Hesap Esasları](/belgeler/kutu-menfez-hesap-esaslari.pdf) belgesinde anlatılır (PDF, 22 sayfa).
+
 ## Betonarme tasarım
 
 Tasarım 1 m genişliğindeki şerit için, her üyenin her yüzünde ayrı ayrı yapılır. Donatı Ø12–Ø25 çaplarından ve 100–250 mm aralıklarından seçilir.
@@ -86,6 +89,6 @@ Programın sonuçları SAP2000 v15 çözümleriyle karşılaştırılarak doğru
 
 ## Deneme ve lisans
 
-Program kurulduktan sonra 30 gün bütün işlevleriyle çalışır. Lisans için programdaki makine kodu bize gönderilir; lisans o bilgisayara bağlanır.
+Program kurulduktan sonra bir hafta bütün işlevleriyle çalışır. Lisans için programdaki makine kodu bize gönderilir; lisans o bilgisayara bağlanır.
 
 [Deneme sürümü isteyin](/yazilim/kutu-menfez/deneme/). Lisans ve fiyat için [bizimle iletişime geçin](/iletisim/).

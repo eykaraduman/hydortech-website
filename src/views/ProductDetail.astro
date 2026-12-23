@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import DenemeBaglanti from '../components/DenemeBaglanti.astro';
 import { hasTranslation, slugOf } from '../i18n/content';
 import { otherLang, route, t, type Lang, type UIKey } from '../i18n/ui';
 
@@ -68,9 +69,9 @@ for (let i = 0; i < shots.length; ) {
         }
         {
           d.trialUrl ? (
-            <a class="btn btn--primary" href={d.trialUrl}>
+            <DenemeBaglanti class="btn btn--primary" href={d.trialUrl} lang={lang}>
               {t(lang, 'product.trial')} →
-            </a>
+            </DenemeBaglanti>
           ) : (
             <a class:list={['btn', links.length ? 'btn--ghost' : 'btn--primary']} href={route(lang, 'contact')}>
               {t(lang, 'product.contact')} →

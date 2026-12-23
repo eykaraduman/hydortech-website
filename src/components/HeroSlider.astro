@@ -10,6 +10,7 @@
 import { Image } from 'astro:assets';
 import BlueprintArt from './BlueprintArt.astro';
 import CodeArt from './CodeArt.astro';
+import DenemeBaglanti from './DenemeBaglanti.astro';
 import { heroSlides } from '../data/hero';
 import type { Lang } from '../i18n/ui';
 
@@ -58,9 +59,9 @@ const n = heroSlides.length;
                 {s.primary.label[lang]} →
               </a>
               {s.secondary && (
-                <a class="btn btn--ghost" href={s.secondary.href[lang]}>
+                <DenemeBaglanti class="btn btn--ghost" href={s.secondary.href[lang]} lang={lang}>
                   {s.secondary.label[lang]}
-                </a>
+                </DenemeBaglanti>
               )}
             </div>
           </div>
@@ -142,6 +143,11 @@ const n = heroSlides.length;
     background: #fff;
     border-color: #fff;
     color: var(--c-navy);
+  }
+  .slide .btn--ghost[aria-disabled='true']:hover {
+    background: transparent;
+    border-color: rgb(255 255 255 / 55%);
+    color: #fff;
   }
   .slides {
     display: grid;

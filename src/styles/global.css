@@ -157,6 +157,27 @@ p {
   border-color: var(--c-navy);
   color: #fff;
 }
+/* Şimdilik kapalı bağlantı (site.denemeAcik): görünür, tıklanamaz. */
+.btn[aria-disabled='true'],
+.btn[aria-disabled='true']:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.btn--primary[aria-disabled='true']:hover {
+  background: var(--c-teal);
+}
+.btn--ghost[aria-disabled='true']:hover {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--c-navy);
+}
+.link-kapali {
+  color: var(--c-muted);
+  text-decoration: underline dotted;
+  cursor: not-allowed;
+}
 .btn-row {
   display: flex;
   flex-wrap: wrap;

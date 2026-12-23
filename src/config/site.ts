@@ -24,4 +24,8 @@ export const site = {
   // Gizli anahtar (TURNSTILE_SECRET) Cloudflare'de Worker ayarlarına girilir.
   turnstileSiteKey: '0x4AAAAAAGcTKWPADbgbE2f0',
   foundedYear: 2012,
+  // Deneme sürümü isteği açık mı. false iken sitedeki bütün "Deneme sürümü isteyin" bağlantıları
+  // görünür ama tıklanamaz (src/components/DenemeBaglanti.astro, src/lib/rehype-deneme.mjs),
+  // deneme formu da gönderilemez. Açmak için true yapın.
+  denemeAcik: false,
 };

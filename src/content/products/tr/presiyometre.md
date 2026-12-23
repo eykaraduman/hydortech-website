@@ -10,7 +10,7 @@ facts:
   - { label: "Arayüz dili", value: "Türkçe" }
   - { label: "Rapor çıktısı", value: "PDF, Word (DOCX)" }
   - { label: "Standartlar", value: "TS EN ISO 22476-4, ASTM D4719-20" }
-  - { label: "Lisans", value: "30 gün ücretsiz deneme; sürekli ya da süreli lisans" }
+  - { label: "Lisans", value: "1 hafta ücretsiz deneme; sürekli ya da süreli lisans" }
 features:
   - Hacim ve basınç kalibrasyonu
   - Düzeltilmiş deney eğrisi, P0, Pf, PL ve EM
@@ -89,6 +89,6 @@ Kurum adı ve logosu ayarlardan girilir; rapor sayfalarına, deney föyüne ve l
 
 ## Deneme ve lisans
 
-Program ilk açılıştan sonra 30 gün bütün işlevleriyle çalışır. Deneme bitince salt okunur olur: projeler açılır ve sonuçlar görülür, ama kayıt ve rapor alınamaz. Lisans bilgisayara bağlıdır, sürekli ya da süreli olarak verilir.
+Program ilk açılıştan sonra bir hafta bütün işlevleriyle çalışır. Deneme bitince salt okunur olur: projeler açılır ve sonuçlar görülür, ama kayıt ve rapor alınamaz. Lisans bilgisayara bağlıdır, sürekli ya da süreli olarak verilir.
 
 [Deneme sürümü isteyin](/yazilim/presiyometre/deneme/). Lisans ve fiyat için [bizimle iletişime geçin](/iletisim/).

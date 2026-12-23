@@ -6,7 +6,7 @@ kimlik: "lisans"
 kaynak: "YataySondaj-Yardim.html#lisans"
 ---
 <p>
-  Program ilk kurulduğu bilgisayarda 30 gün deneme süresiyle çalışır. Deneme süresi dolduktan sonra hesap yapmak için
+  Program ilk kurulduğu bilgisayarda bir hafta deneme süresiyle çalışır. Deneme süresi dolduktan sonra hesap yapmak için
   lisans gerekir; lisans yoksa girdi bölmesi kapanır ve üstte uyarı çıkar.
 </p>
 <ol class="adimlar">

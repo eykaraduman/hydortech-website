@@ -10,7 +10,7 @@ facts:
   - { label: "Interface language", value: "Turkish" }
   - { label: "Report output", value: "PDF, Word (DOCX)" }
   - { label: "Standards", value: "TS EN ISO 22476-4, ASTM D4719-20" }
-  - { label: "License", value: "30-day free trial; perpetual or term license" }
+  - { label: "License", value: "1-week free trial; perpetual or term license" }
 features:
   - Volume and pressure calibration
   - Corrected test curve, P0, Pf, PL and EM
@@ -89,6 +89,6 @@ Your organization's name and logo are set once and printed on report pages, test
 
 ## Trial and licensing
 
-The software runs with all features for 30 days after first launch. After the trial it becomes read-only: projects open and results are visible, but saving and report export are disabled. Licenses are tied to the computer and are available as perpetual or term licenses.
+The software runs with all features for one week after first launch. After the trial it becomes read-only: projects open and results are visible, but saving and report export are disabled. Licenses are tied to the computer and are available as perpetual or term licenses.
 
 [Request a trial](/en/software/presiyometre/trial/). For licensing and pricing, [contact us](/en/contact/).

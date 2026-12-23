@@ -24,7 +24,7 @@ const isletimSistemleri = tanim.deneme.isletimSistemleri;
 const c = {
   tr: {
     title: `${ad} deneme sürümü`,
-    lead: 'Programı 30 gün boyunca bütün işlevleriyle ücretsiz deneyin. Formu doldurun, indirme bağlantısını e-postayla gönderelim.',
+    lead: 'Programı bir hafta boyunca bütün işlevleriyle ücretsiz deneyin. Formu doldurun, indirme bağlantısını e-postayla gönderelim.',
     name: 'Ad soyad',
     org: 'Kurum / firma',
     email: 'E-posta',
@@ -44,6 +44,7 @@ const c = {
       dogrulama: 'Güvenlik doğrulaması tamamlanamadı. Kutucuğun onaylanmasını bekleyip yeniden deneyin.',
       hata: 'İsteğiniz şu an gönderilemedi. Lütfen info@hydortech.com.tr adresine yazın.',
     },
+    kapali: 'Deneme sürümü yakında sunulacak; form şimdilik kapalı. Bilgi almak için info@hydortech.com.tr adresine yazabilirsiniz.',
     subject: `${ad} deneme sürümü isteği`,
     stepsTitle: 'Deneme nasıl işler',
     reqTitle: 'Sistem gereksinimleri',
@@ -53,7 +54,7 @@ const c = {
   },
   en: {
     title: `${ad} trial`,
-    lead: 'Try the software free for 30 days with every feature enabled. Fill in the form and we will email you the download link.',
+    lead: 'Try the software free for one week with every feature enabled. Fill in the form and we will email you the download link.',
     name: 'Full name',
     org: 'Organization / company',
     email: 'Email',
@@ -73,6 +74,7 @@ const c = {
       dogrulama: 'The security check could not be completed. Wait for the box to confirm, then try again.',
       hata: 'Your request could not be sent right now. Please write to info@hydortech.com.tr.',
     },
+    kapali: 'The trial will be available soon; the form is closed for now. For information, write to info@hydortech.com.tr.',
     subject: `${ad} trial request`,
     stepsTitle: 'How the trial works',
     reqTitle: 'System requirements',
@@ -84,9 +86,11 @@ const c = {
 const uses = tanim.deneme.kullanimlar[lang];
 const steps = tanim.deneme.adimlar[lang];
 const req = tanim.deneme.gereksinimler[lang];
+// Deneme isteği kapalıyken (site.denemeAcik) form görünür ama gönderilemez.
+const acik = site.denemeAcik;
 // Turnstile anahtarı varsa form Worker'a gider; yoksa e-posta programında ileti açılır.
-const useApi = Boolean(site.turnstileSiteKey);
-const useMail = !useApi;
+const useApi = acik && Boolean(site.turnstileSiteKey);
+const useMail = acik && !useApi;
 ---
 
 <Base lang={lang} title={c.title} description={c.lead} alt={alt} active="software">
@@ -105,6 +109,7 @@ const useMail = !useApi;
         data-msgs={JSON.stringify(c.msgs)}
         data-sending={c.sending}
       >
+        {!acik && <p class="kapali" role="note">{c.kapali}</p>}
         <input type="hidden" name="dil" value={lang} />
         <input type="hidden" name="_subject" value={c.subject} />
         <input type="hidden" name="urun" value={urun} />
@@ -145,7 +150,7 @@ const useMail = !useApi;
         </label>
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         {useApi && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-language={lang}></div>}
-        <button class="btn btn--primary" type="submit">{c.send} →</button>
+        <button class="btn btn--primary" type="submit" disabled={!acik} aria-disabled={acik ? undefined : 'true'}>{c.send} →</button>
         {useMail && <p class="mailnote">{c.mailNote}</p>}
         <p class="result" id="form-sonuc" role="status" aria-live="polite" hidden></p>
       </form>
@@ -246,6 +251,14 @@ const useMail = !useApi;
   .result[data-ok='false'] {
     background: #fdecec;
     color: #8a1f1f;
+  }
+  .kapali {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    background: #fff1d6;
+    color: #8a5a00;
+    font-weight: 550;
   }
   .mailnote {
     margin: 0;

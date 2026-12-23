@@ -7,7 +7,7 @@ kaynak: "YataySondaj-Yardim.html#baslarken"
 ---
 <ol class="adimlar">
   <li>Programı Başlat menüsündeki ya da masaüstündeki <b>HydorTech Yatay Sondaj</b> kısayoluyla açın.</li>
-  <li>Bilgisayarda lisans yoksa lisans penceresi açılır. Deneme süresi (30 gün) içindeyseniz
+  <li>Bilgisayarda lisans yoksa lisans penceresi açılır. Deneme süresi (bir hafta) içindeyseniz
     <b>Deneme sürümüyle devam</b> ile programı kullanabilirsiniz. Ayrıntılar: <a href="/yazilim/yatay-sondaj/kilavuz/lisans/">Lisans</a>.</li>
   <li>Program son oturumdaki girdilerle açılır; ilk açılışta örnek değerler gelir. Yeni bir proje için
     <b>Dosya › Yeni</b> (<kbd>Ctrl</kbd>+<kbd>N</kbd>) komutunu kullanın.</li>

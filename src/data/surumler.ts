@@ -102,7 +102,7 @@ export const presiyometreSurumleri: Surum[] = [
             'Dakikada bir otomatik kurtarma kaydı, hata günlüğü',
             'Açık ve koyu tema; her ekranda F1 ile yardım',
             'Kitaplardan ve literatürden alınmış çözümlü örnekler',
-            '30 gün tam işlevli deneme; bilgisayara bağlı sürekli ya da süreli lisans',
+            '1 hafta tam işlevli deneme; bilgisayara bağlı sürekli ya da süreli lisans',
             'Windows kurulum paketi; macOS ve Linux paketleri',
           ],
           en: [
@@ -110,7 +110,7 @@ export const presiyometreSurumleri: Surum[] = [
             'Automatic recovery file every minute, error log',
             'Light and dark themes; F1 help on every screen',
             'Worked examples from textbooks and the literature',
-            '30-day full-featured trial; perpetual or term license tied to the computer',
+            '1-week full-featured trial; perpetual or term license tied to the computer',
             'Windows installer; macOS and Linux packages',
           ],
         },
@@ -135,7 +135,7 @@ export const kutuMenfezSurumleri: Surum[] = [
   {
     surum: '2.0.0',
     tarih: '2026-12-02',
-    durum: 'kararli',
+    durum: 'beta',
     ozet: {
       tr: 'SAP2000 gerektirmeyen bağımsız program. Çözüm, hareketli yük analizi, betonarme tasarım ve PDF rapor programın içinde.',
       en: 'A standalone application that does not require SAP2000. Analysis, moving load analysis, reinforced concrete design and the PDF report are all built in.',
@@ -198,12 +198,12 @@ export const kutuMenfezSurumleri: Surum[] = [
           tr: [
             'Girdilerden sonuca dokuz bölümlük PDF hesap raporu, program içinde önizleme',
             'SAP2000 metin modeli (.$2k); SAP2000 v15 kuruluysa modeli kurup çözme',
-            '30 gün tam işlevli deneme; bilgisayara bağlı lisans',
+            '1 hafta tam işlevli deneme; bilgisayara bağlı lisans',
           ],
           en: [
             'Nine-section PDF calculation report, from inputs to conclusions, with an in-app preview',
             'SAP2000 text model (.$2k); builds and solves the model when SAP2000 v15 is installed',
-            '30-day full-featured trial; license tied to the computer',
+            '1-week full-featured trial; license tied to the computer',
           ],
         },
       },
@@ -227,7 +227,7 @@ export const yataySondajSurumleri: Surum[] = [
   {
     surum: '3.0.0',
     tarih: '2026-12-02',
-    durum: 'kararli',
+    durum: 'beta',
     ozet: {
       tr: 'DSİ HY-01 R02 (2023) yönergesinin yöntemiyle doğrusal olmayan çözüm, PDF hesap raporu ve SAP2000 aktarımı.',
       en: 'Nonlinear analysis following the DSİ HY-01 R02 (2023) guideline, a PDF calculation report and export to SAP2000.',
@@ -287,13 +287,13 @@ export const yataySondajSurumleri: Surum[] = [
             'PDF hesap raporu: girdiler, yükler, model, kesit tesiri diyagramları, tahkikler, itme duvarı ve izolatör krokileri',
             'SAP2000 metin modeli (.$2k); SAP2000 v15 kuruluysa modeli kurup çözme',
             'Kesit tesirleri, şekil değiştirme, gerilme ve deplasman çizelgeleri',
-            '30 gün tam işlevli deneme; bilgisayara bağlı lisans',
+            '1 hafta tam işlevli deneme; bilgisayara bağlı lisans',
           ],
           en: [
             'PDF calculation report: inputs, loads, model, force diagrams, checks, thrust wall and isolator sketches',
             'SAP2000 text model (.$2k); builds and solves the model when SAP2000 v15 is installed',
             'Force diagrams, deformed shape, stress and displacement tables',
-            '30-day full-featured trial; license tied to the computer',
+            '1-week full-featured trial; license tied to the computer',
           ],
         },
       },

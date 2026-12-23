@@ -2,7 +2,7 @@
 name: "Yatay Sondaj"
 tagline: "Yol ve demiryolu altından itilen çelik kılavuz borunun statik hesabı, tahkikleri ve PDF hesap raporu"
 summary: "Yatay sondajla geçirilen çelik kılavuz borunun hesabı: DSİ HY-01 R02 (2023) yönergesinin yöntemiyle yalnız basınçta çalışan zemin yayları ve doğrusal olmayan çözüm, Terzaghi zemin yükü, karayolu ve demiryolu trafiği, gerilme, deformasyon, burkulma, itme ve izolatör tahkikleri."
-status: yayinda
+status: beta
 platforms: [Windows]
 facts:
   - { label: "Sürüm", value: "3.0.0" }
@@ -11,7 +11,7 @@ facts:
   - { label: "Rapor çıktısı", value: "PDF" }
   - { label: "Hesap yöntemi", value: "DSİ HY-01 R02 (2023); eski SAP2000 eklentisinin yöntemi" }
   - { label: "SAP2000", value: "Gerekmez; .$2k aktarımı, v15 ile doğrudan çözüm" }
-  - { label: "Lisans", value: "30 gün ücretsiz deneme; bilgisayara bağlı lisans" }
+  - { label: "Lisans", value: "1 hafta ücretsiz deneme; bilgisayara bağlı lisans" }
 features:
   - DSİ HY-01 R02 (2023) yöntemi
   - Yalnız basınçta çalışan radyal zemin yayları, doğrusal olmayan çözüm
@@ -86,6 +86,6 @@ Program SAP2000 olmadan çalışır. Hesap modeli SAP2000 metin dosyası (.\$2k)
 
 ## Deneme ve lisans
 
-Program ilk kurulduğu bilgisayarda 30 gün bütün işlevleriyle çalışır. Lisans için programdaki makine kodu bize gönderilir; lisans o bilgisayara bağlanır.
+Program ilk kurulduğu bilgisayarda bir hafta bütün işlevleriyle çalışır. Lisans için programdaki makine kodu bize gönderilir; lisans o bilgisayara bağlanır.
 
 [Deneme sürümü isteyin](/yazilim/yatay-sondaj/deneme/). Lisans ve fiyat için [bizimle iletişime geçin](/iletisim/).

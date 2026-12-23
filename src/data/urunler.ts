@@ -53,13 +53,13 @@ export const urunler: Record<string, Urun> = {
       adimlar: {
         tr: [
           'İndirme bağlantısını en geç iki iş günü içinde e-postayla gönderiyoruz.',
-          'Program ilk açılıştan sonra 30 gün bütün işlevleriyle çalışır.',
+          'Program ilk açılıştan sonra bir hafta bütün işlevleriyle çalışır.',
           'Deneme bitince program salt okunur olur: projeler açılır, sonuçlar görülür; kayıt ve rapor alınamaz.',
           'Lisans için programdaki istek kodunu bize gönderirsiniz; lisans o bilgisayara bağlanır.',
         ],
         en: [
           'We email you the download link within two business days.',
-          'The software runs with all features for 30 days after first launch.',
+          'The software runs with all features for one week after first launch.',
           'After the trial it becomes read-only: projects open and results are visible, but saving and report export are disabled.',
           'For a license, send us the request code shown in the software; the license is tied to that computer.',
         ],
@@ -94,13 +94,13 @@ export const urunler: Record<string, Urun> = {
       adimlar: {
         tr: [
           'İndirme bağlantısını en geç iki iş günü içinde e-postayla gönderiyoruz.',
-          'Program kurulduktan sonra 30 gün bütün işlevleriyle çalışır; kalan gün alt çubukta yazar.',
+          'Program kurulduktan sonra bir hafta bütün işlevleriyle çalışır; kalan gün alt çubukta yazar.',
           'Deneme süresi dolunca hesap yapılamaz.',
           'Lisans için Yardım › Lisans penceresindeki makine kodunu bize gönderirsiniz; lisans o bilgisayara bağlanır.',
         ],
         en: [
           'We email you the download link within two business days.',
-          'After installation the software runs with all features for 30 days; the days left are shown in the status bar.',
+          'After installation the software runs with all features for one week; the days left are shown in the status bar.',
           'When the trial ends, calculations are disabled.',
           'For a license, send us the machine code from Help › License; the license is tied to that computer.',
         ],
@@ -133,13 +133,13 @@ export const urunler: Record<string, Urun> = {
       adimlar: {
         tr: [
           'İndirme bağlantısını en geç iki iş günü içinde e-postayla gönderiyoruz.',
-          'Program ilk kurulduğu bilgisayarda 30 gün bütün işlevleriyle çalışır.',
+          'Program ilk kurulduğu bilgisayarda bir hafta bütün işlevleriyle çalışır.',
           'Deneme süresi dolunca girdi bölmesi kapanır, hesap yapılamaz.',
           'Lisans için Yardım › Lisans penceresindeki makine kodunu bize gönderirsiniz; lisans o bilgisayara bağlanır.',
         ],
         en: [
           'We email you the download link within two business days.',
-          'The software runs with all features for 30 days on the computer where it is first installed.',
+          'The software runs with all features for one week on the computer where it is first installed.',
           'When the trial ends, the input panel is locked and calculations are disabled.',
           'For a license, send us the machine code from Help › License; the license is tied to that computer.',
         ],

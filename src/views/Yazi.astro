@@ -4,6 +4,7 @@ import 'katex/dist/katex.min.css';
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import DenemeBaglanti from '../components/DenemeBaglanti.astro';
 import { hasTranslation, slugOf } from '../i18n/content';
 import { site } from '../config/site';
 import { formatDate, otherLang, route, t, type Lang } from '../i18n/ui';
@@ -97,9 +98,9 @@ const ld = {
               <h2>{urun.baslik}</h2>
               <p>{urun.metin}</p>
               <div class="btn-row">
-                <a class="btn btn--primary" href={urun.deneme.href}>
+                <DenemeBaglanti class="btn btn--primary" href={urun.deneme.href} lang={lang}>
                   {urun.deneme.label} →
-                </a>
+                </DenemeBaglanti>
                 <a class="btn btn--ghost" href={urun.urun.href}>
                   {urun.urun.label}
                 </a>
