@@ -16,8 +16,8 @@ Proje, yüklenici, kapsam, yapan ve kontrol eden bilgileri raporun ilk sayfasın
 - **Göz sayısı, n:** 1 ile 4 arasında.
 - **Göz iç genişliği B ve iç yüksekliği H:** iç ölçülerdir. Model eksenleri bunlara kalınlıkların yarısı eklenerek bulunur.
 - **Tavan, taban, kenar duvar ve orta duvar kalınlıkları.**
-- **Üst vute G<sub>x</sub>, G<sub>y</sub>:** tavan ile duvarların birleştiği köşelerdeki vutenin genişliği ve yüksekliği. İkisi de sıfırsa üst vute yoktur.
-- **Alt vute G<sub>x,alt</sub>, G<sub>y,alt</sub>:** taban ile duvarların birleştiği köşelerdeki vute. İkisi de sıfırsa alt vute yoktur.
+- **Üst guse G<sub>x</sub>, G<sub>y</sub>:** tavan ile duvarların birleştiği köşelerdeki gusenin genişliği ve yüksekliği. İkisi de sıfırsa üst guse yoktur.
+- **Alt guse G<sub>x,alt</sub>, G<sub>y,alt</sub>:** taban ile duvarların birleştiği köşelerdeki guse. İkisi de sıfırsa alt guse yoktur.
 - **Taban yay aralığı:** zemin yaylarının aralığı. Taban her durumda en çok 0.10 m'lik parçalara bölünür, daha küçük bir değer verilirse o kullanılır.
 
 ## Dolgu ve zemin

@@ -145,8 +145,8 @@ export const kutuMenfezSurumleri: Surum[] = [
         ad: { tr: 'Model ve yükler', en: 'Model and loads' },
         maddeler: {
           tr: [
-            '1, 2, 3 ya da 4 gözlü kutu menfez; alt ve üst vute',
-            'Zemin yayları üzerinde iki boyutlu çerçeve; vuteli bölümlerde değişken kesit',
+            '1, 2, 3 ya da 4 gözlü kutu menfez; alt ve üst guse',
+            'Zemin yayları üzerinde iki boyutlu çerçeve; guseli bölümlerde değişken kesit',
             'Düşey dolgu (toprak-yapı etkileşim katsayısıyla), yanal toprak itkisi, sürşarj, kaplama ve menfez içindeki su',
             'Dolguda kemerlenme ve aktif itki seçenekleri',
           ],

@@ -249,6 +249,8 @@ function kutuMenfez({ kaynak, BASE }) {
     let g = k.govde;
     // Alt ve üst simgeler: G_{x,alt} → G<sub>x,alt</sub>, ^{1/3} → <sup>1/3</sup>
     g = g.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>').replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>');
+    // Terim: sitede "guse" (program yardımı da "vute"den "guse"ye geçiyor)
+    g = g.replace(/Vute/g, 'Guse').replace(/vute/g, 'guse');
     // ".$2k" sitede formül sanılmasın
     g = g.replace(/\$/g, '\\$');
     // "Konu adı" biçimindeki göndermeler bağlantı olur.

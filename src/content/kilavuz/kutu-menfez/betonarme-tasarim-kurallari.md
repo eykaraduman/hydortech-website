@@ -5,7 +5,7 @@ order: 11
 kimlik: "betonarme-tasarim-kurallari"
 kaynak: "yardim.md # Betonarme tasarım kuralları"
 ---
-Tasarım 1 m genişliğindeki şerit için yapılır. Eğilme donatısı üyelerin bağlantı yüzleri arasında hesaplanır. Vuteli kesitlerde gerçek kesit yüksekliği kullanılır. Eksenel çekme varsa gereken donatıya eklenir, eksenel basıncın olumlu etkisi hesaba katılmaz. Donatı, Ø12–Ø25 çaplarından ve 100–250 mm aralıklarından, bütün kesitlerde yeten en küçük alanlı seçenek olarak seçilir.
+Tasarım 1 m genişliğindeki şerit için yapılır. Eğilme donatısı üyelerin bağlantı yüzleri arasında hesaplanır. Guseli kesitlerde gerçek kesit yüksekliği kullanılır. Eksenel çekme varsa gereken donatıya eklenir, eksenel basıncın olumlu etkisi hesaba katılmaz. Donatı, Ø12–Ø25 çaplarından ve 100–250 mm aralıklarından, bütün kesitlerde yeten en küçük alanlı seçenek olarak seçilir.
 
 ## AASHTO LRFD
 

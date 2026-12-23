@@ -7,7 +7,7 @@ kaynak: "yardim.md # Hesap yöntemi"
 ---
 ## Model
 
-Menfez, düğümleri eleman eksenlerinde olan iki boyutlu bir çerçevedir. Vuteli bölümler değişken kesitli elemanlardır. Taban, doğrusal ve iki yönlü düşey zemin yayları üzerine oturur. Tabanın zeminden ayrılması modellenmez. Yapıyı yatayda sol alt köşedeki tek bir mesnet tutar. Yükler dengeli olduğundan bu mesnedin tepkisi sıfırdır.
+Menfez, düğümleri eleman eksenlerinde olan iki boyutlu bir çerçevedir. Guseli bölümler değişken kesitli elemanlardır. Taban, doğrusal ve iki yönlü düşey zemin yayları üzerine oturur. Tabanın zeminden ayrılması modellenmez. Yapıyı yatayda sol alt köşedeki tek bir mesnet tutar. Yükler dengeli olduğundan bu mesnedin tepkisi sıfırdır.
 
 ## Yükler
 

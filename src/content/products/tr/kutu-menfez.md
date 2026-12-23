@@ -13,7 +13,7 @@ facts:
   - { label: "SAP2000", value: "Gerekmez; .$2k aktarımı, v15 ile doğrudan çözüm" }
   - { label: "Lisans", value: "1 hafta ücretsiz deneme; bilgisayara bağlı lisans" }
 features:
-  - 1–4 gözlü kutu menfez, alt ve üst vute
+  - 1–4 gözlü kutu menfez, alt ve üst guse
   - Zemin yayları üzerinde 2B çerçeve çözümü
   - AASHTO H20-S16 ve H30-S24 hareketli yük analizi
   - Depremli durum (Mononobe-Okabe)
@@ -48,7 +48,7 @@ Kutu Menfez Statik bu işi tek programda yapar. Geometri, dolgu ve yükler giril
 
 ## İş akışı
 
-1. **Geometri.** Göz sayısı (1–4), göz iç ölçüleri, tavan, taban ve duvar kalınlıkları, alt ve üst vuteler girilir.
+1. **Geometri.** Göz sayısı (1–4), göz iç ölçüleri, tavan, taban ve duvar kalınlıkları, alt ve üst guseler girilir.
 2. **Dolgu ve zemin.** Dolgu yüksekliği, içsel sürtünme açısı, birim hacim ağırlık ve tabandaki zemin yaylarının yatak katsayısı verilir. Kemerlenme ve aktif itki seçenekleri vardır.
 3. **Yükler.** AASHTO kamyonu (H20-S16 ya da H30-S24), yol ve şerit genişliği, kaplama yükü ve menfez içindeki su seçilir. Darbe katsayısı ve tekerlek yükünün dolgu içinde yayılması programca bulunur.
 4. **Deprem.** İstenirse depremli durum eklenir: yapı ve dolgu ataleti, Mononobe-Okabe itki artışı ve deprem kuvvetini karşılayan zemin direnci için üç yöntem.
@@ -57,7 +57,7 @@ Kutu Menfez Statik bu işi tek programda yapar. Geometri, dolgu ve yükler giril
 
 ## Hesap yöntemi
 
-Menfez, düğümleri eleman eksenlerinde olan iki boyutlu bir çerçeve olarak çözülür. Vuteli bölümler değişken kesitli elemanlardır. Taban, düşey zemin yayları üzerine oturur.
+Menfez, düğümleri eleman eksenlerinde olan iki boyutlu bir çerçeve olarak çözülür. Guseli bölümler değişken kesitli elemanlardır. Taban, düşey zemin yayları üzerine oturur.
 
 - **Yükler:** zati ağırlık, düşey dolgu yükü (toprak-yapı etkileşim katsayısıyla), yanal toprak itkisinin en büyük ve en küçük hâli, hareketli yük sürşarjı, kaplama yükü ve menfez içindeki su.
 - **Hareketli yük:** tesir çizgisi yöntemiyle, SAP2000'in Moving Load çözümüyle aynı biçimde bulunur. Kamyon tavan boyunca iki yönde gezdirilir.
