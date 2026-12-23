@@ -27,15 +27,3 @@ kaynak: "YataySondaj-Yardim.html#tahkikler"
   <tr><td>Euler burkulması <span class="durum bilgi">Bilgi</span></td><td>P<sub>itme</sub> ile P<sub>burk</sub> = π²·E·I / L<sub>k</sub>².</td></tr>
   <tr><td>Zımbalama <span class="durum bilgi">Bilgi</span></td><td>P<sub>itme</sub> ile itme duvarının zımbalama dayanımı V<sub>pr</sub>. Yönerge bu tahkiki inşaat aşamasına bırakır.</td></tr>
 </table>
-
-### Eski yöntem
-
-<table>
-  <tr><th>Tahkik</th><th>Ne karşılaştırılır</th></tr>
-  <tr><td>Gerilme</td><td>En büyük gerilme ile σ<sub>emn</sub> = akma gerilmesi / 1,667.</td></tr>
-  <tr><td>Deformasyon</td><td>D<sub>maks</sub> ile %3 ØD<sub>k</sub>.</td></tr>
-  <tr><td>Et kalınlığı</td><td>P<sub>itme</sub> = 1,2·μ·ΣP·L<sub>k</sub> ile borunun eksenel kapasitesi.</td></tr>
-  <tr><td>Burkulma</td><td>P<sub>itme</sub> ile P<sub>burk</sub> = π²·E·I / L<sub>k</sub>².</td></tr>
-  <tr><td>Zımbalama</td><td>P<sub>itme</sub> ile V<sub>pr</sub> = γ·f<sub>ctd</sub>·u·d. Kanat açıklığı x, ØD<sub>k</sub>'den küçük olmalıdır.</td></tr>
-  <tr><td>İzolatör</td><td>DSİ yöntemindeki iki koşulun aynısı.</td></tr>
-</table>

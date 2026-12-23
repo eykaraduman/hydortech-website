@@ -14,12 +14,6 @@ kaynak: "YataySondaj-Yardim.html#raporlar"
     Sayfa başlıklarına "Rapor başlığı" grubundaki bilgiler yazılır.</li>
 </ul>
 
-### Excel raporu (yalnız eski yöntem)
-
-<p>
-  <b>Dosya › Excel raporu oluştur</b> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) eski eklentinin Excel şablonunu doldurur.
-  Şablon eski yöntemin hesabına göre hazırlandığından DSİ yönteminde bu komut kapalıdır; DSİ'de PDF raporunu kullanın.
-</p>
 <div class="dikkat">
-  <p>Rapor dosyası başka bir programda (Excel, PDF görüntüleyici) açıksa üzerine yazılamaz. Dosyayı kapatıp yeniden deneyin.</p>
+  <p>Rapor dosyası başka bir programda (ör. PDF görüntüleyici) açıksa üzerine yazılamaz. Dosyayı kapatıp yeniden deneyin.</p>
 </div>

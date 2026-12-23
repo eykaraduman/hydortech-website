@@ -9,7 +9,7 @@ facts:
   - { label: "Platform", value: "Windows 10 and 11 (64-bit)" }
   - { label: "Interface language", value: "Turkish" }
   - { label: "Report output", value: "PDF" }
-  - { label: "Method", value: "DSİ HY-01 R02 (2023); method of the earlier SAP2000 add-in" }
+  - { label: "Method", value: "DSİ HY-01 R02 (2023)" }
   - { label: "SAP2000", value: "Not required; .$2k export, direct solution with v15" }
   - { label: "License", value: "1-week free trial; license tied to the computer" }
 features:
@@ -45,16 +45,14 @@ order: 6
 
 A steel casing pipe jacked under a road or railway is analyzed as a ring under soil and traffic loads. The software handles the whole calculation: it computes the loads, analyzes the ring on soil springs, performs the checks and prepares the calculation report. The calculation updates automatically as the inputs change.
 
-## Methods
+## Method
 
-**DSİ HY-01 R02 (2023).** New projects start with the method of DSİ's guideline for horizontal boring projects:
+The calculation follows the method of DSİ's guideline for horizontal boring projects, HY-01 R02 (2023):
 
 - The pipe is modeled as a ring surrounded by soil, without rigid supports. The soil is represented by compression-only radial springs; springs that would go into tension drop out.
 - All loads are solved together in a single nonlinear static case.
 - The vertical earth load follows Terzaghi's arching theory. When the cover depth is less than the loosened soil width (shallow tunnel), the full overburden is applied.
 - Soil springs can be distributed along members or lumped at the nodes.
-
-**Earlier method.** The method of the earlier SAP2000 v15 add-in is also included: a ring on fixed supports, Marston earth load and linear analysis. It is kept to reproduce older projects.
 
 ## Loads
 
@@ -82,7 +80,7 @@ The PDF calculation report covers the inputs, load calculation, model, force dia
 
 The software runs without SAP2000. The analysis model can be saved as a SAP2000 text file (.\$2k), which opens in SAP2000 v15 and later. If SAP2000 v15 is installed, the software builds and runs the model directly and leaves SAP2000 open.
 
-The results of both methods have been verified against SAP2000 v15 solutions.
+The results have been verified against SAP2000 v15 solutions.
 
 ## Trial and license
 

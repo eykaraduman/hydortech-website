@@ -157,9 +157,11 @@ yöntemi DSİ HY-01 R02 (2023) yönergesinin adıyla anılır (kullanıcı karar
 onay iddiası yok). Barsu ve MİMPAŞ adı geçmez; programlardaki örnek proje verisi kullanılmaz.
 Kullanıcı kararı (2026-12-02): eski SAP2000 eklentisinin .ktm dosyalarını içe aktarma ve Yatay
 Sondaj'ın eski yöntem Excel raporu ürün sayfalarında, yan kutuda ve sürüm notlarında anılmaz.
-**Açık soru:** bu iki konu çevrimiçi kılavuzlarda (programların yardımından birebir aktarılır)
-hâlâ geçiyor. Kılavuzdan da çıkarılacaksa ya program yardımları düzeltilip yeniden aktarılır ya da
-`scripts/kilavuz-aktar.mjs`'e siteye özel düzeltme eklenir; kullanıcı henüz karar vermedi.
+Kullanıcı kararı (2026-12-23): Yatay Sondaj'da eski SAP2000 eklentisinin yöntemi (sabit mesnetli
+halka, Marston, Restraints, Excel raporu) sitede hiç anılmaz: ürün sayfası, sürüm notları ve kılavuz.
+Kılavuzda `scripts/kilavuz-aktar.mjs` → `SITE_DUZELTMELERI` ile çıkarılır, `YASAK` kalıntıyı yakalar;
+kılavuzda konu başlığı "Hesap yöntemi" (adres `hesap-yontemleri` korunur). Programın kendi yardımında
+bu bölümler duruyor. Kutu Menfez kılavuzundaki .ktm anılması için karar verilmedi.
 Deneme süresi sitede bir haftadır; program yardımları hâlâ 30 gün diyorsa kılavuza
 `scripts/kilavuz-aktar.mjs` → `SITE_DUZELTMELERI` ile bir hafta olarak aktarılır.
 Kutu Menfez yardımında (2026-12-23) commit'lenmemiş yeni içerik vardı ("Hareketli yük" konusu,

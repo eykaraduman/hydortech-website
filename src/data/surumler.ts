@@ -240,13 +240,11 @@ export const yataySondajSurumleri: Surum[] = [
             'DSİ HY-01 R02 (2023) Yatay Sondaj Projeleri Örnek Hesap Yönergesinin yöntemi',
             'Rijit mesnetsiz halka; yalnız basınçta çalışan radyal zemin yayları, tek doğrusal olmayan statik durum',
             'Terzaghi kemerlenmesiyle düşey zemin yükü; sığ tünelde zeminin tam ağırlığı',
-            'Eski SAP2000 eklentisinin yöntemi, eski projeleri yeniden üretmek için',
           ],
           en: [
             'Method of the DSİ HY-01 R02 (2023) guideline for horizontal boring projects',
             'Ring without rigid supports; compression-only radial soil springs, a single nonlinear static case',
             'Vertical earth load with Terzaghi arching; full overburden for shallow tunnels',
-            'The method of the earlier SAP2000 add-in, to reproduce older projects',
           ],
         },
       },

@@ -44,7 +44,24 @@ const SITE_DUZELTMELERI = [
   ['presiyometre', '50-lisans.md', 'Program ilk açılıştan sonra 30 gün', 'Program ilk açılıştan sonra bir hafta'],
   ['kutu-menfez', 'yardim.md # Lisans', 'Program kurulduktan sonra 30 gün', 'Program kurulduktan sonra bir hafta'],
   ['yatay-sondaj', 'YataySondaj-Yardim.html#baslarken', 'Deneme süresi (30 gün)', 'Deneme süresi (bir hafta)'],
-  ['yatay-sondaj', 'YataySondaj-Yardim.html#lisans', '30 gün deneme süresiyle', 'bir hafta deneme süresiyle'],
+  ['yatay-sondaj', 'YataySondaj-Yardim.html#lisans', '30 gün deneme süresiyle', 'bir hafta deneme süresiyle'],  // Yatay Sondaj: eski SAP2000 eklentisinin yöntemi (sabit mesnetli halka, Marston, Excel raporu)
+  // sitede anılmaz (kullanıcı kararı, 2026-12-23). YASAK listesi kalıntıyı yakalar.
+  ['yatay-sondaj', "YataySondaj-Yardim.html#genel", "<p>İki hesap yöntemi vardır:</p>\n<ul>\n  <li><b>DSİ HY-01 R02 (2023)</b>: Yatay Sondaj Projeleri Örnek Hesap Yönergesi. Yeni projeler bu yöntemle başlar.</li>\n  <li><b>Eski yönerge (SAP2000 eklentisi)</b>: Eski SAP2000 v15 eklentisinin yöntemi. Eski projeleri yeniden\n    üretmek için korunmuştur, ileride kaldırılacaktır.</li>\n</ul>\n", "<p>\n  Hesap, DSİ HY-01 R02 (2023) Yatay Sondaj Projeleri Örnek Hesap Yönergesinin yöntemiyle yapılır.\n</p>\n"],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#genel", "Her iki yöntemin sonuçları", "Sonuçlar"],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#yontem", "### Eski yönerge (SAP2000 eklentisi)\n\n<ul>\n  <li>Halka sabit mesnetlerle tutulur (<i>Restraints1</i> ya da <i>Restraints2</i>), dolgu yükü Marston yöntemiyle\n    hesaplanır ve analiz doğrusaldır.</li>\n  <li>Excel raporu yalnız bu yöntemde vardır; şablon bu yöntemin hesabına göre hazırlanmıştır.</li>\n</ul>", ""],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#girdiler", " (DSİ: 1, 2 ya da 4; eski yöntem: n)", " (1, 2 ya da 4)"],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#girdiler", " Eski yöntemde 0 girilirse W ve n'den hesaplanır.", ""],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#girdiler", "### Mesnetler (eski yöntem)\n\n<p>\n  Analiz düzlemde yapıldığından yalnız yatay (T1), düşey (T3) ve dönme (R2) serbestlikleri etkilidir.\n  <b>Restraints1</b> tepe-taban ve yan düğümleri, <b>Restraints2</b> 17 ve 21 numaralı düğümleri tutar.\n  \"Varsayılanı\" düğmeleri eklentinin değerlerini geri getirir. Restraints2 seçilip hiçbir serbestlik tutulmazsa\n  model kararsız olur ve hesap hata verir.\n</p>\n\n", ""],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#girdiler", " Varsayılanlar Excel şablonundaki değerlerdir;\n  krokisi PDF raporundadır.", "\n  Krokisi PDF raporundadır."],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#girdiler", "Excel ve PDF raporlarının", "PDF raporunun"],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#kisayollar", "  <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Excel raporu oluştur (eski yöntem)</td></tr>\n", ""],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#raporlar", "### Excel raporu (yalnız eski yöntem)\n\n<p>\n  <b>Dosya › Excel raporu oluştur</b> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) eski eklentinin Excel şablonunu doldurur.\n  Şablon eski yöntemin hesabına göre hazırlandığından DSİ yönteminde bu komut kapalıdır; DSİ'de PDF raporunu kullanın.\n</p>\n", ""],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#raporlar", "(Excel, PDF görüntüleyici)", "(ör. PDF görüntüleyici)"],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#sorunlar", "  <tr><td>\"Model kararsız\" hatası (eski yöntem).</td><td>Seçili mesnet düzeninde (Restraints1 ya da Restraints2) en az bir yatay ve bir düşey serbestliği tutun ya da \"varsayılanı\" düğmesine basın.</td></tr>\n", ""],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#sorunlar", "  <tr><td>Excel raporu komutu kapalı.</td><td>Excel raporu yalnız eski yöntemde vardır. DSİ yönteminde PDF raporunu kullanın.</td></tr>\n", ""],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#tahkikler", "\n### Eski yöntem\n\n<table>\n  <tr><th>Tahkik</th><th>Ne karşılaştırılır</th></tr>\n  <tr><td>Gerilme</td><td>En büyük gerilme ile σ<sub>emn</sub> = akma gerilmesi / 1,667.</td></tr>\n  <tr><td>Deformasyon</td><td>D<sub>maks</sub> ile %3 ØD<sub>k</sub>.</td></tr>\n  <tr><td>Et kalınlığı</td><td>P<sub>itme</sub> = 1,2·μ·ΣP·L<sub>k</sub> ile borunun eksenel kapasitesi.</td></tr>\n  <tr><td>Burkulma</td><td>P<sub>itme</sub> ile P<sub>burk</sub> = π²·E·I / L<sub>k</sub>².</td></tr>\n  <tr><td>Zımbalama</td><td>P<sub>itme</sub> ile V<sub>pr</sub> = γ·f<sub>ctd</sub>·u·d. Kanat açıklığı x, ØD<sub>k</sub>'den küçük olmalıdır.</td></tr>\n  <tr><td>İzolatör</td><td>DSİ yöntemindeki iki koşulun aynısı.</td></tr>\n</table>\n", "\n"],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#ekran", " kaydet; Excel raporu, PDF raporunu", " kaydet; PDF raporunu"],
+  ['yatay-sondaj', "YataySondaj-Yardim.html#ekran", "\n    Seçilen yönteme göre yalnız o yöntemde kullanılan gruplar görünür.", ""],
 ];
 
 const secim = process.argv[2];
@@ -282,6 +299,8 @@ function yataySondaj({ kaynak, BASE, fail }) {
     const [, kimlik, baslik] = m;
     return { dosya: `${dosya}#${kimlik}`, kimlik, ad: trSlug(baslik), baslik: baslik.trim(), sira: GRUP[kimlik] ?? 90, govde: p.slice(m[0].length) };
   });
+  // Sitede tek yöntem anlatıldığı için başlık tekil; adres (hesap-yontemleri) korunur.
+  for (const k of konular) if (k.kimlik === 'yontem' && k.baslik === 'Hesap yöntemleri') k.baslik = 'Hesap yöntemi';
   const adlar = new Map(konular.map((k) => [k.kimlik, k.ad]));
   const sekiller = new Set();
 
@@ -307,6 +326,9 @@ function yataySondaj({ kaynak, BASE, fail }) {
     konular,
     surum,
     sekiller: [...sekiller].map((s) => [path.join(klasor, s), s]),
-    yasak: [[/Barsu|BarSu|MİMPAŞ/i, 'kurum adı']],
+    yasak: [
+      [/Barsu|BarSu|MİMPAŞ/i, 'kurum adı'],
+      [/eski (yöntem|yönerge|eklenti)|eklentisi|Marston|Restraints|Excel/i, 'eski SAP2000 eklentisinin yöntemi'],
+    ],
   };
 }

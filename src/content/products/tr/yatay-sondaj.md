@@ -9,7 +9,7 @@ facts:
   - { label: "Platform", value: "Windows 10 ve 11 (64 bit)" }
   - { label: "Arayüz dili", value: "Türkçe" }
   - { label: "Rapor çıktısı", value: "PDF" }
-  - { label: "Hesap yöntemi", value: "DSİ HY-01 R02 (2023); eski SAP2000 eklentisinin yöntemi" }
+  - { label: "Hesap yöntemi", value: "DSİ HY-01 R02 (2023)" }
   - { label: "SAP2000", value: "Gerekmez; .$2k aktarımı, v15 ile doğrudan çözüm" }
   - { label: "Lisans", value: "1 hafta ücretsiz deneme; bilgisayara bağlı lisans" }
 features:
@@ -45,16 +45,14 @@ order: 6
 
 Yol ve demiryolu altından yatay sondajla (itme yöntemiyle) geçirilen çelik kılavuz borunun kesiti, zemin ve trafik yükleri altında halka olarak hesaplanır. Program bu hesabı baştan sona yapar: yükleri bulur, halkayı zemin yayları üzerinde çözer, tahkikleri yapar ve hesap raporunu hazırlar. Girdiler değiştikçe hesap kendiliğinden yenilenir.
 
-## Hesap yöntemleri
+## Hesap yöntemi
 
-**DSİ HY-01 R02 (2023).** Yeni projeler, DSİ'nin Yatay Sondaj Projeleri Örnek Hesap Yönergesindeki yöntemle başlar:
+Hesap, DSİ'nin Yatay Sondaj Projeleri Örnek Hesap Yönergesi HY-01 R02'deki (2023) yöntemle yapılır:
 
 - Boru, rijit mesnet olmadan zeminle çevrili bir halka olarak modellenir. Zemin yalnız basınçta çalışan radyal yaylarla temsil edilir; çekmeye düşen yaylar hesaptan çıkar.
 - Bütün yükler tek bir doğrusal olmayan statik durumda birlikte çözülür.
 - Düşey zemin yükü Terzaghi kemerlenmesiyle hesaplanır. Örtü yüksekliği gevşeyen zemin genişliğinden küçükse (sığ tünel) zeminin tam ağırlığı alınır.
 - Zemin yayları çubuk boyunca yayılı ya da düğümlerde toplanmış olarak seçilebilir.
-
-**Eski yöntem.** Eski SAP2000 v15 eklentisinin yöntemi de programdadır: sabit mesnetli halka, Marston dolgu yükü ve doğrusal analiz. Eski projeleri yeniden üretmek için korunmuştur.
 
 ## Yükler
 
@@ -82,7 +80,7 @@ PDF hesap raporu girdileri, yük hesabını, modeli, kesit tesiri diyagramların
 
 Program SAP2000 olmadan çalışır. Hesap modeli SAP2000 metin dosyası (.\$2k) olarak kaydedilir ve SAP2000 v15 ve sonraki sürümlerde açılır. Bilgisayarda SAP2000 v15 kuruluysa program modeli doğrudan kurar, çözer ve SAP2000'i açık bırakır.
 
-İki yöntemin sonuçları SAP2000 v15 çözümleriyle karşılaştırılarak doğrulanmıştır.
+Sonuçlar SAP2000 v15 çözümleriyle karşılaştırılarak doğrulanmıştır.
 
 ## Deneme ve lisans
 

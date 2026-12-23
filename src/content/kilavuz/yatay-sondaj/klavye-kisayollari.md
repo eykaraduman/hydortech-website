@@ -11,7 +11,6 @@ kaynak: "YataySondaj-Yardim.html#kisayollar"
   <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Proje aç</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Kaydet</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Farklı kaydet</td></tr>
-  <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Excel raporu oluştur (eski yöntem)</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>PDF raporunu göster</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>PDF raporunu kaydet</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>M</kbd></td><td>SAP2000 metin modeli kaydet</td></tr>

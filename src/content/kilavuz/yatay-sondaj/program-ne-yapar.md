@@ -11,13 +11,10 @@ kaynak: "YataySondaj-Yardim.html#genel"
   ağırlığı ve isteğe bağlı yeraltı suyu yükleri altında çözülür. Sonuçlar gerilme, deformasyon, burkulma,
   itme ve izolatör tahkikleriyle değerlendirilir.
 </p>
-<p>İki hesap yöntemi vardır:</p>
-<ul>
-  <li><b>DSİ HY-01 R02 (2023)</b>: Yatay Sondaj Projeleri Örnek Hesap Yönergesi. Yeni projeler bu yöntemle başlar.</li>
-  <li><b>Eski yönerge (SAP2000 eklentisi)</b>: Eski SAP2000 v15 eklentisinin yöntemi. Eski projeleri yeniden
-    üretmek için korunmuştur, ileride kaldırılacaktır.</li>
-</ul>
 <p>
-  Hesap, girdiler değiştikçe kendiliğinden yenilenir; "Hesapla" düğmesi yoktur. Her iki yöntemin sonuçları
+  Hesap, DSİ HY-01 R02 (2023) Yatay Sondaj Projeleri Örnek Hesap Yönergesinin yöntemiyle yapılır.
+</p>
+<p>
+  Hesap, girdiler değiştikçe kendiliğinden yenilenir; "Hesapla" düğmesi yoktur. Sonuçlar
   SAP2000 v15 ile karşılaştırılarak doğrulanmıştır.
 </p>

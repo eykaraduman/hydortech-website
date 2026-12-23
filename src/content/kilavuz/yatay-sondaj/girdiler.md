@@ -63,18 +63,9 @@ kaynak: "YataySondaj-Yardim.html#girdiler"
   <tr><td>Trafik türü (DSİ)</td><td class="birim"></td><td>Karayolu H30-S24, demiryolu Cooper E80 ya da elle girilen q<sub>trafik</sub>.
     Cooper E80 tablosu 0,9–12,2 m örtü yüksekliği için tanımlıdır.</td></tr>
   <tr><td>Taşıt ağırlığı, W</td><td class="birim">t</td><td>Karayolu trafik yükü için.</td></tr>
-  <tr><td>Şerit sayısı</td><td class="birim"></td><td>Trafik yüklü şerit sayısı (DSİ: 1, 2 ya da 4; eski yöntem: n).</td></tr>
-  <tr><td>q<sub>trafik</sub></td><td class="birim">t/m²</td><td>Elle girilen düşey trafik yükü. Eski yöntemde 0 girilirse W ve n'den hesaplanır.</td></tr>
+  <tr><td>Şerit sayısı</td><td class="birim"></td><td>Trafik yüklü şerit sayısı (1, 2 ya da 4).</td></tr>
+  <tr><td>q<sub>trafik</sub></td><td class="birim">t/m²</td><td>Elle girilen düşey trafik yükü.</td></tr>
 </table>
-
-### Mesnetler (eski yöntem)
-
-<p>
-  Analiz düzlemde yapıldığından yalnız yatay (T1), düşey (T3) ve dönme (R2) serbestlikleri etkilidir.
-  <b>Restraints1</b> tepe-taban ve yan düğümleri, <b>Restraints2</b> 17 ve 21 numaralı düğümleri tutar.
-  "Varsayılanı" düğmeleri eklentinin değerlerini geri getirir. Restraints2 seçilip hiçbir serbestlik tutulmazsa
-  model kararsız olur ve hesap hata verir.
-</p>
 
 ### İtme
 
@@ -91,8 +82,8 @@ kaynak: "YataySondaj-Yardim.html#girdiler"
 <p>
   Hidrolik pistonların yaslandığı ağırlık duvarının boyutları: kitle yüksekliği H<sub>kitle</sub>, kanat genişliği a,
   kanatlar arası açıklık x, dayanma betonu kalınlığı X<sub>1</sub>, montaj betonu genişliği N, tabliye betonu boyu
-  L<sub>beton</sub>, katsayı γ ve beton çekme dayanımı f<sub>ctd</sub>. Varsayılanlar Excel şablonundaki değerlerdir;
-  krokisi PDF raporundadır.
+  L<sub>beton</sub>, katsayı γ ve beton çekme dayanımı f<sub>ctd</sub>.
+  Krokisi PDF raporundadır.
 </p>
 
 ### İzolatör
@@ -105,6 +96,6 @@ kaynak: "YataySondaj-Yardim.html#girdiler"
 ### Rapor başlığı
 
 <p>
-  Proje, yüklenici, kapsam, yapan ve kontrol bilgileri Excel ve PDF raporlarının sayfa başlıklarına yazılır.
+  Proje, yüklenici, kapsam, yapan ve kontrol bilgileri PDF raporunun sayfa başlıklarına yazılır.
   Hesabı etkilemez.
 </p>

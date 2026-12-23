@@ -1,6 +1,6 @@
 ---
 # Bu dosya scripts/kilavuz-aktar.mjs ile Yatay Sondaj yardımından üretilir. Elle değiştirmeyin.
-title: "Hesap yöntemleri"
+title: "Hesap yöntemi"
 order: 10
 kimlik: "yontem"
 kaynak: "YataySondaj-Yardim.html#yontem"
@@ -16,12 +16,4 @@ kaynak: "YataySondaj-Yardim.html#yontem"
   <li>Trafik yükü karayolu (H30-S24), demiryolu (Cooper E80) ya da elle girilen değer olabilir.</li>
   <li>Yeraltı suyu isteğe bağlıdır ve yönergenin 6. kabulünün dışındadır: Seçilirse su altında zemin batık alınır,
     su basıncı boruya ayrıca etkir ve yüzme tahkiki yapılır.</li>
-</ul>
-
-### Eski yönerge (SAP2000 eklentisi)
-
-<ul>
-  <li>Halka sabit mesnetlerle tutulur (<i>Restraints1</i> ya da <i>Restraints2</i>), dolgu yükü Marston yöntemiyle
-    hesaplanır ve analiz doğrusaldır.</li>
-  <li>Excel raporu yalnız bu yöntemde vardır; şablon bu yöntemin hesabına göre hazırlanmıştır.</li>
 </ul>
